@@ -1,0 +1,352 @@
+## BASH Shell
+- `Ctrl-a` to the beginning of the command line.
+- `Ctrl-e` to the end of the command line.
+- `Ctrl-d` delete a character the cursor is currently upon.
+- `Ctrl-f` forwards one char at the time.
+- `Ctrl-b` backwards one char at the time.
+- `Alt-f` forwards one word at the time.
+- `Alt-b` backwards one word at the time.
+- `Alt-u` uppercases one word at the current position.
+- `Alt-l` lowercases one word at the current position.
+- `Ctrl-k` cuts the line forwards from the current position.
+- `Ctrl-u` cuts the line backwards from the current position.
+- `Ctrl-l` clears the screen (same as `clear`).
+- `Ctrl-r` shows the history (start typing to search).
+
+- `!!` last command (`sudo !!` runs last cmd as su).
+- `!$` last command argument  (`mkdir mydir` and `cd !$`)
+- `?` env variable contains the return value of the last executed command.
+```sh
+$ ls not-exists
+ls: cannot access 'not-exists': No such file or directory
+$ echo $?
+2
+$ echo $?
+0
+```
+
+- `nohup` no hang up. Cmd continues execution even when terminal is closed (`nohup cp ~/bigfile .`).
+
+### vim
+- `i`, `a` switches into insert mode (insert, append).
+- `:` switches into last line mode (from command mode).
+  - `w` writes changs into file.
+  - `q` quits editor.
+  - `!` forces action.
+    - `wq!` forces to write and quit.
+  - `e <file>` edits file.
+  - `set ic` sets ignore-case for all searches and replaces.
+  - `set noic` sets case-sensitive for all searches and replaces (default).
+- `Esc` switches into command mode.
+  - `h`, `j`, `k`, `l` moves cursor left, down, up, right.
+  - `w` next word, `3w` next three words etc.
+  - `b` back one word, `3b` back three words etc.
+  - `e` end of current word, `3e` end of third word etc.
+  - `0` beginning of line, `3` beginning of third line etc.
+  - `$` end of line.
+  - `G` end of file.
+  - `gg` beginning of file.
+  - `x` deletes char, `3x` deletes three chars etc.
+  - `dd` deletes line, `3dd` deletes three lines etc.
+  - `dw` deletes word, `3dw` deletes three words etc.
+  - `d0` deletes from current to beginning of line.
+  - `d$` deletes from current to end of line.  
+  - `dG` deletes from current to end of file.
+  - `dgg` deletes from current to beginning of file.
+  - `:123` moves to line 123.
+  - `u` undoes last command.
+  - `Ctrl r` redoes the last undo.
+  - `/<text>` searches <text> forwards, `?<text>` backwards, `/<text>\c` case-insensitive.
+    - `n` searches next.
+    - `N` searches previous.
+  - `:%s/<find>/<replace>/gc` replaces globaly with confirm.
+  - `yy` copies line.
+  - `yw` copies word.
+  - `v` higlights one char at a time (together with moves).
+    - `y` copies selected.
+    - `p` pastes, `3p` pastes three times etc.
+    - `d` deletes.
+
+#### Tabs
+- `:tabedit <file>` edits file in a new tab.
+- `:tabs` shows tabs.
+- `gt`, `gT` moves tabs forwards, resp. backwards.
+- `:tabclose` closes tab.
+
+#### ~/.vimrc
+```vim
+set encoding=utf-8
+
+" Show line numbers
+set number
+
+" Speed up scrolling in Vim
+set ttyfast
+
+" Converting tabs to spaces
+:set expandtab
+:set tabstop=4
+:set shiftwidth=4
+:retab
+
+" Highlight matching search patterns
+set hlsearch
+" Enable incremental search
+set incsearch
+
+" Fixes common backspace problems
+set backspace=indent,eol,start
+```
+
+### Input & Output
+In Linux all I/O are files. Files descriptors are numbers (`0`, `1`, `2`, etc.) - Index node (inode).
+- stdin: `0`
+- stdout: `1`
+- stderr: `2`
+- `ls -i file` displays the file descriptor number for the file.
+
+- `>` redirects stdout to a file and overrides (same as `1>`).
+- `>>` redirects stdout to a file and appends.
+- `<` redirects input from a file to a command.
+```sh
+$ echo Hello > hello.txt
+$ echo Hello2 >> hello.txt
+$ sort < ls -l
+```
+
+- `&` used with redirection to signal what a file descriptor is used.
+- `2>&1` combinates strerr with stdout.
+- `2>file` redirects stderr to a file.
+```sh
+$ ls here not-here 1> out.txt 2> err.txt
+```
+
+- `>/dev/null` ignores output.
+```sh
+$ ls here not-here 2>/dev/null
+here 
+$ ls here not-here >/dev/null 2>&1 
+```
+```sh
+# reverse sorts a file content, output into a file:
+$ sort -r < file1.txt > file1-reverse-order.txt
+```
+
+- `tee` copies stdin to file(s) and also to stdout.
+```sh
+# copies output of ls command to out1 and out2 files:
+$ ls -la | tee out1 out2
+```
+
+- `xargs` builds and execute command lines from stdin.
+```sh
+# does not work because echo accepts only arguments:
+$ ls | echo
+# builds arguments from output of ls:
+$ ls | xargs echo
+```
+
+### Files
+- `man hier` describes the filesystem hierarchy.
+
+#### Finding Files
+- `find [path..] expression` recursively finds files in path that match expression.
+```sh
+$ find . -name MyFile
+$ find . -iname myfile  # ignores case
+$ find . -name My*
+
+# files starting with My with size 10 MB or greater and performs ls upon them:
+$ find / -name My* -size +10MB -ls
+```
+
+#### Removing Files
+- `rm file` removes a file.
+- `rm -r dir` removes a directory and its content recursively.
+- `rm -f file` forces removal.
+
+#### Copying and Moving Files
+- `cp src dest` copies a file.
+- `cp -r srcdir destdir` copies a directory recursively.
+
+- `mv src dest` moves or renames a file.
+
+- `scp src dest` copies a file securely over network.
+
+#### Archiving Files
+- `tar c|x|t f tarfile [pattern]` tars a file.
+```sh
+# create a tar archive:
+$ tar cf archive.tar ./archive
+# extract the content from a tar file:
+$ tar xf archive.tar 
+# tar and compress a file:
+$ tar -czvf archive.tar.gz ./archive --exclude=*.mp4
+# extract a compressed file to a directory:
+$ tar -xzvf archive.tar.gz -C /tmp
+```
+
+#### Searching a file
+- `grep pattern file` displays lines matching pattern.
+  - `-i` ignores case.
+  - `-c` counts the occurrences.
+  - `-v` inverting match, lines that don't match.
+```sh
+grep "final class" -r src/ --include=*.java
+```
+
+#### Comparing Files
+- `diff file1 file2` compares two files.
+- `sdiff file1 file2` side-by-side comparison.
+- `vimdiff file1 file2` highlights differences in vim.
+
+#### Links to Files
+- `ln orig hardlink` creates a hard-link.
+  - Basically a different name for the same file (same inode, same size and content).
+  - Hard-link are not effected by deleting the original file.
+  - Not allowed for directories.
+- `ln -s orig softlink` creates a soft-link (symbolic link).
+
+### Processes
+- `ps`
+  - `-e, -A` everything, all processes.
+  - `-f` full.
+  - `-u` username.
+  - `-p pid` displays info about the process with PID.
+- `pstree PID` prints a process tree.
+
+- `process &` starts the process in background.
+- `Ctrl-c` kills the foreground process .
+- `Ctrl-z` suspends the foreground process.
+- `bg [%num]` backgrounds a suspended process.
+- `fg [%num]` foregrounds a background process.
+- `jobs [%num]` lists jobs.
+- `kill PID` kills a process PID.
+  - `-15, -TERM` default: SIGTERM, termination.
+  - `-9, -SIGKILL` KILLSIG.
+
+### Command Tips
+
+- `cd` to the home dir
+- `cd -` to the previous location
+- `mkdir -p a/b/c` create dirs for the whole path
+- `find . -name '*.log' -size +50k -exec du -h {} \;` executes `du -h` for each found file
+- `which java` prints the whole path to the `java` command
+- `history` shows executed commands history
+- `!!` executes the last commands one more
+- `^A` to the beginning of the command line
+- `^E` to the end of the command line
+- `^L` cleans the screen
+- `^C` ends the command
+- `^D` ends typing (exit)
+- `diff file1 file2 --side-by-side --color` compares two files
+- `touch file1` creates a new file, update the timestamp if exists
+- `watch ps` executes `ps` every second
+- `less file1` trails the file
+- `tail -n 1 file1` prints the last one line from the file
+- `head -n 1 file1` prints the first one line from the file
+- `echo test{1..3}` prints `test1`, `test2` and `test3`
+- `touch test{1,3}` touches test1 and test3
+- `screen` starts a new terminal to run commands in detached mode (^D)
+- `top` system performance
+- `pdiof vim` prints PID for the process
+- `2>$1` redirects the stderr to stdout
+- `strace -p 123` traces the process (prints input)
+- `stress -cpu 2 -io 1 -vm 1 -vm-bytes 128M -timeout 10s -verbose` stress CPU
+- `cal -3` shows three months, previous, current and upcoming.
+- `df -h` shows disk usages in human-readable form.
+- `du -h \home` shows disk usage for directories in human-readable form.
+- `sudo netstat -tulpn | grep LISTEN` lists all open ports.
+
+## BASH Scripting
+
+```sh
+#!/bin/bash
+# this is a comment
+
+echo "Total Arguments Count:" $#
+echo "All Arguments values:" $@
+echo "First->"  $1
+echo "Second->" $2
+
+rank=captain
+
+if [ "$rank" = colonel ]
+then
+  echo Hannibal Smith
+elif [ "$rank" = captain ]
+then
+  echo Howling Mad Murdock
+elif [ "$rank" = lieutenant ]
+then
+  echo Templeton Peck
+else
+  echo B.A. Baracus
+fi
+
+case $rank in
+    colonel) echo Hannibal Smith;;
+    captain) echo Howling Mad Murdock;;
+    lieutenant) echo Templeton Peck;;
+    sergeant) echo B.A. Baracus;;
+    *) echo OOPS;;
+esac
+
+counter=0
+
+while [ $counter -lt 10 ]
+do
+  echo $counter
+  counter=`expr $counter + 1`
+done
+
+until [ $lines -eq 10000 ]
+do
+    lines=`wc -l dates | awk '{print $1}'`
+    sleep 5
+done
+
+for myval in Abel Bertha Charlie Delta Easy Fox Gumbo Henry India
+do
+  echo $myval Company
+done
+```
+```sh
+$ chmod +x script.sh
+$ ./script.sh
+```
+
+Works on the command line as well:
+```sh
+# echos files from ls output:
+$ for myfile in $(ls); do echo $myfile; done
+# echos numbers from 1 to 5:
+$ for i in {1..5}; do echo $i; done
+```
+
+## Extras
+- `echo "Hello world" | cowsay` prints a cow saying the text.
+
+**Traffic control (tc)** - package iproute2
+- `tc qdisc add dev eth0 root netem delay 100ms 20ms` - delay
+- `tc qdisc add dev eth0 root netem loss 0.1%` - packet loss
+- `tc qdisc add dev eth0 root netem duplicate 1%` - packet duplication
+- `tc qdisc add dev eth0 root netem corrupt 0.1%` - packet corruption
+
+## Kernel
+Kernel starts with `/sbin/init` as PID 1, subsequently reads `/etc/inittab`.
+
+### Kernel Files
+- `/boot/vmlinux` - old, no compression,
+- `/boot/vmlinuz` - compressed with zlib.
+- `uname -r` prints the running version of Kernel.
+- `/boot/initrd.img` or `/boot/initramfs` - initial RAM disk file.
+
+### Services
+Service scripts are located in `/etc/init.d`.
+- `service --status-all` shows services.
+- `systemctl` system service units.
+
+## References
+- https://www.yoctoproject.org
+- https://busybox.net
