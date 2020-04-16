@@ -1,1 +1,1 @@
-Welcome to the technologies wiki!
+Collection of Technologies Notes.
