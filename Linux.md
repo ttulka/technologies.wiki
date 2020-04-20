@@ -196,7 +196,8 @@ grep "final class" -r src/ --include=*.java
 ```
 
 #### Comparing Files
-- `diff file1 file2` compares two files.
+- `diff file1 file2` compares two files. 
+  - `-w` ignores white spaces, `-i` case-insensitive, `--color` colorized.
 - `sdiff file1 file2` side-by-side comparison.
 - `vimdiff file1 file2` highlights differences in vim.
 
