@@ -233,6 +233,7 @@ grep "final class" -r src/ --include=*.java
 - `whoami` prints effective userid.
 - `w` shows who is logged and what is doing.
 - `groups [username]` shows groups the [current] user is in.
+- `chown -R root:root .` changes this directory and subdirectories to root:root.
 
 ### Command Tips
 
