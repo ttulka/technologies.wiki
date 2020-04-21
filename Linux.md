@@ -226,6 +226,14 @@ grep "final class" -r src/ --include=*.java
   - `-15, -TERM` default: SIGTERM, termination.
   - `-9, -SIGKILL` KILLSIG.
 
+### Users and Groups
+
+- `id [username]` shows real and effective user and group IDs.
+- `who` shows who is logged.
+- `whoami` prints effective userid.
+- `w` shows who is logged and what is doing.
+- `groups [username]` shows groups the [current] user is in.
+
 ### Command Tips
 
 - `cd` to the home dir
