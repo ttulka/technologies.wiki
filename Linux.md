@@ -39,21 +39,23 @@ $ echo $?
   - `set noic` sets case-sensitive for all searches and replaces (default).
 - `Esc` switches into command mode.
   - `h`, `j`, `k`, `l` moves cursor left, down, up, right.
-  - `w` next word, `3w` next three words etc.
-  - `b` back one word, `3b` back three words etc.
+  - `w` next word, `W` next spaced word (ignores punctuation), `3w` next three words etc.
+  - `b` back one word, `B` back spaced word (ignores punctuation), `3b` back three words etc.
   - `e` end of current word, `3e` end of third word etc.
   - `0` beginning of line, `3` beginning of third line etc.
   - `$` end of line.
   - `G` end of file.
   - `gg` beginning of file.
-  - `x` deletes char, `3x` deletes three chars etc.
+  - `Crtl f` page down
+  - `Crtl b` page up
+  - `x` deletes char, `X` deletes char before cursor, `3x` deletes three chars etc.
   - `dd` deletes line, `3dd` deletes three lines etc.
   - `dw` deletes word, `3dw` deletes three words etc.
   - `d0` deletes from current to beginning of line.
   - `d$` deletes from current to end of line.  
   - `dG` deletes from current to end of file.
   - `dgg` deletes from current to beginning of file.
-  - `:123` moves to line 123.
+  - `:123` moves to line 123, `:$` moves to end of file.
   - `u` undoes last command.
   - `Ctrl r` redoes the last undo.
   - `/<text>` searches <text> forwards, `?<text>` backwards, `/<text>\c` case-insensitive.
@@ -66,6 +68,8 @@ $ echo $?
     - `y` copies selected.
     - `p` pastes, `3p` pastes three times etc.
     - `d` deletes.
+  - `z Enter` calibries cursor to the top.
+  - `Ctrl g` shows info about current position in file.
 
 #### Tabs
 - `:tabedit <file>` edits file in a new tab.
@@ -79,6 +83,8 @@ set encoding=utf-8
 
 " Show line numbers
 set number
+" Show cursor position info
+set ruler
 
 " Speed up scrolling in Vim
 set ttyfast
