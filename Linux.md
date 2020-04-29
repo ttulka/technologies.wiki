@@ -243,35 +243,36 @@ grep "final class" -r src/ --include=*.java
 
 ### Command Tips
 
-- `cd` to the home dir
-- `cd -` to the previous location
-- `mkdir -p a/b/c` create dirs for the whole path
-- `find . -name '*.log' -size +50k -exec du -h {} \;` executes `du -h` for each found file
-- `which java` prints the whole path to the `java` command
-- `history` shows executed commands history
-- `!!` executes the last commands one more
-- `^A` to the beginning of the command line
-- `^E` to the end of the command line
-- `^L` cleans the screen
-- `^C` ends the command
-- `^D` ends typing (exit)
-- `diff file1 file2 --side-by-side --color` compares two files
-- `touch file1` creates a new file, update the timestamp if exists
-- `watch ps` executes `ps` every second
+- `cd` to the home dir.
+- `cd -` to the previous location.
+- `mkdir -p a/b/c` create dirs for the whole path.
+- `find . -name '*.log' -size +50k -exec du -h {} \;` executes `du -h` for each found file.
+- `which java` prints the whole path to the `java` command.
+- `history` shows executed commands history.
+- `!!` executes the last commands one more.
+- `^A` to the beginning of the command line.
+- `^E` to the end of the command line.
+- `^L` cleans the screen.
+- `^C` ends the command.
+- `^D` ends typing (exit).
+- `diff file1 file2 --side-by-side --color` compares two files.
+- `touch file1` creates a new file, update the timestamp if exists.
+- `watch ps` executes `ps` every second.
 - `less file1` trails the file
-- `tail -n 1 file1` prints the last one line from the file
-- `head -n 1 file1` prints the first one line from the file
-- `echo test{1..3}` prints `test1`, `test2` and `test3`
-- `touch test{1,3}` touches test1 and test3
-- `screen` starts a new terminal to run commands in detached mode (^D)
-- `top` system performance
-- `pdiof vim` prints PID for the process
-- `2>$1` redirects the stderr to stdout
-- `strace -p 123` traces the process (prints input)
-- `stress -cpu 2 -io 1 -vm 1 -vm-bytes 128M -timeout 10s -verbose` stress CPU
+- `tail -n 1 file1` prints the last one line from the file.
+- `head -n 1 file1` prints the first one line from the file.
+- `echo test{1..3}` prints `test1`, `test2` and `test3`.
+- `touch test{1,3}` touches test1 and test3.
+- `screen` starts a new terminal to run commands in detached mode (^D).
+- `top` system performance.
+- `pdiof vim` prints PID for the process.
+- `2>$1` redirects the stderr to stdout.
+- `strace -p 123` traces the process (prints input).
+- `stress -cpu 2 -io 1 -vm 1 -vm-bytes 128M -timeout 10s -verbose` stress CPU.
 - `cal -3` shows three months, previous, current and upcoming.
 - `df -h` shows disk usages in human-readable form.
 - `du -h \home` shows disk usage for directories in human-readable form.
+- `du -sch ./*` size of current directory. 
 - `sudo netstat -tulpn | grep LISTEN` lists all open ports.
 
 ## BASH Scripting
