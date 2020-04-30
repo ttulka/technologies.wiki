@@ -1,3 +1,28 @@
+- [BASH Shell](#bash-shell)
+  * [vim](#vim)
+    + [Tabs](#tabs)
+    + [~/.vimrc](#--vimrc)
+  * [Input & Output](#input---output)
+  * [Files](#files)
+    + [Finding Files](#finding-files)
+    + [Removing Files](#removing-files)
+    + [Copying and Moving Files](#copying-and-moving-files)
+    + [Archiving Files](#archiving-files)
+    + [Searching a file](#searching-a-file)
+    + [Comparing Files](#comparing-files)
+    + [Links to Files](#links-to-files)
+  * [Processes](#processes)
+  * [Users and Groups](#users-and-groups)
+  * [Command Tips](#command-tips)
+  * [sed](#sed)
+  * [awk](#awk)
+- [BASH Scripting](#bash-scripting)
+- [Extras](#extras)
+- [Kernel](#kernel)
+  * [Kernel Files](#kernel-files)
+  * [Services](#services)
+- [References](#references)
+
 ## BASH Shell
 - `Ctrl-a` to the beginning of the command line.
 - `Ctrl-e` to the end of the command line.
@@ -274,6 +299,42 @@ grep "final class" -r src/ --include=*.java
 - `du -h \home` shows disk usage for directories in human-readable form.
 - `du -sch ./*` size of current directory. 
 - `sudo netstat -tulpn | grep LISTEN` lists all open ports.
+
+### sed
+Sed (**s**tream **ed**itor) is as a line oriented filter. 
+- `sed s/day/night/` substitutes string once in each line.
+  - `sed 's/[^ ]*/(&)/g'` substitutes every word putting it into parenthesis.
+- `sed 's/[a-z]*/(&)/'` substitutes found string into parenthesis.
+  - `echo "123 abc" | sed -r 's/[0-9]+/& &/'` prints `123 123 abc`
+- `\1` is the first remembered pattern, and the "\2" is the second, up to nine.
+  - `echo abc123xyz | sed 's/\([a-z]*\).*/\1/'` prints `abc`
+  - `echo "abc xyz 123" | sed 's/\([a-z]*\) \([a-z]*\)/\2 \1/'` prints xyz abc 123
+- `-n` no printing, turns on silent mode.
+  - `p` flag will cause the modified line to be printed.
+    - `sed -n 's/pattern/&/p'` finds and prints only lines with pattern.
+    - `sed -n '/pattern/I p'` finds and prints only lines with pattern case-insensitive. 
+    - `sed -n '/pattern/ !p'` prints only lines which do NOT match pattern.
+- `-e` before each command allows to run multiple commands.
+  - `sed -e 's/a/A/' -e 's/b/B/'`
+- `-f sedscript` runs sed commands from file.
+
+#### Escaping slashes
+If the pattern contains a slash - say substituing `/usr/local/bin` to `/common/bin` - you can escape it:
+- `sed 's/\/usr\/local\/bin/\/common\/bin/' `
+
+Or you can pick up any other delimiter (defined after `s`, there are always three):
+- `sed 's_/usr/local/bin_/common/bin_'`
+- `sed 's:/usr/local/bin:/common/bin:'`
+- `sed 's|/usr/local/bin|/common/bin|'`
+
+#### Restrictions
+- `sed '3 s/A/a/'` substitutes thrid line only.
+- `sed '/^#/ s/A/a/'` substitutes lines starting with `#` only.
+- `sed '1,100 s/A/a/'` substitutes from first line to hundredth only.
+- `sed '100,$ s/A/a/'` substitutes from hundredth line to last only.
+
+### awk
+Awk is a programming language for working on files.
 
 ## BASH Scripting
 
