@@ -1,7 +1,9 @@
 - [BASH Shell](#bash-shell)
   * [vim](#vim)
-    + [Tabs](#tabs)
+    + [Visual mode](#visual-mode)
     + [Registers](#registers)
+    + [Macros](#macros)
+    + [Tabs](#tabs)
     + [~/.vimrc](#--vimrc)
   * [Input & Output](#input---output)
   * [Files](#files)
@@ -86,7 +88,7 @@ $ echo $?
   - `dgg` deletes from current to beginning of file.
   - `:123` moves to line 123, `:$` moves to end of file.
   - `u` undoes last command.
-  - `Ctrl r` redoes the last undo.
+  - `Ctrl-r` redoes the last undo.
   - `.` repeats last command.
     - `dw..` deletes word three times.
   - `/<text>` searches <text> forwards, `?<text>` backwards, `/<text>\c` case-insensitive.
@@ -100,7 +102,6 @@ $ echo $?
     - `:s#/bin#/usr/bin#g` using different separator.
   - `yy` copies line.
   - `yw` copies word.
-  - `v` higlights one char at a time (together with moves).
   - `d` cuts.
   - `y` copies selected.
   - `p` pastes in cursor position, `3p` pastes three times etc.
@@ -111,15 +112,32 @@ $ echo $?
   - `z Enter` calibries cursor to the top.
   - `Ctrl g` shows info about current position in file.
 
+#### Visual mode
+- `v` characterwise visual mode.
+  - higlights one char at a time (together with moves).
+  - `o` oposites the direction.
+- `V` linewise visual mode.
+  - hightlights whole lines.
+- `Ctrl-v` blockwise visual mode.
+  - hightlights vertical blocks.
+
+#### Registers
+- `:reg` shows nice vim registers.
+- `"2p` pastes from the second register.
+
+#### Macros
+1. `qa` starts recording macro "a".
+1. type commands like `0llx` to delete third char of line.
+1. again `q` stops recording.
+1. `@a` applies macro "a".
+
+- `:reg a` shows macro "a".
+
 #### Tabs
 - `:tabedit <file>` edits file in a new tab.
 - `:tabs` shows tabs.
 - `gt`, `gT` moves tabs forwards, resp. backwards.
 - `:tabclose` closes tab.
-
-#### Registers
-- `:reg` shows nice vim registers.
-- `"2p` pastes from the second register.
 
 #### ~/.vimrc
 ```vim
@@ -146,6 +164,9 @@ set incsearch
 
 " Fixes common backspace problems
 set backspace=indent,eol,start
+
+" Show hidden characters (tabs, new lines)
+" set list
 ```
 
 ### Input & Output
