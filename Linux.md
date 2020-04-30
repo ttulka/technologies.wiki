@@ -120,6 +120,11 @@ $ echo $?
   - hightlights whole lines.
 - `Ctrl-v` blockwise visual mode.
   - hightlights vertical blocks.
+- `:'<,'>` ranges to selection
+  - `:'<,'>s/old/new/g` replaces in selection
+  - `:'<,'>center` centers selection
+  - `:'<,'>right` alings selection to right
+  - `:'<,'>left` alings selection to left
 
 #### Registers
 - `:reg` shows nice vim registers.
