@@ -4,7 +4,7 @@
     + [Registers](#registers)
     + [Macros](#macros)
     + [Tabs](#tabs)
-    + [~/.vimrc](#--vimrc)
+    + [Settigs](#settings)
   * [Input & Output](#input---output)
   * [Files](#files)
     + [Finding Files](#finding-files)
@@ -63,8 +63,6 @@ $ echo $?
   - `!` forces action.
     - `q!` forces to quit (changes will be lost).
   - `e <file>` edits file.
-  - `set ic` sets ignore-case for all searches and replaces.
-  - `set noic` sets case-sensitive for all searches and replaces (default).
 - `Esc` switches into command mode.
   - `[count]operation{motion}`
     - `5dw` or `d5w` deletes five words.
@@ -144,7 +142,24 @@ $ echo $?
 - `gt`, `gT` moves tabs forwards, resp. backwards.
 - `:tabclose` closes tab.
 
-#### ~/.vimrc
+#### Settings
+- `:set` shows current settings.
+- `:set <setting>` sets the settings.
+  - `:set nu` shows line numbers.
+- `:set <settins>!` or `:set no<setting>` reverts the setting.
+  - `:set nu!` hides line numbers.
+- `:set <setting>?` shows setting status.
+
+Useful settings:
+- `nu` line numbers.
+- `si` inherites cursor start by new line.
+- `ic` ignore-case for all searches and replaces.
+- `hls` highlighted search results.
+- `expandtab` spaces instead of tabs.
+- `showcmd` command completion hints.
+- `bg=light`, `bg=dark` background theme.
+
+Default settings in `~/.vimrc`.
 ```vim
 set encoding=utf-8
 
@@ -169,6 +184,14 @@ set incsearch
 
 " Fixes common backspace problems
 set backspace=indent,eol,start
+
+" Show command completion hints
+set showcmd
+
+" Inherites cursor start by new line.
+set ai
+" Smart starting by new line.
+set si
 
 " Show hidden characters (tabs, new lines)
 " set list
