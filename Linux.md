@@ -92,7 +92,12 @@ $ echo $?
   - `/<text>` searches <text> forwards, `?<text>` backwards, `/<text>\c` case-insensitive.
     - `n` searches next.
     - `N` searches previous.
-  - `:%s/<find>/<replace>/gc` replaces globaly with confirm.
+  - `:s/old/new/` replaces fist occurence only on current line.
+    - `:s/old/new/g` replaces all occurences on current line.
+    - `:1,100s/old/new/g` replaces all in lines from 1 to 100.
+    - `:1,$s/old/new/g` replaces all in lines from 1 to end.
+    - `:%s/old/new/gc` replaces all in whole file with confirm.
+    - `:s#/bin#/usr/bin#g` using different separator.
   - `yy` copies line.
   - `yw` copies word.
   - `v` higlights one char at a time (together with moves).
@@ -120,7 +125,7 @@ $ echo $?
 ```vim
 set encoding=utf-8
 
-" Show line numbers
+" Show line numbers (set nu)
 set number
 " Show cursor position info
 set ruler
