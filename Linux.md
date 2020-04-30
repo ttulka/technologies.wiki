@@ -54,7 +54,7 @@ $ echo $?
 - `nohup` no hang up. Cmd continues execution even when terminal is closed (`nohup cp ~/bigfile .`).
 
 ### vim
-- `i`, `a` switches into insert mode (insert, append).
+- `i`, `a`, `R` switches into insert mode (insert, append, replace).
 - `:` switches into last line mode (from command mode).
   - `w` writes changs into file.
   - `q` quits editor.
@@ -100,6 +100,9 @@ $ echo $?
   - `y` copies selected.
   - `p` pastes in cursor position, `3p` pastes three times etc.
   - `P` pastes bevor cursor, `3P` pastes three times etc.
+  - `guu` lowercases line.
+  - `gUw` uppercases word.
+  - `J` joins two lines, `3J` joins three line etc.
   - `z Enter` calibries cursor to the top.
   - `Ctrl g` shows info about current position in file.
 
