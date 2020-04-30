@@ -1,6 +1,7 @@
 - [BASH Shell](#bash-shell)
   * [vim](#vim)
     + [Tabs](#tabs)
+    + [Registers](#registers)
     + [~/.vimrc](#--vimrc)
   * [Input & Output](#input---output)
   * [Files](#files)
