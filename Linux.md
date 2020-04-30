@@ -335,6 +335,10 @@ Or you can pick up any other delimiter (defined after `s`, there are always thre
 
 ### awk
 Awk is a programming language for working on files.
+- `awk '{print $3 "\t" $4}' input.txt` prints third and fourth column separated with tab.
+- `awk 'length($0) > 50' input.txt` prints lines with more than 50 chars.
+- `awk -F: '{print $1}' /etc/passwd` prints first column by `:` separator.
+- `echo "Hello Tom" | awk '{$2="Adam"; print $0}'` prints `Hello Adam`.
 
 ## BASH Scripting
 
