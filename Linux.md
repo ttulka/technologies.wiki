@@ -58,11 +58,14 @@ $ echo $?
   - `w` writes changs into file.
   - `q` quits editor.
   - `!` forces action.
-    - `wq!` forces to write and quit.
+    - `q!` forces to quit (changes will be lost).
   - `e <file>` edits file.
   - `set ic` sets ignore-case for all searches and replaces.
   - `set noic` sets case-sensitive for all searches and replaces (default).
 - `Esc` switches into command mode.
+  - `[count]operation{motion}`
+    - `5dw` or `d5w` deletes five words.
+    - `2d3w` deletes three words two times (deletes six words).
   - `h`, `j`, `k`, `l` moves cursor left, down, up, right.
   - `w` next word, `W` next spaced word (ignores punctuation), `3w` next three words etc.
   - `b` back one word, `B` back spaced word (ignores punctuation), `3b` back three words etc.
@@ -77,12 +80,14 @@ $ echo $?
   - `dd` deletes line, `3dd` deletes three lines etc.
   - `dw` deletes word, `3dw` deletes three words etc.
   - `d0` deletes from current to beginning of line.
-  - `d$` deletes from current to end of line.  
+  - `d$`, `D` deletes from current to end of line.  
   - `dG` deletes from current to end of file.
   - `dgg` deletes from current to beginning of file.
   - `:123` moves to line 123, `:$` moves to end of file.
   - `u` undoes last command.
   - `Ctrl r` redoes the last undo.
+  - `.` repeats last command.
+    - `dw..` deletes word three times.
   - `/<text>` searches <text> forwards, `?<text>` backwards, `/<text>\c` case-insensitive.
     - `n` searches next.
     - `N` searches previous.
@@ -90,9 +95,10 @@ $ echo $?
   - `yy` copies line.
   - `yw` copies word.
   - `v` higlights one char at a time (together with moves).
-    - `y` copies selected.
-    - `p` pastes, `3p` pastes three times etc.
-    - `d` deletes.
+  - `d` cuts.
+  - `y` copies selected.
+  - `p` pastes in cursor position, `3p` pastes three times etc.
+  - `P` pastes bevor cursor, `3P` pastes three times etc.
   - `z Enter` calibries cursor to the top.
   - `Ctrl g` shows info about current position in file.
 
@@ -101,6 +107,10 @@ $ echo $?
 - `:tabs` shows tabs.
 - `gt`, `gT` moves tabs forwards, resp. backwards.
 - `:tabclose` closes tab.
+
+#### Registers
+- `:reg` shows nice vim registers.
+- `"2p` pastes from the second register.
 
 #### ~/.vimrc
 ```vim
