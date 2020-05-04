@@ -1,6 +1,7 @@
 - [BASH Shell](#bash-shell)
   * [vim](#vim)
     + [Visual mode](#visual-mode)
+    + [Buffers](#buffers)
     + [Registers](#registers)
     + [Macros](#macros)
     + [Tabs](#tabs)
@@ -124,6 +125,18 @@ $ echo $?
   - `:'<,'>right` alings selection to right
   - `:'<,'>left` alings selection to left
 
+#### Buffers
+To work with multiple file:
+- `vim file1.txt file2.txt` opens two files to edit.
+- `:e file2.txt` open file to edit.
+- `:ls` shows opened.
+- `:b2`, `:buffer 2` edits second.
+- `:buffer file2.txt` edits by filename.
+- `:bn` edits next.
+- `:bf` edits first.
+- `:bf` edits last.
+- `:bd` removes actual buffer, `:bd1`, `:bd file.txt`, `:1,3bd`, `:%bd`.
+
 #### Registers
 - `:reg` shows nice vim registers.
 - `"2p` pastes from the second register.
@@ -155,6 +168,7 @@ Useful settings:
 - `si` inherites cursor start by new line.
 - `ic` ignore-case for all searches and replaces.
 - `hls` highlighted search results.
+- `list` show hidden characters (tabs, new lines)
 - `expandtab` spaces instead of tabs.
 - `showcmd` command completion hints.
 - `bg=light`, `bg=dark` background theme.
@@ -192,6 +206,9 @@ set showcmd
 set ai
 " Smart starting by new line.
 set si
+
+" Unsaved buffers as hidden - enables to switch without saving
+set hidden
 
 " Show hidden characters (tabs, new lines)
 " set list
