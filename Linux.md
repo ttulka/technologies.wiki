@@ -384,6 +384,7 @@ grep "final class" -r src/ --include=*.java
 - `du -h \home` shows disk usage for directories in human-readable form.
 - `du -sch ./*` size of current directory. 
 - `sudo netstat -tulpn | grep LISTEN` lists all open ports.
+- `function try { until $@; do sleep 2; done; }` used like `try <command>` tries again until <command> succeeds.
 
 ### sed
 Sed (**s**tream **ed**itor) is as a line oriented filter. 
