@@ -171,6 +171,7 @@ Useful settings:
 - `list` show hidden characters (tabs, new lines)
 - `expandtab` spaces instead of tabs.
 - `showcmd` command completion hints.
+- `wrap` wraps text.
 - `bg=light`, `bg=dark` background theme.
 
 Default settings in `~/.vimrc`.
