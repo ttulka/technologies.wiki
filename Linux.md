@@ -42,6 +42,7 @@
 - `Ctrl-l` clears the screen (same as `clear`).
 - `Ctrl-r` shows the history (start typing to search).
 
+- `"$A"` double quotes dereference variables, `'$A'` single quotes go literal.
 - `!!` last command (`sudo !!` runs last cmd as su).
 - `!$` last command argument  (`mkdir mydir` and `cd !$`)
 - `?` env variable contains the return value of the last executed command.
@@ -53,6 +54,12 @@ $ echo $?
 $ echo $?
 0
 ```
+- `` `cmd` ``, `$(cmd)` runs command:
+```sh
+echo `ls`
+echo $($(echo ls))
+```
+
 
 - `nohup` no hang up. Cmd continues execution even when terminal is closed (`nohup cp ~/bigfile .`).
 
