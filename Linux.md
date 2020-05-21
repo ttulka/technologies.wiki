@@ -41,6 +41,7 @@
 - `Ctrl-u` cuts the line backwards from the current position.
 - `Ctrl-l` clears the screen (same as `clear`).
 - `Ctrl-r` shows the history (start typing to search).
+- Commands starting with comma don't go to history.
 
 - `"$A"` double quotes dereference variables, `'$A'` single quotes go literal.
 - `!!` last command (`sudo !!` runs last cmd as su).
