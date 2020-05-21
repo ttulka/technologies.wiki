@@ -32,7 +32,7 @@
 - `Ctrl-e` to the end of the command line.
 - `Ctrl-d` delete a character the cursor is currently upon.
 - `Ctrl-f` forwards one char at the time.
-- `Ctrl-b` backwards one char at the time.
+- `Ctrl-b` backwards one char at the time. 
 - `Alt-f` forwards one word at the time.
 - `Alt-b` backwards one word at the time.
 - `Alt-u` uppercases one word at the current position.
@@ -59,9 +59,9 @@ $ echo $?
 echo `ls`
 echo $($(echo ls))
 ```
-
-
 - `nohup` no hang up. Cmd continues execution even when terminal is closed (`nohup cp ~/bigfile .`).
+- `ls file.{jpg,png}` expands to `ls file.jpg file.png`.
+- `ls f{1..3}` expands to `ls f1 f2 f3`.
 
 ### vim
 - `i`, `a`, `R` switches into insert mode (insert, append, replace).
