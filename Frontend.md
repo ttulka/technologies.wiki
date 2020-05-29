@@ -422,4 +422,5 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Easing Functions Cheat Sheet](https://easings.net/)
 - [CSS Counters](https://dev.to/eddyvinck/using-css-counters-is-easy-as-1-2-3-357k)
 - [Autoprefixer CSS](https://autoprefixer.github.io/)
+- [Free HTML Templates](http://www.mashup-template.com/)
 - https://caniuse.com
