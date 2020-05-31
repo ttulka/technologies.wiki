@@ -424,3 +424,4 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Autoprefixer CSS](https://autoprefixer.github.io/)
 - [Free HTML Templates](http://www.mashup-template.com/)
 - https://caniuse.com
+- https://favicon.io
