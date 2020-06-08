@@ -426,3 +426,4 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Free icons](https://lineicons.com)
 - https://caniuse.com
 - https://favicon.io
+- https://a.singlediv.com
