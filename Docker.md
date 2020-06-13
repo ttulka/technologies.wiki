@@ -417,3 +417,4 @@ Kinds of objects:
 - [Understanding and Hardening
 Linux Containers](https://www.nccgroup.trust/globalassets/our-research/us/whitepapers/2016/april/ncc_group_understanding_hardening_linux_containers-1-1.pdf)
 - [dive: tool for exploring Docker layers](https://github.com/wagoodman/dive)
+- [DockerSlim: tool for minimizing images](https://dockersl.im)
