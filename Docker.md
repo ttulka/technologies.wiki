@@ -209,6 +209,11 @@ dcoker container run --memory 256M --cpus 0.25 ... # limits resources
 docker image inspect myimage   # shows image's layers
 ```
 
+Image size can be optimized by dropping all ghost layers:
+```sh
+docker build --squash .
+```
+
 ### Image arguments
 `ARG` variables are only available in the build-time. Use `ENV` to be available in the run-time.
 ```dockerfile
