@@ -17,6 +17,7 @@
     + [Links to Files](#links-to-files)
   * [Processes](#processes)
   * [Users and Groups](#users-and-groups)
+    + [Permissions](#permissions)
   * [Command Tips](#command-tips)
   * [sed](#sed)
   * [awk](#awk)
@@ -360,6 +361,18 @@ grep "final class" -r src/ --include=*.java
 - `groups [username]` shows groups the [current] user is in.
 - `chown -R root:root .` changes this directory and subdirectories to root:root.
 
+#### Permissions
+| rwx | bin | oct |
+| --- | --- | --- |
+| --- | 000 |  0  |
+| --x | 001 |  1  |
+| -w- | 010 |  2  |
+| -wx | 011 |  3  |
+| r-- | 100 |  4  |
+| r-x | 101 |  5  |
+| rw- | 110 |  6  |
+| rwx | 111 |  7  |
+
 ### Command Tips
 
 - `cd` to the home dir.
@@ -509,6 +522,19 @@ $ for i in {1..5}; do echo $i; done
 - `tc qdisc add dev eth0 root netem loss 0.1%` - packet loss
 - `tc qdisc add dev eth0 root netem duplicate 1%` - packet duplication
 - `tc qdisc add dev eth0 root netem corrupt 0.1%` - packet corruption
+
+**Spoof your MAC address**
+```
+ifconfig eth0 down
+ifconfig eth0 hw ether 00:11:22:33:44:55
+ifconfig eth0 up
+```
+
+**Assign new IP from DHCP**
+DHCP server assigns IP addresses to all the systems on the subnet and keeps log files of which IP address is allocated to which machine at any one time. This makes it a great resource for forensic analysts to trace hackers with after an attack.
+```
+dhclient eth0
+```
 
 ## Kernel
 Kernel starts with `/sbin/init` as PID 1, subsequently reads `/etc/inittab`.
