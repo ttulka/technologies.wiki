@@ -183,7 +183,7 @@ Useful settings:
 - `wrap` wraps text.
 - `bg=light`, `bg=dark` background theme.
 
-Default settings in `~/.vimrc`.
+Default settings in `~/.vimrc`
 ```vim
 set encoding=utf-8
 
