@@ -4,3 +4,4 @@ TBD
 - https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html
 - https://www.elastic.co/guide/en/elasticsearch/plugins/current/alerting.html
 - https://www.elastic.co/guide/en/elasticsearch/plugins/current/plugin-authors.html
+- https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html
