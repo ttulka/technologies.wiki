@@ -421,6 +421,7 @@ customElements.define('buy-button', class extends HTMLElement {
 - [List of "transitionable" Properties](https://www.w3.org/TR/css-transitions-1/#animatable-properties)
 - [Easing Functions Cheat Sheet](https://easings.net/)
 - [CSS Counters](https://dev.to/eddyvinck/using-css-counters-is-easy-as-1-2-3-357k)
+- [Web Component in 33 Ways](https://webcomponents.dev/blog/all-the-ways-to-make-a-web-component/)
 - [Autoprefixer CSS](https://autoprefixer.github.io/)
 - [Free HTML Templates](http://www.mashup-template.com/)
 - Free icons: [1](https://lineicons.com), [2](https://www.flaticon.com)
