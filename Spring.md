@@ -112,6 +112,9 @@ public Flux<Comment> querySingerComments(@PathVariable String singer) {
 }
 ```
 
+## Spring Security
+![Spring Security Core Processing Model](https://raw.githubusercontent.com/ttulka/technologies/master/assets/spring-security-core-model.png)
+
 ## References
 - Enríquez, Salazar: Software Architecture with Spring 5.0
 - https://www.javaworld.com/article/3288219/spring-framework/mastering-spring-framework-5-part-2-spring-webflux.amp.html
