@@ -12,7 +12,7 @@ kubectl run mypod --image=myimage   # runs myimage docker container as a pod
 kubectl describe pod mypod   # describes the pod
 ```
 
-```yaml
+```yml
 # pod-definition.yml
 apiVersion: v1
 kind: Pod
