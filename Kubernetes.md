@@ -6,13 +6,13 @@ kubectl get nodes
 **Cluster** - a set of nodes grouped together.
 
 **Pod** - a basic kind of k8s objects, a group of containers (typically of different kind).
-```
+```sh
 kubectl get pods   # lists pods
 kubectl run mypod --image=myimage   # runs myimage docker container as a pod
 kubectl describe pod mypod   # describes the pod
 ```
 
-```
+```yaml
 # pod-definition.yml
 apiVersion: v1
 kind: Pod
@@ -29,7 +29,7 @@ spec:
     - name: MY_VAR
       value: test123
 ```
-```
+```sh
 kubectl create -f pod-definition.yml
 ```
 
