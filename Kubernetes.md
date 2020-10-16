@@ -9,6 +9,7 @@ kubectl get nodes
 ```sh
 kubectl get pods   # lists pods
 kubectl run mypod --image=myimage   # runs myimage docker container as a pod
+kubectl get pods mypod   # shows info about the pod
 kubectl describe pod mypod   # describes the pod
 ```
 
