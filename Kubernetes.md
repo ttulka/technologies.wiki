@@ -1,5 +1,9 @@
-**Node** (Minion) - a physical or virtual machine.
+```sh
+kubectl get all   # shows all objects
 ```
+
+**Node** (Minion) - a physical or virtual machine.
+```sh
 kubectl get nodes
 ```
 
@@ -68,5 +72,67 @@ kubectl get replicaset   # shows the set
 kubectl describe replicaset myreplica
 kubectl get pods   # shows three pods
 kubectl edit replicaset myreplica   # edit currently running config
-kubectl scale replicaset myreplica --replicas=5   # scales the replicaset
+kubectl scale replicaset --replicas=5 myreplica   # scales the replicaset
+```
+
+## Deployments
+Seamlesly deploys k8s objects.
+
+```yaml
+# deployment.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydeployment
+spec:
+  selector:
+    machLabels:
+      app: myapp
+  replicas: 3
+  template:
+    metadata:
+      name: mypod
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: myimage-container
+        image: myimage
+```
+```sh
+kubectl create -f deployment.yml
+kubectl get deployments
+kubectl scale deployment --replicas=3 mydeployment
+```
+
+### Update and Rollout
+Rolling update is the default deployment strategy.
+
+```sh
+kubectl rollout status deployment/mydeployment   # status log
+kubectl apply -f deployment.yml   # updates deployment
+kubectl rollout history deployment/mydeployment   # shows revisions
+kubectl rollout undo deployment/mydeployment   # rollbacks changes
+kubectl delete  deployment mydeployment   # deletes deployment
+```
+
+## Networking
+IP address is assigned to a Pod.
+
+## Services
+
+```yaml
+# service.yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: myservice
+spec:
+  type: NodePort
+  ports:
+  - targetPort: 80
+    port: 80
+    nodePort: 30008
+  selector:
+    app: myapp
 ```
