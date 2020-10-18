@@ -150,22 +150,6 @@ docker run -d --name=worker worker --link db:db --link redis:redis
 
 With k8s:
 ```yaml
-# redis-service.yml
-apiVersion: v1
-kind: Service
-metadata: 
-  labels: 
-    app: redis
-  name: redis
-spec: 
-  clusterIP: None
-  ports:
-  - name: redis-service
-    port: 6379
-    targetPort: 6379
-  selector: 
-    app: redis
-
 # redis-deployment.yml
 apiVersion: apps/v1
 kind: Deployment
@@ -190,21 +174,21 @@ spec:
         - containerPort: 6379
           name: redis
 
-# db-service.yml
+# redis-service.yml
 apiVersion: v1
 kind: Service
 metadata: 
   labels: 
-    app: db
-  name: db
+    app: redis
+  name: redis
 spec: 
   clusterIP: None
-  ports: 
-  - name: db
-    port: 5432
-    targetPort: 5432
+  ports:
+  - name: redis-service
+    port: 6379
+    targetPort: 6379
   selector: 
-    app: db
+    app: redis
 
 # db-deployment.yml
 apiVersion: apps/v1
@@ -256,21 +240,21 @@ spec:
     requests:
       storage: 1Gi
 
-# vote-service.yml
+# db-service.yml
 apiVersion: v1
 kind: Service
-metadata:
-  name: vote
-  labels:
-    apps: vote
-spec:
-  type: LoadBalancer
-  ports:
-    - port: 5000
-      targetPort: 80
-      name: vote-service
-  selector:
-    app: vote
+metadata: 
+  labels: 
+    app: db
+  name: db
+spec: 
+  clusterIP: None
+  ports: 
+  - name: db
+    port: 5432
+    targetPort: 5432
+  selector: 
+    app: db
 
 # vote-deployment.yml
 apiVersion: apps/v1
@@ -296,21 +280,21 @@ spec:
         - containerPort: 80
           name: vote
 
-# result-service.yml
+# vote-service.yml
 apiVersion: v1
 kind: Service
 metadata:
-  name: result
+  name: vote
   labels:
-    app: result
+    apps: vote
 spec:
   type: LoadBalancer
   ports:
-  - port: 5001
-    targetPort: 80
-    name: result-service
+    - port: 5000
+      targetPort: 80
+      name: vote-service
   selector:
-    app: result
+    app: vote
 
 # result-deployment.yml
 apiVersion: apps/v1
@@ -336,17 +320,21 @@ spec:
         - containerPort: 80
           name: result
 
-# worker-service.yml
+# result-service.yml
 apiVersion: v1
 kind: Service
-metadata: 
-  labels: 
-    apps: worker
-  name: worker
-spec: 
-  clusterIP: None
-  selector: 
-    app: worker
+metadata:
+  name: result
+  labels:
+    app: result
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 5001
+    targetPort: 80
+    name: result-service
+  selector:
+    app: result
 
 # worker-deployment.yml
 apiVersion: apps/v1
@@ -368,4 +356,16 @@ spec:
       containers: 
       - image: worker
         name: worker
+
+# worker-service.yml
+apiVersion: v1
+kind: Service
+metadata: 
+  labels: 
+    apps: worker
+  name: worker
+spec: 
+  clusterIP: None
+  selector: 
+    app: worker
 ```
