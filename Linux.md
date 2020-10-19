@@ -6,7 +6,7 @@
     + [Macros](#macros)
     + [Tabs](#tabs)
     + [Settigs](#settings)
-  * [Input & Output](#input-output)
+  * [Input & Output](#input--output)
   * [Files](#files)
     + [Finding Files](#finding-files)
     + [Removing Files](#removing-files)
