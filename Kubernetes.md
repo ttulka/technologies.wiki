@@ -18,6 +18,8 @@ kubectl run mypod --image=myimage   # runs myimage docker container as a pod
 kubectl get pods mypod   # shows info about the pod
 kubectl describe pod mypod   # describes the pod
 kubectl edit pod mypod   # edit currently running config
+kubectl exec -it mypod sh   # executes 'sh' command on the pod interactively
+kubectl logs mypod   # shows log messages for the pod
 ```
 
 ```yaml
@@ -76,7 +78,8 @@ kubectl scale replicaset --replicas=5 myreplica   # scales the replicaset
 ```
 
 ## Deployments
-Seamlesly deploys k8s objects.
+Deployments are ReplicaSets with rolling updates.
+- Seamlesly deploys k8s objects.
 
 ```yaml
 # deployment.yml
@@ -109,18 +112,26 @@ kubectl scale deployment --replicas=3 mydeployment
 Rolling update is the default deployment strategy.
 
 ```sh
-kubectl rollout status deployment/mydeployment   # status log
+kubectl rollout status deployment mydeployment   # status log
 kubectl apply -f deployment.yml   # updates deployment
-kubectl rollout history deployment/mydeployment   # shows revisions
-kubectl rollout undo deployment/mydeployment   # rollbacks changes
-kubectl delete  deployment mydeployment   # deletes deployment
+kubectl rollout history deployment mydeployment   # shows revisions
+kubectl rollout undo deployment mydeployment   # rollbacks changes
+kubectl delete deployment mydeployment   # deletes deployment
 ```
 
 ## Networking
-IP address is assigned to a Pod.
+IP address is assigned to a Pod `<service>.<namespace>.svc.cluster.local`.
+
+```sh
+nslookup db
+cat /etc/resolv.conf
+```
 
 ## Services
 Are access points for users.
+- Pods are not meant to be visible from inside the cluster.
+- Services must be used to expose the pods to other services or external users.
+- Services are long-running objects, pods are short-living.
 
 ```yaml
 # service.yml
@@ -136,6 +147,118 @@ spec:
     nodePort: 30008
   selector:
     app: myapp
+```
+
+Types can be:
+- `ClusterIP` - only accessible from inside the cluster, not externally.
+  - Typical choice for microservices.
+- `NodePort` - exposed to the ouside world.
+  - Typical choice for webapps.
+
+## Namespaces
+K8s uses directories for objects.
+
+```sh
+kubectl get ns   # shows namespaces
+kubectl get po -n kube-system
+```
+
+## Persistent Volumes
+
+**PersistentVolume (PV)** - Storing data locally in a directory of the host.
+
+```yaml
+# db-deployment.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  labels:
+    app: db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+      - name: db
+        image: postgres:9.4
+        volumeMounts:
+        - name: db-data
+          mountPath: /var/lib/postgresql/data
+      volumes:
+      - name: db-data
+        hostPath:
+          path: /mnt/some/dir/data/
+          type: DirectoryOrCreate
+```
+
+**PersistentVolumeClaim (PVC)** - Separate configuration of volumes to be referenced from the deployment.
+- K8s search all volume definitions to satisfy the claim. 
+- `storageClassName` can optionaly be used to select a particular volume.
+
+```yaml
+# db-deployment.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  labels:
+    app: db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+      - name: db
+        image: postgres:9.4
+        volumeMounts:
+        - name: db-data
+          mountPath: /var/lib/postgresql/data
+      volumes:
+      - name: db-data
+        persistentVolumeClaim:
+          claimName: postgres-pvc
+```
+```yaml
+# db-storage.yml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+spec:
+  storageClassName: mylocalstorage
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: local-storage
+spec:
+  storageClassName: mylocalstorage
+  capacity:
+    storage: 10Gi
+  accessModes:
+  - ReadWriteOnce
+  hostPath:
+    path: /mnt/some/dir/data/
+    type: DirectoryOrCreate
+
 ```
 
 ## Application Stack
