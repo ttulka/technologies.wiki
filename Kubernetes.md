@@ -12,6 +12,11 @@ kubectl get nodes
 **Pod** - a basic kind of k8s objects, a group of containers (typically of different kind).
 
 ## Pods
+
+- Each pod has a unique IP address in the Kubernetes cluster.
+- Pod can have multiple containers. The containers share the same port space, as such they can communicate via localhost.
+- Containers in a pod share the same volume, same ip, port space, IPC namespace.
+
 ```sh
 kubectl get pods   # lists pods
 kubectl run mypod --image=myimage   # runs myimage docker container as a pod
@@ -43,6 +48,36 @@ spec:
 kubectl create -f pod-definition.yml
 kubectl delete pod mypod
 ```
+
+## Services
+Are access points for users.
+- Pods are not meant to be visible from inside the cluster.
+- Services must be used to expose the pods to other services or external users.
+- Services are long-running objects, pods are short-living.
+
+Services do the heavy lifting, of discovering services and load balancing between Pods (instances).
+
+```yaml
+# service.yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: myservice
+spec:
+  type: NodePort
+  ports:
+  - targetPort: 80
+    port: 80
+    nodePort: 30008
+  selector:
+    app: myapp
+```
+
+Types can be:
+- `ClusterIP` - only accessible from inside the cluster, not externally.
+  - Typical choice for microservices.
+- `NodePort` - exposed to the ouside world.
+  - Typical choice for webapps.
 
 ## ReplicaSets 
 A new recommended alternative to Replication Controllers.
@@ -80,6 +115,8 @@ kubectl scale replicaset --replicas=5 myreplica   # scales the replicaset
 ## Deployments
 Deployments are ReplicaSets with rolling updates.
 - Seamlesly deploys k8s objects.
+
+The Deployment resource automates the process of moving from one version of the application to the next, with zero downtime and in case of failures, it enables us to quickly roll back to the previous version.
 
 ```yaml
 # deployment.yml
@@ -126,34 +163,6 @@ IP address is assigned to a Pod `<service>.<namespace>.svc.cluster.local`.
 nslookup db
 cat /etc/resolv.conf
 ```
-
-## Services
-Are access points for users.
-- Pods are not meant to be visible from inside the cluster.
-- Services must be used to expose the pods to other services or external users.
-- Services are long-running objects, pods are short-living.
-
-```yaml
-# service.yml
-apiVersion: v1
-kind: Service
-metadata:
-  name: myservice
-spec:
-  type: NodePort
-  ports:
-  - targetPort: 80
-    port: 80
-    nodePort: 30008
-  selector:
-    app: myapp
-```
-
-Types can be:
-- `ClusterIP` - only accessible from inside the cluster, not externally.
-  - Typical choice for microservices.
-- `NodePort` - exposed to the ouside world.
-  - Typical choice for webapps.
 
 ## Namespaces
 K8s uses directories for objects.
