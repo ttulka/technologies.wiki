@@ -1,3 +1,13 @@
+- [Pods](#pods)
+- [Services](#services)
+- [ReplicaSets](#replicasets)
+- [Deployments](#deployments)
+  * [Update and Rollout](#update-and-rollout)
+- [Networking](#networking)
+- [Namespaces](#namespaces)
+- [Persistent Volumes](#persistent-volumes)
+- [Application Stack Example](#application-stack-example)
+
 ```sh
 kubectl get all   # shows all objects
 ```
@@ -270,7 +280,7 @@ spec:
 
 ```
 
-## Application Stack
+## Application Stack Example
 With Docker:
 ```sh
 docker run -d --name=redis redis
