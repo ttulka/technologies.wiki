@@ -315,7 +315,8 @@ ALTER TABLE products RENAME TO items;
 - To allow other roles to use it, privileges must be granted.
 
 
-| Privilege 	|	Abbreviation	| Applicable Object Types |
+| Privilege 	| Abbreviation		| Applicable Object Types |
+| ------------- | ----------------- | ----------------------- |
 | `SELECT`		| r (“read”)		| LARGE OBJECT, SEQUENCE, TABLE (and table-like objects), table column |
 | `INSERT`		| a (“append”)		| TABLE, table column |
 | `UPDATE`		| w (“write”)		| LARGE OBJECT, SEQUENCE, TABLE, table column |
