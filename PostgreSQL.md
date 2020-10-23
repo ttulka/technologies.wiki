@@ -29,6 +29,262 @@ SELECT version();
 
 -- show current user
 SELECT session_user, current_user;
+
+-- random between 0 and 1
+SELECT random();
+```
+
+## Data Types 
+
+### Numeric Types
+
+| Name	| Storage Size	| Description	| Range |
+| ----- | ------------- | ------------- | ----- |
+| smallint	| 2 bytes	| small-range integer	| -32768 to +32767 |
+| integer	| 4 bytes	| typical choice for integer	| -2147483648 to +2147483647 |
+| bigint	| 8 bytes	| large-range integer	| -9223372036854775808 to +9223372036854775807 |
+| decimal	| variable	| user-specified precision, exact	| up to 131072 digits before the decimal point; up to 16383 digits after the decimal point |
+| numeric	| variable	| user-specified precision, exact	| up to 131072 digits before the decimal point; up to 16383 digits after the decimal point |
+| real	| 4 bytes	| variable-precision, inexact	| 6 decimal digits precision |
+| double precision	| 8 bytes	| variable-precision, inexact	| 15 decimal digits precision |
+| smallserial	| 2 bytes	| small autoincrementing integer	| 1 to 32767 |
+| serial	| 4 bytes	| autoincrementing integer	| 1 to 2147483647 |
+| bigserial	| 8 bytes	| large autoincrementing integer	| 1 to 9223372036854775807 |
+
+### Serial Types
+
+The data types `smallserial`, `serial` and `bigserial` are not true types, but merely a notational convenience for creating unique identifier columns:
+
+```sql
+CREATE TABLE tablename (
+    colname SERIAL
+);
+
+-- is equivalent to specifying:
+
+CREATE SEQUENCE tablename_colname_seq AS integer;
+CREATE TABLE tablename (
+    colname integer NOT NULL DEFAULT nextval('tablename_colname_seq')
+);
+ALTER SEQUENCE tablename_colname_seq OWNED BY tablename.colname;
+```
+
+### Monetary Types
+
+The `money` type stores a currency amount with a fixed fractional precision.
+
+### Character Types
+
+There is no performance difference among these three types in PostgreSQL.
+
+| Name	| Description |
+| ----- | ----------- |
+| character varying(n), varchar(n)	| variable-length with limit |
+| character(n), char(n)	| fixed-length, blank padded |
+| text	| variable unlimited length |
+
+### Binary Data Types
+
+The `bytea` data type allows storage of binary strings.
+
+```sql
+SELECT '\xDEADBEEF';
+```
+
+#### Escape Format
+
+| Decimal Octet Value  | Description | Escaped Input | Example | Hex |
+| -------------------- | ----------- | ------------- | ------- | --- |
+| 0	| zero octet	| '\000'	| '\000'::bytea	| \x00 |
+| 39	| single quote	| '''' or '\047'	| ''''::bytea	| \x27 |
+| 92	| backslash	| '\\' or '\134'	| '\\'::bytea	| \x5c |
+| 0 to 31 and 127 to 255	| “non-printable” octets	| '\xxx' (octal value)	| '\001'::bytea	| \x01 |
+
+### Enumerated Types
+
+Enumerated (enum) types are data types that comprise a static, ordered set of values.
+
+```sql
+CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy');
+CREATE TABLE person (
+    name text,
+    current_mood mood
+);
+INSERT INTO person VALUES ('Moe', 'happy');
+SELECT * FROM person WHERE current_mood = 'happy';
+```
+
+Enum labels are case sensitive, so `'happy'` is not the same as `'HAPPY'`. White space in the labels is significant too.
+
+### Geometric Types
+
+| Name	| Storage Size	| Description	| Representation |
+| ----- | ------------- | ------------- | -------------- |
+| point	| 16 bytes	| Point on a plane	| (x,y) |
+| line	| 32 bytes	| Infinite line	| {A,B,C} |
+| lseg	| 32 bytes	| Finite line segment	| ((x1,y1),(x2,y2)) |
+| box	| 32 bytes	| Rectangular box	| ((x1,y1),(x2,y2)) |
+| path	| 16+16n bytes	| Closed path (similar to polygon)	| ((x1,y1),...) |
+| path	| 16+16n bytes	| Open path	| [(x1,y1),...] |
+| polygon	| 40+16n bytes	| Polygon (similar to closed path)	| ((x1,y1),...) |
+| circle	| 24 bytes	| Circle	| <(x,y),r> (center point and radius) |
+
+### Text Search Types
+
+PostgreSQL provides two data types that are designed to support *full text search*.
+- `tsvector`
+- `tsquery`
+
+A `tsvector` value is a sorted list of distinct lexemes, which are words that have been normalized to merge different variants of the same word.
+
+```sql
+SELECT 'The Fat Rats'::tsvector;
+      tsvector      
+--------------------
+ 'Fat' 'Rats' 'The'
+```
+
+A `tsquery` value stores lexemes that are to be searched for, and can combine them using the Boolean operators `&` (AND), `|` (OR), and `!` (NOT), as well as the phrase search operator `<->` (FOLLOWED BY).
+
+```sql
+SELECT 'fat & (rat | cat)'::tsquery;
+          tsquery          
+---------------------------
+ 'fat' & ( 'rat' | 'cat' )
+```
+
+### UUID Type
+
+The data type `uuid` stores Universally Unique Identifiers (UUID) as defined by RFC 4122, ISO/IEC 9834-8:2005, and related standards.
+
+### JSON Types
+
+JSON data types are for storing JSON (JavaScript Object Notation) data, as specified in RFC 7159.
+- `json` - stores an exact copy of the input text
+- `jsonb` - stores data in decomposed binary format that makes it slightly slower to input due to added conversion overhead
+
+To implement efficient query mechanisms for these data types, PostgreSQL also provides the `jsonpath` data type.
+
+```sql
+-- Simple scalar/primitive value
+-- Primitive values can be numbers, quoted strings, true, false, or null
+SELECT '5'::json;
+
+-- Array of zero or more elements (elements need not be of same type)
+SELECT '[1, 2, "foo", null]'::json;
+
+-- Object containing pairs of keys and values
+-- Note that object keys must always be quoted strings
+SELECT '{"bar": "baz", "balance": 7.77, "active": false}'::json;
+
+-- Arrays and objects can be nested arbitrarily
+SELECT '{"foo": [true, "bar"], "tags": {"a": 1, "b": null}}'::json;
+```
+
+```sql
+SELECT '{"reading": 1.230e-5}'::json, '{"reading": 1.230e-5}'::jsonb;
+
+         json          |          jsonb          
+-----------------------+-------------------------
+ {"reading": 1.230e-5} | {"reading": 0.00001230}
+```
+
+#### `jsonb` Containment and Existence
+
+Testing containment is an important capability of `jsonb`. 
+
+```sql
+SELECT '[1, 2, 3]'::jsonb @> '[3, 1]'::jsonb;  -- true
+SELECT '["foo", "bar"]'::jsonb @> '"bar"'::jsonb;  -- true
+SELECT '{"foo": {"bar": "baz"}}'::jsonb @> '{"foo": {}}'::jsonb;  -- true
+SELECT '{"foo": {"bar": "baz"}}'::jsonb @> '{"bar": "baz"}'::jsonb;  -- false
+```
+
+`jsonb` has an existence operator: it tests whether a string appears as an object key or array element at the top level:
+
+```sql
+SELECT '["foo", "bar", "baz"]'::jsonb ? 'bar';  -- true
+SELECT '{"foo": "bar"}'::jsonb ? 'foo';  -- true
+SELECT '{"foo": "bar"}'::jsonb ? 'bar';  -- false
+SELECT '"foo"'::jsonb ? 'foo';  -- true
+```
+
+#### `jsonb` Indexing
+
+GIN indexes can be used to efficiently search for keys or key/value pairs occurring within a large number of documents.
+
+```sql
+CREATE INDEX idxgin ON api USING GIN (jdoc);
+
+-- Find documents in which the key "company" has value "Magnafone"
+SELECT jdoc->'guid', jdoc->'name' FROM api WHERE jdoc @> '{"company": "Magnafone"}';
+
+-- Find documents in which the key "tags" contains key or array element "qui"
+SELECT jdoc->'guid', jdoc->'name' FROM api WHERE jdoc -> 'tags' ? 'qui';
+```
+
+GIN index supports `@@` and `@?` operators, which perform jsonpath matching:
+
+```sql
+SELECT jdoc->'guid', jdoc->'name' FROM api WHERE jdoc @@ '$.tags[*] == "qui"';
+
+SELECT jdoc->'guid', jdoc->'name' FROM api WHERE jdoc @@ '$.tags[*] ? (@ == "qui")';
+```
+
+### Arrays
+
+PostgreSQL allows columns of a table to be defined as variable-length multidimensional arrays.
+
+```sql
+CREATE TABLE sal_emp (
+    name            text,
+    pay_by_quarter  integer[],
+    schedule        text[][]
+);
+
+CREATE TABLE tictactoe (
+    squares   integer[3][3]
+);
+
+INSERT INTO sal_emp
+    VALUES ('Bill',
+    '{10000, 10000, 10000, 10000}',
+    '{{"meeting", "lunch"}, {"training"}}');
+
+SELECT name FROM sal_emp WHERE pay_by_quarter[1] <> pay_by_quarter[2];
+```
+
+### Composite Types
+
+A composite type represents the structure of a row or record; it is essentially just a list of field names and their data types.
+
+```sql
+CREATE TYPE inventory_item AS (
+    name            text,
+    supplier_id     integer,
+    price           numeric
+);
+
+CREATE TABLE on_hand (
+    item      inventory_item,
+    count     integer
+);
+
+INSERT INTO on_hand VALUES (ROW('fuzzy dice', 42, 1.99), 1000);
+```
+
+### Domain Types
+
+A domain is a user-defined data type that is based on another underlying type. 
+- can have constraints that restrict its valid values
+
+```sql
+CREATE DOMAIN posint AS integer CHECK (VALUE > 0);
+
+CREATE TABLE mytable (id posint);
+
+INSERT INTO mytable VALUES(1);   -- works
+INSERT INTO mytable VALUES(-1);  -- fails
 ```
 
 ## Queries
@@ -194,6 +450,64 @@ CREATE TABLE people (
     height_cm numeric,
     height_in numeric GENERATED ALWAYS AS (height_cm / 2.54) STORED
 );
+```
+
+### Cross Joins
+
+For every possible combination of rows from T1 and T2 (i.e., a Cartesian product), the joined table will contain a row consisting of all columns in T1 followed by all columns in T2. 
+
+```sql
+T1 CROSS JOIN T2
+```
+
+`FROM T1 CROSS JOIN T2` is equivalent to `FROM T1 INNER JOIN T2 ON TRUE`. It is also equivalent to `FROM T1, T2`.
+
+### Combining Queries
+
+```sql
+query1 UNION [ALL] query2
+query1 INTERSECT [ALL] query2
+query1 EXCEPT [ALL] query2
+```
+
+Operations can also be nested and chained:
+
+```sql
+query1 UNION query2 UNION query3
+```
+
+### Common Table Expressions
+
+`WITH` provides a way to write auxiliary statements for use in a larger query.
+
+```sql
+WITH regional_sales AS (
+    SELECT region, SUM(amount) AS total_sales
+    FROM orders
+    GROUP BY region
+), top_regions AS (
+    SELECT region
+    FROM regional_sales
+    WHERE total_sales > (SELECT SUM(total_sales)/10 FROM regional_sales)
+)
+SELECT region,
+       product,
+       SUM(quantity) AS product_units,
+       SUM(amount) AS product_sales
+FROM orders
+WHERE region IN (SELECT region FROM top_regions)
+GROUP BY region, product;
+```
+
+Using optional `RECURSIVE`, a query can refer to its own output:
+
+```sql
+WITH RECURSIVE t(n) AS (
+    VALUES (1)
+  UNION ALL
+    SELECT n+1 FROM t WHERE n < 100
+)
+SELECT sum(n) FROM t;
 ```
 
 ### Constraints
@@ -420,3 +734,44 @@ In addition to public and user-created schemas, each database contains a `pg_cat
 - `pg_catalog` is always effectively part of the search path.
 
 
+## Table Partitioning
+
+Partitioning refers to splitting what is logically one large table into smaller physical pieces.
+- Query performance can be improved dramatically in certain situations
+  - when most of the heavily accessed rows of the table are in a single partition or a small number of partitions
+- When queries or updates access a large percentage of a single partition, performance can be improved by taking advantage of sequential scan of that partition instead of using an index and random access reads scattered across the whole table.
+- Bulk loads and deletes can be accomplished by adding or removing partitions.
+- Seldom-used data can be migrated to cheaper and slower storage media.
+
+Built-in forms of partitioning:
+- **Range Partitioning**
+  - The table is partitioned into “ranges” defined by a key column or set of columns, with no overlap between the ranges of values assigned to different partitions.
+- **List Partitioning**
+  - The table is partitioned by explicitly listing which key values appear in each partition.
+- **Hash Partitioning**
+  - The table is partitioned by specifying a modulus and a remainder for each partition. 
+
+```sql
+CREATE TABLE measurement (
+    city_id         int not null,
+    logdate         date not null,
+    peaktemp        int,
+    unitsales       int
+) PARTITION BY RANGE (logdate);
+
+CREATE TABLE measurement_y2006m02 PARTITION OF measurement
+    FOR VALUES FROM ('2006-02-01') TO ('2006-03-01');
+
+CREATE TABLE measurement_y2006m03 PARTITION OF measurement
+    FOR VALUES FROM ('2006-03-01') TO ('2006-04-01');
+
+...
+```
+
+Implement sub-partitioning, specify the `PARTITION BY` clause:
+
+```sql
+CREATE TABLE measurement_y2006m02 PARTITION OF measurement
+    FOR VALUES FROM ('2006-02-01') TO ('2006-03-01')
+    PARTITION BY RANGE (peaktemp);
+```
