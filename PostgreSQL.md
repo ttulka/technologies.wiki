@@ -557,6 +557,28 @@ CREATE TABLE t1 (
 );
 ```
 
+### Indexes
+
+```sql
+CREATE INDEX col1_idx ON table1 (col1);
+```
+
+#### Covering Index
+
+An index specifically designed to include the columns needed by a particular type of query that you run frequently.
+
+```sql
+SELECT y FROM tab WHERE x = 'key';
+```
+
+Queries can be handeled as index-only scans, because `y` can be obtained from the index without visiting the heap:
+
+```sql
+CREATE INDEX tab_x_y ON tab(x) INCLUDE (y);
+```
+
+Because column `y` is not part of the index's search key, it does not have to be of a data type that the index can handle; it's merely stored in the index and is not interpreted by the index machinery.
+
 ### Modifying Tables
 
 #### Adding a Column
@@ -775,3 +797,65 @@ CREATE TABLE measurement_y2006m02 PARTITION OF measurement
     FOR VALUES FROM ('2006-02-01') TO ('2006-03-01')
     PARTITION BY RANGE (peaktemp);
 ```
+
+## Full Text Search
+
+TBD
+
+### GIN and GiST Index Types
+
+- **GIN** (Generalized Inverted Index)-based index.
+- **GiST** (Generalized Search Tree)-based index. 
+
+```sql
+CREATE INDEX name ON table USING GIN (column);
+```
+```sql
+CREATE INDEX name ON table USING GIST (column [ { DEFAULT | tsvector_ops } (siglen = number) ] );
+```
+
+GIN indexes are the preferred text search index type. As inverted indexes, they contain an index entry for each word (lexeme), with a compressed list of matching locations.
+
+- GIN indexes store only the words (lexemes) of tsvector values, and not their weight labels.
+
+A GiST index is lossy, meaning that the index might produce false matches, and it is necessary to check the actual table row to eliminate such false matches.
+
+- Each document is represented in the index by a fixed-length signature.
+
+## Concurrency Control
+
+Internally, data consistency is maintained by using a multiversion model (Multiversion Concurrency Control, MVCC).
+
+- Each SQL statement sees a snapshot of data (a database version) as it was some time ago, regardless of the current state of the underlying data.
+- Prevents statements from viewing inconsistent data produced by concurrent transactions performing updates on the same data rows, providing transaction isolation for each database session. 
+
+MVCC locks acquired for querying (reading) data do not conflict with locks acquired for writing data, and so reading never blocks writing and writing never blocks reading.
+
+Some DDL commands, currently only `TRUNCATE` and the table-rewriting forms of `ALTER TABLE`, are not MVCC-safe. 
+
+### Transaction Isolation
+
+The phenomena:
+
+- *dirty read* - A transaction reads data written by a concurrent uncommitted transaction.
+- *nonrepeatable read* - A transaction re-reads data it has previously read and finds that data has been modified by another transaction (that committed since the initial read).
+- *phantom read* - A transaction re-executes a query returning a set of rows that satisfy a search condition and finds that the set of rows satisfying the condition has changed due to another recently-committed transaction.
+- *serialization anomaly* - The result of successfully committing a group of transactions is inconsistent with all possible orderings of running those transactions one at a time.
+
+| Isolation Level	| Dirty Read	| Nonrepeatable Read	| Phantom Read	| Serialization Anomaly |
+| ----------------- | ------------- | --------------------- | ------------- | --------------------- |
+| Read uncommitted	| Allowed, but not in PG	| Possible	| Possible	| Possible |
+| Read committed (def)	| Not possible	| Possible	| Possible	| Possible |
+| Repeatable read	| Not possible	| Not possible	| Allowed, but not in PG	| Possible |
+| Serializable		| Not possible	| Not possible	| Not possible	| Not possible |
+
+In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode behaves like Read Committed.
+
+Serializable transactions are just Repeatable Read transactions which add nonblocking monitoring for dangerous patterns of read/write conflicts.
+
+To set the transaction isolation level of a transaction, use the command `SET TRANSACTION`.
+
+
+## References
+
+- https://www.postgresql.org/docs/13/transaction-iso.html
