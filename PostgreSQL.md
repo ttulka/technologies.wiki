@@ -855,7 +855,35 @@ Serializable transactions are just Repeatable Read transactions which add nonblo
 
 To set the transaction isolation level of a transaction, use the command `SET TRANSACTION`.
 
+## Performance
+
+PostgreSQL devises a *query plan* for each query it receives.
+
+`EXPLAIN` command can be used to see what query plan the planner creates for any query. 
+
+The structure of a query plan is a tree of *plan nodes*.
+
+- Nodes at the bottom level of the tree are *scan nodes*: they return raw rows from a table.
+  - Different types of scan nodes for different table access methods: 
+    - *sequential scans*, 
+    - *index scans*, and 
+    - *bitmap index scans*.
+  - If the query requires joining, aggregation, sorting, or other operations on the raw rows, then there will be additional nodes above the scan nodes to perform these operations.
+- The output of `EXPLAIN` has one line for each node in the plan tree, showing the basic node type plus the cost estimates that the planner made for the execution of that plan node.
+
+```sql
+EXPLAIN SELECT * FROM tenk1;
+
+                         QUERY PLAN
+-------------------------------------------------------------
+ Seq Scan on tenk1  (cost=0.00..458.00 rows=10000 width=244)
+ ```
+ - estimated start-up cost
+ - estimated total cost
+ - estimated number of rows output
+ - estimated average width of rows output
 
 ## References
 
 - https://www.postgresql.org/docs/13/transaction-iso.html
+- https://www.postgresql.org/docs/13/using-explain.html
