@@ -15,12 +15,12 @@ dropdb mydb
 
 # access database
 psql mydb
-\h     		# help
-\q     		# quit
-\d <table>	# describe table
-\dt+   		# list tables
-\dn+		# list schemas
-\c 			# info about connection
+\h        # help
+\q        # quit
+\d <table>  # describe table
+\dt+      # list tables
+\dn+    # list schemas
+\c      # info about connection
 ```
 
 ```sql
@@ -38,18 +38,18 @@ SELECT random();
 
 ### Numeric Types
 
-| Name	| Storage Size	| Description	| Range |
+| Name  | Storage Size  | Description | Range |
 | ----- | ------------- | ------------- | ----- |
-| smallint	| 2 bytes	| small-range integer	| -32768 to +32767 |
-| integer	| 4 bytes	| typical choice for integer	| -2147483648 to +2147483647 |
-| bigint	| 8 bytes	| large-range integer	| -9223372036854775808 to +9223372036854775807 |
-| decimal	| variable	| user-specified precision, exact	| up to 131072 digits before the decimal point; up to 16383 digits after the decimal point |
-| numeric	| variable	| user-specified precision, exact	| up to 131072 digits before the decimal point; up to 16383 digits after the decimal point |
-| real	| 4 bytes	| variable-precision, inexact	| 6 decimal digits precision |
-| double precision	| 8 bytes	| variable-precision, inexact	| 15 decimal digits precision |
-| smallserial	| 2 bytes	| small autoincrementing integer	| 1 to 32767 |
-| serial	| 4 bytes	| autoincrementing integer	| 1 to 2147483647 |
-| bigserial	| 8 bytes	| large autoincrementing integer	| 1 to 9223372036854775807 |
+| smallint  | 2 bytes | small-range integer | -32768 to +32767 |
+| integer | 4 bytes | typical choice for integer  | -2147483648 to +2147483647 |
+| bigint  | 8 bytes | large-range integer | -9223372036854775808 to +9223372036854775807 |
+| decimal | variable  | user-specified precision, exact | up to 131072 digits before the decimal point; up to 16383 digits after the decimal point |
+| numeric | variable  | user-specified precision, exact | up to 131072 digits before the decimal point; up to 16383 digits after the decimal point |
+| real  | 4 bytes | variable-precision, inexact | 6 decimal digits precision |
+| double precision  | 8 bytes | variable-precision, inexact | 15 decimal digits precision |
+| smallserial | 2 bytes | small autoincrementing integer  | 1 to 32767 |
+| serial  | 4 bytes | autoincrementing integer  | 1 to 2147483647 |
+| bigserial | 8 bytes | large autoincrementing integer  | 1 to 9223372036854775807 |
 
 ### Serial Types
 
@@ -77,11 +77,11 @@ The `money` type stores a currency amount with a fixed fractional precision.
 
 There is no performance difference among these three types in PostgreSQL.
 
-| Name	| Description |
+| Name  | Description |
 | ----- | ----------- |
-| character varying(n), varchar(n)	| variable-length with limit |
-| character(n), char(n)	| fixed-length, blank padded |
-| text	| variable unlimited length |
+| character varying(n), varchar(n)  | variable-length with limit |
+| character(n), char(n) | fixed-length, blank padded |
+| text  | variable unlimited length |
 
 ### Binary Data Types
 
@@ -95,10 +95,10 @@ SELECT '\xDEADBEEF';
 
 | Decimal Octet Value  | Description | Escaped Input | Example | Hex |
 | -------------------- | ----------- | ------------- | ------- | --- |
-| 0	| zero octet	| '\000'	| '\000'::bytea	| \x00 |
-| 39	| single quote	| '''' or '\047'	| ''''::bytea	| \x27 |
-| 92	| backslash	| '\\' or '\134'	| '\\'::bytea	| \x5c |
-| 0 to 31 and 127 to 255	| “non-printable” octets	| '\xxx' (octal value)	| '\001'::bytea	| \x01 |
+| 0 | zero octet  | '\000'  | '\000'::bytea | \x00 |
+| 39  | single quote  | '''' or '\047'  | ''''::bytea | \x27 |
+| 92  | backslash | '\\' or '\134'  | '\\'::bytea | \x5c |
+| 0 to 31 and 127 to 255  | “non-printable” octets  | '\xxx' (octal value)  | '\001'::bytea | \x01 |
 
 ### Enumerated Types
 
@@ -118,16 +118,16 @@ Enum labels are case sensitive, so `'happy'` is not the same as `'HAPPY'`. White
 
 ### Geometric Types
 
-| Name	| Storage Size	| Description	| Representation |
+| Name  | Storage Size  | Description | Representation |
 | ----- | ------------- | ------------- | -------------- |
-| point	| 16 bytes	| Point on a plane	| (x,y) |
-| line	| 32 bytes	| Infinite line	| {A,B,C} |
-| lseg	| 32 bytes	| Finite line segment	| ((x1,y1),(x2,y2)) |
-| box	| 32 bytes	| Rectangular box	| ((x1,y1),(x2,y2)) |
-| path	| 16+16n bytes	| Closed path (similar to polygon)	| ((x1,y1),...) |
-| path	| 16+16n bytes	| Open path	| [(x1,y1),...] |
-| polygon	| 40+16n bytes	| Polygon (similar to closed path)	| ((x1,y1),...) |
-| circle	| 24 bytes	| Circle	| <(x,y),r> (center point and radius) |
+| point | 16 bytes  | Point on a plane  | (x,y) |
+| line  | 32 bytes  | Infinite line | {A,B,C} |
+| lseg  | 32 bytes  | Finite line segment | ((x1,y1),(x2,y2)) |
+| box | 32 bytes  | Rectangular box | ((x1,y1),(x2,y2)) |
+| path  | 16+16n bytes  | Closed path (similar to polygon)  | ((x1,y1),...) |
+| path  | 16+16n bytes  | Open path | [(x1,y1),...] |
+| polygon | 40+16n bytes  | Polygon (similar to closed path)  | ((x1,y1),...) |
+| circle  | 24 bytes  | Circle  | <(x,y),r> (center point and radius) |
 
 ### Text Search Types
 
@@ -651,20 +651,20 @@ ALTER TABLE products RENAME TO items;
 - To allow other roles to use it, privileges must be granted.
 
 
-| Privilege 	| Abbreviation		| Applicable Object Types |
+| Privilege   | Abbreviation    | Applicable Object Types |
 | ------------- | ----------------- | ----------------------- |
-| `SELECT`		| r (“read”)		| LARGE OBJECT, SEQUENCE, TABLE (and table-like objects), table column |
-| `INSERT`		| a (“append”)		| TABLE, table column |
-| `UPDATE`		| w (“write”)		| LARGE OBJECT, SEQUENCE, TABLE, table column |
-| `DELETE`		| d					| TABLE |
-| `TRUNCATE`	| D					| TABLE |
-| `REFERENCES`	| x					| TABLE, table column |
-| `TRIGGER`		| t					| TABLE |
-| `CREATE`		| C					| DATABASE, SCHEMA, TABLESPACE |
-| `CONNECT`		| c					| DATABASE |
-| `TEMPORARY`	| T					| DATABASE |
-| `EXECUTE`		| X					| FUNCTION, PROCEDURE |
-| `USAGE`		| U					| DOMAIN, FOREIGN DATA WRAPPER, FOREIGN SERVER, LANGUAGE, SCHEMA, SEQUENCE, TYPE |
+| `SELECT`    | r (“read”)    | LARGE OBJECT, SEQUENCE, TABLE (and table-like objects), table column |
+| `INSERT`    | a (“append”)    | TABLE, table column |
+| `UPDATE`    | w (“write”)   | LARGE OBJECT, SEQUENCE, TABLE, table column |
+| `DELETE`    | d         | TABLE |
+| `TRUNCATE`  | D         | TABLE |
+| `REFERENCES`  | x         | TABLE, table column |
+| `TRIGGER`   | t         | TABLE |
+| `CREATE`    | C         | DATABASE, SCHEMA, TABLESPACE |
+| `CONNECT`   | c         | DATABASE |
+| `TEMPORARY` | T         | DATABASE |
+| `EXECUTE`   | X         | FUNCTION, PROCEDURE |
+| `USAGE`   | U         | DOMAIN, FOREIGN DATA WRAPPER, FOREIGN SERVER, LANGUAGE, SCHEMA, SEQUENCE, TYPE |
 
 An object can be assigned to a new owner with an `ALTER` command:
 
@@ -707,6 +707,38 @@ CREATE POLICY account_managers_select_policy ON managers
     FOR SELECT
     USING (true);
 ```
+
+### Database Roles
+
+```
+CREATE ROLE name;
+createuser name
+
+DROP ROLE name;
+dropuser name
+```
+
+```sql
+GRANT group_role TO role1, ... ;
+REVOKE group_role FROM role1, ... ;
+-- GRANT admin TO joe;
+```
+
+### Login Privilege
+
+Only roles that have the LOGIN attribute can be used as the initial role name for a database connection:
+
+```sql
+CREATE ROLE name LOGIN;
+```
+
+A role with the `LOGIN` attribute can be considered the same as a “database user”:
+
+```sql
+CREATE USER name;
+```
+
+(`CREATE USER` is equivalent to `CREATE ROLE` except that `CREATE USER` includes `LOGIN` by default, while `CREATE ROLE` does not.)
 
 ## Schemas
 
@@ -842,12 +874,12 @@ The phenomena:
 - *phantom read* - A transaction re-executes a query returning a set of rows that satisfy a search condition and finds that the set of rows satisfying the condition has changed due to another recently-committed transaction.
 - *serialization anomaly* - The result of successfully committing a group of transactions is inconsistent with all possible orderings of running those transactions one at a time.
 
-| Isolation Level	| Dirty Read	| Nonrepeatable Read	| Phantom Read	| Serialization Anomaly |
+| Isolation Level | Dirty Read  | Nonrepeatable Read  | Phantom Read  | Serialization Anomaly |
 | ----------------- | ------------- | --------------------- | ------------- | --------------------- |
-| Read uncommitted	| Allowed, but not in PG	| Possible	| Possible	| Possible |
-| Read committed (def)	| Not possible	| Possible	| Possible	| Possible |
-| Repeatable read	| Not possible	| Not possible	| Allowed, but not in PG	| Possible |
-| Serializable		| Not possible	| Not possible	| Not possible	| Not possible |
+| Read uncommitted  | Allowed, but not in PG  | Possible  | Possible  | Possible |
+| Read committed (def)  | Not possible  | Possible  | Possible  | Possible |
+| Repeatable read | Not possible  | Not possible  | Allowed, but not in PG  | Possible |
+| Serializable    | Not possible  | Not possible  | Not possible  | Not possible |
 
 In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode behaves like Read Committed.
 
@@ -887,3 +919,5 @@ EXPLAIN SELECT * FROM tenk1;
 
 - https://www.postgresql.org/docs/13/transaction-iso.html
 - https://www.postgresql.org/docs/13/using-explain.html
+- https://www.postgresql.org/docs/13/reference-client.html
+- https://www.postgresql.org/docs/13/reference-server.html
