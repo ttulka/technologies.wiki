@@ -404,7 +404,8 @@ grep "final class" -r src/ --include=*.java
 - `cal -3` shows three months, previous, current and upcoming.
 - `df -h` shows disk usages in human-readable form.
 - `du -h \home` shows disk usage for directories in human-readable form.
-- `du -sch ./*` size of current directory. 
+- `du -sch ./*` size of current directory.
+- `echo LinuX | tr '[:upper:]' '[:lower:]'` prints "linux", translating chars from stdin.
 - `sudo netstat -tulpn | grep LISTEN` lists all open ports.
 - `function try { until $@; do sleep 2; done; }` used like `try <command>` tries again until <command> succeeds.
 
