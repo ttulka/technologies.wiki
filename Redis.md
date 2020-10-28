@@ -1,3 +1,5 @@
+Redis is in the family of databases called **key-value stores**.
+
 - [Basics](#basics)
   * [Complex Data Structures](#complex-data-structures)
     + [Lists](#lists)
@@ -16,8 +18,6 @@
     + [Subscriber](#subscriber)
     + [Publisher](#publisher)
 - [References](#references)
-
-Redis is in the family of databases called **key-value stores**.
 
 ## Basics
 
