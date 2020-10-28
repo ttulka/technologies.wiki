@@ -216,6 +216,7 @@ try (Jedis jedis = pool.getResource()) {
 }
 /// ... when closing your application:
 pool.close();
+```
 
 ### Strings
 
