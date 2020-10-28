@@ -1,5 +1,6 @@
-- [Getting Started](#getting-started)
-  * [Basic Commands](#basic-commands)
+PostgreSQL is a relational database management system (RDBMS).
+
+- [Basic Commands](#basic-commands)
 - [Data Types](#data-types)
   * [Numeric Types](#numeric-types)
   * [Serial Types](#serial-types)
@@ -55,13 +56,9 @@
 - [Performance](#performance)
 - [References](#references)
 
-PostgreSQL is a relational database management system (RDBMS).
-
-## Getting Started
+## Basic Commands
 
 Installation path usually: `/usr/local/pgsql`
-
-### Basic Commands
 
 ```sh
 # create database
