@@ -290,6 +290,7 @@ $ find / -name My* -size +10MB -ls
 - `rm file` removes a file.
 - `rm -r dir` removes a directory and its content recursively.
 - `rm -f file` forces removal.
+- `find . -type f -name '*.txt~' -delete` removes by expression
 
 #### Copying and Moving Files
 - `cp src dest` copies a file.
