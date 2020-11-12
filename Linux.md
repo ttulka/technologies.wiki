@@ -408,6 +408,9 @@ grep "final class" -r src/ --include=*.java
 - `du -h \home` shows disk usage for directories in human-readable form.
 - `du -sch ./*` size of current directory.
 - `echo LinuX | tr '[:upper:]' '[:lower:]'` prints "linux", translating chars from stdin.
+- `lsof` lists all open files.
+- `lsof -t -u tomas` lists processes for user.
+- `lsof -i TCP:22` lists open connection on protocol and port.
 - `sudo netstat -tulpn | grep LISTEN` lists all open ports.
 - `function try { until $@; do sleep 2; done; }` used like `try <command>` tries again until <command> succeeds.
 
