@@ -454,7 +454,7 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Web Component in 33 Ways](https://webcomponents.dev/blog/all-the-ways-to-make-a-web-component/)
 - [Autoprefixer CSS](https://autoprefixer.github.io/)
 - [Free HTML Templates](http://www.mashup-template.com/)
-- Free icons: [1](https://lineicons.com), [2](https://www.flaticon.com)
+- Free icons: [1](https://lineicons.com), [2](https://www.flaticon.com), [3](https://svgbox.net)
 - [CSS Vocabulary](http://apps.workflower.fi/vocabs/css/en)
 - https://caniuse.com
 - https://favicon.io
