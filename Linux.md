@@ -66,7 +66,7 @@ echo $($(echo ls))
 - `ls f{1..3}` expands to `ls f1 f2 f3`.
 
 ### vim
-`ls -l | vom -` edits console output in vim
+`ls -l | vim -` edits console output in vim
 
 - `i`, `a`, `R` switches into insert mode (insert, append, replace).
 - `:` switches into last line mode (from command mode).
