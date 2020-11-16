@@ -91,6 +91,8 @@ Types can be:
 - `NodePort` - exposed to the ouside world.
   - Typical choice for webapps.
 
+`minikube service <service-name> --url` prints URL of exposed service.
+
 ## ReplicaSets 
 
 A new recommended alternative to Replication Controllers.
