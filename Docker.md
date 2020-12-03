@@ -412,6 +412,7 @@ Kinds of objects:
 - https://springframework.guru
 - https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/
 - https://busybox.net
+- https://containerd.io
 - Sean P. Kane: Docker Up and Running
 - Burns, Hightower, Beda: Kubernetes Up and Running
 - [OCI Image Format Specification](https://github.com/opencontainers/image-spec)
