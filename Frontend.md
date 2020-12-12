@@ -457,6 +457,7 @@ customElements.define('buy-button', class extends HTMLElement {
 - Free icons: [1](https://lineicons.com), [2](https://www.flaticon.com), [3](https://svgbox.net)
 - [CSS Vocabulary](http://apps.workflower.fi/vocabs/css/en)
 - [Why your designer won’t make the logo bigger](https://uxdesign.cc/why-your-designer-wont-make-the-logo-bigger-7eb09e3d10b8)
+- [Canonical Tags](https://ahrefs.com/blog/canonical-tags)
 - https://kraken.io/web-interface
 - https://caniuse.com
 - https://favicon.io
