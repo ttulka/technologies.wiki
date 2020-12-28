@@ -415,6 +415,7 @@ grep "final class" -r src/ --include=*.java
 - `lsof -i TCP:22` lists open connection on protocol and port.
 - `sudo netstat -tulpn | grep LISTEN` lists all open ports.
 - `function try { until $@; do sleep 2; done; }` used like `try <command>` tries again until <command> succeeds.
+- `xxd bin.file` shows content of file in hexadecimal format
 
 ### sed
 Sed (**s**tream **ed**itor) is as a line oriented filter. 
