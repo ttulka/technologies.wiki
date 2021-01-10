@@ -466,3 +466,4 @@ customElements.define('buy-button', class extends HTMLElement {
 - https://cssgradient.io
 - https://cssmatic.com/box-shadow
 - http://www.hemingwayapp.com
+- https://semantic-ui.com
