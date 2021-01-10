@@ -25,4 +25,4 @@ ReactDOM.render(
 );
 ```
 
-React Hooks bring to function-based components features that used to be only accessible with class-based components.
+React Hooks bring to function-based components features that used to be only accessible with class-based components (state and life-cycles).
