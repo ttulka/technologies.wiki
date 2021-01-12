@@ -459,6 +459,7 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Why your designer won’t make the logo bigger](https://uxdesign.cc/why-your-designer-wont-make-the-logo-bigger-7eb09e3d10b8)
 - [Developing new Facebook](https://m.youtube.com/watch?v=WxPtYJRjLL0)
 - [Canonical Tags](https://ahrefs.com/blog/canonical-tags)
+- https://omatsuri.app/ - CSS generators
 - https://kraken.io/web-interface
 - https://caniuse.com
 - https://favicon.io
