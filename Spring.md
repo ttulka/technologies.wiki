@@ -123,3 +123,4 @@ public Flux<Comment> querySingerComments(@PathVariable String singer) {
 - [Modulithic applications with Spring](https://www.youtube.com/watch?v=0Sw4EthrT9E) (https://github.com/odrotbohm/moduliths)
 - [Spring repositories made OOP](https://www.vzurauskas.com/2019/04/07/two-layer-repositories-in-spring/)
 - [Application properties reference](https://docs.spring.io/spring-boot/docs/current/reference/html/appendix-application-properties.html)
+- [Spring Boot Dependencies](https://docs.spring.io/spring-boot/docs/current/reference/html/appendix-dependency-versions.html)
