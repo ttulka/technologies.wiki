@@ -329,6 +329,35 @@ p:nth-of-type(odd) { }
     -webkit-transform: translateY(0.5em);
     transform: translateY(0.5em);
 }
+
+/** all properties to initial */
+.header{
+  all: initial;
+  color: blue;
+}
+
+/** text laid out horizontally or vertically */
+.side {
+  writing-mode: vertical-rl;
+}
+
+/** background aligning to box model */
+.bg {
+  background-clip: content-box;
+}
+
+/** prevent user from selecting text */
+.notcopy {
+  user-select: none;
+  -webkit-user-select: none;  /* Chrome & Safari all */   
+  -moz-user-select: none;     /* Firefox all */   
+  -ms-user-select: none;      /* IE 10+ */   
+}
+
+/** image or gradiend border */
+.frame {
+  border-image: url('diamonds.png') 30 / 19px round;
+}
 ```
 
 #### Styling checkbox
