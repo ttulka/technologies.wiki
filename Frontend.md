@@ -489,6 +489,7 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Developing new Facebook](https://m.youtube.com/watch?v=WxPtYJRjLL0)
 - [Social images using SVG](https://dev.to/georgedoescode/tutorial-create-generative-social-images-using-svg-2c47)
 - [Canonical Tags](https://ahrefs.com/blog/canonical-tags)
+- [A better way to structure React projects](https://www.freecodecamp.org/news/a-better-way-to-structure-react-projects/)
 - https://omatsuri.app/ - CSS generators
 - https://kraken.io/web-interface
 - https://caniuse.com
