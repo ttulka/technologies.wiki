@@ -208,6 +208,9 @@ While em is relative to the font-size of its direct or nearest parent, rem is on
     align-content: center; /* alignment for wrapping */
 }
 ```
+
+![Alignment in CSS](https://raw.githubusercontent.com/ttulka/technologies/master/assets/alignment-in-css.png)
+
 #### Example of Menu with Flexbox
 ```css
 /* menu
