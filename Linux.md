@@ -274,6 +274,14 @@ $ ls | echo
 $ ls | xargs echo
 ```
 
+Write content from the command line:
+```sh
+cat > file.txt <<EOF
+Some content
+of the file
+EOF
+```
+
 ### Files
 - `man hier` describes the filesystem hierarchy.
 
