@@ -8,6 +8,8 @@
 - [Persistent Volumes](#persistent-volumes)
 - [ConfigMaps](#configmaps)
 - [Application Stack Example](#application-stack-example)
+- [Custom Resources](#custom-resources)
+- [Kubernetes Operator](#kubernetes-operator)
 
 ```sh
 kubectl get all   # shows all objects
@@ -587,3 +589,24 @@ spec:
   selector: 
     app: worker
 ```
+
+## Custom Resources
+
+Custom resources are extensions of the Kubernetes API. 
+
+A *resource* is an endpoint in the Kubernetes API that stores a collection of API objects of a certain kind; for example, the built-in pods resource contains a collection of Pod objects.
+
+A *custom resource* is an extension of the Kubernetes API that is not necessarily available in a default Kubernetes installation. It represents a customization of a particular Kubernetes installation.
+
+## Kubernetes Operator
+
+A Kubernetes operator is a method of packaging, deploying, and managing a Kubernetes application. A Kubernetes application is both deployed on Kubernetes and managed using the Kubernetes API (application programming interface) and kubectl tooling.
+
+It is a way to run complex stateful applications on Kubernetes with control of their life-cycle.
+
+A Kubernetes operator is an application-specific controller that extends the functionality of the Kubernetes API to create, configure, and manage instances of complex applications on behalf of a Kubernetes user.
+
+An operator is a custom Kubernetes controller that uses custom resources (CR) to manage applications and their components.
+
+## Resources 
+- https://labs.play-with-k8s.com
