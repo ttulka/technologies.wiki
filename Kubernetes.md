@@ -10,7 +10,7 @@
 - [Application Stack Example](#application-stack-example)
 - [Custom Resources](#custom-resources)
 - [Kubernetes Operator](#kubernetes-operator)
-- [References](#references)
+- [Resources](#resources)
 
 ```sh
 kubectl get all   # shows all objects
