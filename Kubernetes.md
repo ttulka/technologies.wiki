@@ -612,9 +612,12 @@ An operator is a custom Kubernetes controller that uses custom resources (CR) to
 ## Resources 
 
 - https://labs.play-with-k8s.com
+- https://kind.sigs.k8s.io
+- https://kops.sigs.k8s.io
 - https://rancher.com
 - https://github.com/kubernetes/kops
 - https://github.com/bitnami-labs/sealed-secrets
 - https://knative.dev
 - https://k3s.io
-- https://kind.sigs.k8s.io
+- https://github.com/loft-sh/kiosk
+- https://github.com/clastix/capsule
