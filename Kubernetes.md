@@ -621,3 +621,4 @@ An operator is a custom Kubernetes controller that uses custom resources (CR) to
 - https://k3s.io
 - https://github.com/loft-sh/kiosk
 - https://github.com/clastix/capsule
+- https://helm.sh
