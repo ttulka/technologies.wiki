@@ -609,4 +609,11 @@ A Kubernetes operator is an application-specific controller that extends the fun
 An operator is a custom Kubernetes controller that uses custom resources (CR) to manage applications and their components.
 
 ## Resources 
+
 - https://labs.play-with-k8s.com
+- https://rancher.com
+- https://github.com/kubernetes/kops
+- https://github.com/bitnami-labs/sealed-secrets
+- https://knative.dev
+- https://k3s.io
+- https://kind.sigs.k8s.io
