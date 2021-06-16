@@ -625,3 +625,4 @@ An operator is a custom Kubernetes controller that uses custom resources (CR) to
 - https://helm.sh
 - https://tilt.dev
 - https://www.kubecost.com
+- https://github.com/wave-k8s/wave
