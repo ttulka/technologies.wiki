@@ -614,6 +614,7 @@ An operator is a custom Kubernetes controller that uses custom resources (CR) to
 - https://labs.play-with-k8s.com
 - https://kind.sigs.k8s.io
 - https://kops.sigs.k8s.io
+- https://krew.sigs.k8s.io
 - https://rancher.com
 - https://github.com/kubernetes/kops
 - https://github.com/bitnami-labs/sealed-secrets
