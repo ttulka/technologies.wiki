@@ -628,3 +628,5 @@ An operator is a custom Kubernetes controller that uses custom resources (CR) to
 - https://www.kubecost.com
 - https://github.com/wave-k8s/wave
 - https://github.com/kubernetes/kompose
+- https://learnk8s.io/production-best-practices/
+- [Cheatsheet Kubernetes A4](https://cheatsheet.dennyzhang.com/cheatsheet-kubernetes-A4)
