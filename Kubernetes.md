@@ -190,6 +190,8 @@ cat /etc/resolv.conf
 ## Namespaces
 K8s uses directories for objects.
 
+Namespaces a good way of sharing a single cluster among different departments and environments like DEV, QA, PROD.
+
 ```sh
 kubectl get ns   # shows namespaces
 kubectl get po -n kube-system
