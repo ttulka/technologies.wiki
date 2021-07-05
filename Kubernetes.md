@@ -65,7 +65,8 @@ kubectl delete pod mypod
 
 ## Services
 
-Are access points for users.
+Stable network abstraction points that provide TCP and UDP load-balancing across a dynamic set of Pods. Are access points for users.
+ 
 - Pods are not meant to be visible from inside the cluster.
 - Services must be used to expose the pods to other services or external users.
 - Services are long-running objects, pods are short-living.
