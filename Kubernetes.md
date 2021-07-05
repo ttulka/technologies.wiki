@@ -630,3 +630,4 @@ An operator is a custom Kubernetes controller that uses custom resources (CR) to
 - https://github.com/kubernetes/kompose
 - https://learnk8s.io/production-best-practices/
 - [Cheatsheet Kubernetes A4](https://cheatsheet.dennyzhang.com/cheatsheet-kubernetes-A4)
+- https://etcd.io
