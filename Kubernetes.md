@@ -73,6 +73,8 @@ Stable network abstraction points that provide TCP and UDP load-balancing across
 
 Services do the heavy lifting, of discovering services and load balancing between Pods (instances).
 
+Services bring stable IP addresses and DNS names to the unstable world of Pods.
+
 ```yaml
 # service.yml
 apiVersion: v1
