@@ -1,8 +1,9 @@
 - [Pods](#pods)
-- [Services](#services)
 - [ReplicaSets](#replicasets)
 - [Deployments](#deployments)
   * [Update and Rollout](#update-and-rollout)
+- [Services](#services)
+- [Ingress](#ingress)
 - [Networking](#networking)
 - [Namespaces](#namespaces)
 - [Persistent Volumes](#persistent-volumes)
@@ -62,42 +63,6 @@ spec:
 kubectl create -f pod-definition.yml
 kubectl delete pod mypod
 ```
-
-## Services
-
-Stable network abstraction points that provide TCP and UDP load-balancing across a dynamic set of Pods. Are access points for users.
- 
-- Pods are not meant to be visible from inside the cluster.
-- Services must be used to expose the pods to other services or external users.
-- Services are long-running objects, pods are short-living.
-
-Services do the heavy lifting, of discovering services and load balancing between Pods (instances).
-
-Services bring stable IP addresses and DNS names to the unstable world of Pods.
-
-```yaml
-# service.yml
-apiVersion: v1
-kind: Service
-metadata:
-  name: myservice
-spec:
-  type: NodePort
-  ports:
-  - targetPort: 80
-    port: 80
-    nodePort: 30008
-  selector:
-    app: myapp
-```
-
-Types can be:
-- `ClusterIP` - only accessible from inside the cluster, not externally.
-  - Typical choice for microservices.
-- `NodePort` - exposed to the ouside world.
-  - Typical choice for webapps.
-
-`minikube service <service-name> --url` prints URL of exposed service.
 
 ## ReplicaSets 
 
@@ -177,6 +142,48 @@ kubectl rollout history deployment mydeployment   # shows revisions
 kubectl rollout undo deployment mydeployment   # rollbacks changes
 kubectl delete deployment mydeployment   # deletes deployment
 ```
+
+## Services
+
+Stable network abstraction points that provide TCP and UDP load-balancing across a dynamic set of Pods. Are access points for users.
+ 
+- Pods are not meant to be visible from inside the cluster.
+- Services must be used to expose the pods to other services or external users.
+- Services are long-running objects, pods are short-living.
+
+Services do the heavy lifting, of discovering services and load balancing between Pods (instances).
+
+Services bring stable IP addresses and DNS names to the unstable world of Pods.
+
+```yaml
+# service.yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: myservice
+spec:
+  type: NodePort
+  ports:
+  - targetPort: 80
+    port: 80
+    nodePort: 30008
+  selector:
+    app: myapp
+```
+
+Types can be:
+- `ClusterIP` - only accessible from inside the cluster, not externally.
+  - Typical choice for microservices.
+- `NodePort` - exposed to the ouside world.
+  - Typical choice for webapps.
+
+`minikube service <service-name> --url` prints URL of exposed service.
+
+## Ingress
+
+Ingres exposes multisple Services through a single cloud load-balancer.
+
+It creates a LoadBalancer Service, on port 80 or 443, and uses host-based and path-based routing to send traffic to the correct backend Service.
 
 ## Networking
 
