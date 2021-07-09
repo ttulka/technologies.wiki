@@ -38,7 +38,7 @@ kubectl run mypod --image=myimage   # runs myimage docker container as a pod
 kubectl get pods mypod   # shows info about the pod
 kubectl describe pod mypod   # describes the pod
 kubectl edit pod mypod   # edit currently running config
-kubectl exec -it mypod sh   # executes 'sh' command on the pod interactively
+kubectl exec -it mypod -- sh   # executes 'sh' command on the pod interactively
 kubectl logs mypod   # shows log messages for the pod
 ```
 
