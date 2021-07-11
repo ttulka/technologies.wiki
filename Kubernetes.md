@@ -35,6 +35,7 @@ kubectl get nodes
 
 ```sh
 kubectl get pods   # lists pods
+kubectl get pods -l environment=production,tier=frontend   # by labels
 kubectl run mypod --image=myimage   # runs myimage docker container as a pod
 kubectl get pods mypod   # shows info about the pod
 kubectl describe pod mypod   # describes the pod
@@ -208,6 +209,14 @@ kubectl get po -n kube-system
 ```sh
 # permanently save the namespace for commands in the context:
 kubectl config set-context --current --namespace=<myns>
+```
+
+DNS is formed from namespaces: `<service-name>.<namespace-name>.svc.cluster.local`
+
+Low-level resources, such as nodes and persistentVolumes, are not in any namespace:
+
+```sh
+kubectl api-resources --namespaced=false
 ```
 
 ## Persistent Volumes
