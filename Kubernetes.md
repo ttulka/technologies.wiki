@@ -371,6 +371,21 @@ spec:
           path: "user-interface.properties"
 ```
 
+## Kubernetes API
+
+The core of Kubernetes' control plane is the API server. The API server exposes an HTTP API that lets end users, different parts of your cluster, and external components communicate with one another.
+
+```sh
+kubectl cluster-info
+# shows cluster endpoint addresses
+
+kubectl proxy --port 9000 &
+# exposes the API on localhost and takes care of authentication
+
+curl http://localhost:9000/api/v1/pods
+# call the API
+```
+
 ## Application Stack Example
 With Docker:
 ```sh
