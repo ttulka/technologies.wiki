@@ -205,6 +205,11 @@ kubectl get ns   # shows namespaces
 kubectl get po -n kube-system
 ```
 
+```sh
+# permanently save the namespace for commands in the context:
+kubectl config set-context --current --namespace=<myns>
+```
+
 ## Persistent Volumes
 
 **PersistentVolume (PV)** - Storing data locally in a directory of the host.
