@@ -8,6 +8,7 @@
 - [Namespaces](#namespaces)
 - [Persistent Volumes](#persistent-volumes)
 - [ConfigMaps](#configmaps)
+- [Kubernetes API](#kubernetes-api)
 - [Application Stack Example](#application-stack-example)
 - [Custom Resources](#custom-resources)
 - [Kubernetes Operator](#kubernetes-operator)
