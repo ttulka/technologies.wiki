@@ -474,6 +474,16 @@ A credential (token), certificate bundle, default namespace for the service acco
 - `/var/run/secrets/kubernetes.io/serviceaccount/ca.crt`
 - `/var/run/secrets/kubernetes.io/serviceaccount/namespace`
 
+```sh
+APISERVER=https://kubernetes.default.svc
+SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount
+NAMESPACE=$(cat ${SERVICEACCOUNT}/namespace)
+TOKEN=$(cat ${SERVICEACCOUNT}/token)
+CACERT=${SERVICEACCOUNT}/ca.crt
+
+curl --cacert ${CACERT} --header "Authorization: Bearer ${TOKEN}" -X GET ${APISERVER}/api
+```
+
 Every namespace has a default service account resource called `default`. When not specified, the default service account is assigned to a Pod automatically.
 
 ```yaml
