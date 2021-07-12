@@ -16,6 +16,8 @@
 
 ```sh
 kubectl get all   # shows all objects
+kubectl get nodes # shows k8s nodes
+kubectl delete deployment,services -l app=nginx # bulk delete by label
 ```
 
 **Node** (Minion) - a physical or virtual machine.
