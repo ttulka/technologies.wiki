@@ -23,9 +23,6 @@ kubectl config view
 ```
 
 **Node** (Minion) - a physical or virtual machine.
-```sh
-kubectl get nodes
-```
 
 **Cluster** - a set of nodes grouped together.
 
