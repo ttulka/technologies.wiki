@@ -437,6 +437,16 @@ curl http://localhost:9000/api/v1/pods
 # call the API
 ```
 
+without kubectl proxy:
+
+```sh
+APISERVER=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
+SECRET_NAME=$(kubectl get serviceaccount default -o jsonpath='{.secrets[0].name}')
+TOKEN=$(kubectl get secret $SECRET_NAME -o jsonpath='{.data.token}' | base64 --decode)
+
+curl -k $APISERVER/api -H "Authorization: Bearer $TOKEN"
+```
+
 ## Custom Resources
 
 Custom resources are extensions of the Kubernetes API. 
