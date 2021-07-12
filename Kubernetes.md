@@ -12,6 +12,7 @@
 - [Custom Resources](#custom-resources)
 - [Kubernetes Operator](#kubernetes-operator)
 - [Service Catalog](#service-catalog)
+- [Service Account](#service-account)
 - [Resources](#resources)
 
 ```sh
@@ -459,6 +460,30 @@ An operator is a custom Kubernetes controller that uses custom resources (CR) to
 ## Service Catalog
 
 Service Catalog is an extension API that enables applications running in Kubernetes clusters to easily use external managed software offerings, such as a datastore service offered by a cloud provider.
+
+## Service Account
+
+A service account provides an identity for processes that run in a Pod.
+
+Every namespace has a default service account resource called `default`. When not specified, the default service account is assigned to a Pod automatically.
+
+```sh
+kubectl get serviceaccounts
+```
+
+```yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: build-robot
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  serviceAccountName: build-robot
+```
 
 ## Resources 
 
