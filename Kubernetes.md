@@ -534,6 +534,7 @@ spec:
 - https://github.com/EmberStack/kubernetes-reflector
 - https://learnk8s.io/production-best-practices/
 - https://www.kubecost.com
+- [kubectl cheatsheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
 - [Cheatsheet Kubernetes A4](https://cheatsheet.dennyzhang.com/cheatsheet-kubernetes-A4)
 - https://etcd.io
 - https://coredns.io
