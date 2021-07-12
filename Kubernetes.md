@@ -191,7 +191,11 @@ It creates a LoadBalancer Service, on port 80 or 443, and uses host-based and pa
 
 ## Networking
 
-IP address is assigned to a Pod `<service>.<namespace>.svc.cluster.local`.
+Every Pod gets its own IP address. Pods on a Node can communicate with all Pods on all Nodes without NAT.
+
+Containers within a Pod share their network namespaces - including their IP address and MAC address. Containers within a Pod can all reach each other's ports on `localhost`.
+
+DNS address is assigned to a Pod `<service>.<namespace>.svc.cluster.local`.
 
 ```sh
 nslookup db
