@@ -465,11 +465,16 @@ Service Catalog is an extension API that enables applications running in Kuberne
 
 A service account provides an identity for processes that run in a Pod.
 
-Every namespace has a default service account resource called `default`. When not specified, the default service account is assigned to a Pod automatically.
-
 ```sh
 kubectl get serviceaccounts
 ```
+
+A credential (token), certificate bundle, default namespace for the service account is placed into the filesystem of a Pod:
+- `/var/run/secrets/kubernetes.io/serviceaccount/token`
+- `/var/run/secrets/kubernetes.io/serviceaccount/ca.crt`
+- `/var/run/secrets/kubernetes.io/serviceaccount/namespace`
+
+Every namespace has a default service account resource called `default`. When not specified, the default service account is assigned to a Pod automatically.
 
 ```yaml
 apiVersion: v1
