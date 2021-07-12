@@ -37,6 +37,7 @@ kubectl config view
 
 ```sh
 kubectl get pods   # lists pods
+kubectl get pods -o=wide   # wide output
 kubectl get pods -l environment=production,tier=frontend   # by labels
 kubectl run mypod --image=myimage   # runs myimage docker container as a pod
 kubectl get pods mypod   # shows info about the pod
