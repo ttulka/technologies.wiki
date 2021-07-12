@@ -9,11 +9,10 @@
 - [Persistent Volumes](#persistent-volumes)
 - [ConfigMaps](#configmaps)
 - [Kubernetes API](#kubernetes-api)
-- [Application Stack Example](#application-stack-example)
 - [Custom Resources](#custom-resources)
 - [Kubernetes Operator](#kubernetes-operator)
-- [Resources](#resources)
 - [Service Catalog](#service-catalog)
+- [Resources](#resources)
 
 ```sh
 kubectl get all   # shows all objects
@@ -186,9 +185,39 @@ Types can be:
 
 ## Ingress
 
-Ingres exposes multisple Services through a single cloud load-balancer.
+Ingres exposes multiple Services through a single cloud load-balancer.
 
 It creates a LoadBalancer Service, on port 80 or 443, and uses host-based and path-based routing to send traffic to the correct backend Service.
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-example
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: hello.example.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: hello
+            port:
+              number: 8080
+  - host: example.org
+    http:
+      paths:
+      - path: /hello
+        pathType: Prefix
+        backend:
+          service:
+            name: hello
+            port:
+              number: 8080
+```
 
 ## Networking
 
@@ -408,238 +437,6 @@ curl http://localhost:9000/api/v1/pods
 # call the API
 ```
 
-## Application Stack Example
-With Docker:
-```sh
-docker run -d --name=redis redis
-docker run -d --name=db postgress
-docker run -d --name=vote -p 5000:80 --link redis:redis voting-app
-docker run -d --name=result -p 5001:80 --link db:db result-app
-docker run -d --name=worker worker --link db:db --link redis:redis
-```
-
-With k8s:
-```yaml
-# redis-deployment.yml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: redis
-  labels:
-    app: redis
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: redis
-  template:
-    metadata:
-      labels:
-        app: redis
-    spec:
-      containers:
-      - name: redis
-        image: redis:alpine
-        ports:
-        - containerPort: 6379
-          name: redis
-
-# redis-service.yml
-apiVersion: v1
-kind: Service
-metadata: 
-  labels: 
-    app: redis
-  name: redis
-spec: 
-  clusterIP: None
-  ports:
-  - name: redis-service
-    port: 6379
-    targetPort: 6379
-  selector: 
-    app: redis
-
-# db-deployment.yml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: db
-  labels:
-    app: db
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: db
-  template:
-    metadata:
-      labels:
-        app: db
-    spec:
-      containers:
-      - name: db
-        image: postgres:9.4
-        env:
-        - name: PGDATA
-          value: /var/lib/postgresql/data/pgdata
-        - name: POSTGRES_USER
-          value: postgres
-        - name: POSTGRES_PASSWORD
-          value: postgres
-        ports:
-        - containerPort: 5432
-          name: db
-        volumeMounts:
-        - name: db-data
-          mountPath: /var/lib/postgresql/data
-      volumes:
-      - name: db-data
-        persistentVolumeClaim:
-          claimName: postgres-pv-claim
-
-# db-storage.yml
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: postgres-pv-claim
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 1Gi
-
-# db-service.yml
-apiVersion: v1
-kind: Service
-metadata: 
-  labels: 
-    app: db
-  name: db
-spec: 
-  clusterIP: None
-  ports: 
-  - name: db
-    port: 5432
-    targetPort: 5432
-  selector: 
-    app: db
-
-# vote-deployment.yml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: vote
-  labels:
-    app: vote
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: vote
-  template:
-    metadata:
-      labels:
-        app: vote
-    spec:
-      containers:
-      - name: vote
-        image: voting-app
-        ports:
-        - containerPort: 80
-          name: vote
-
-# vote-service.yml
-apiVersion: v1
-kind: Service
-metadata:
-  name: vote
-  labels:
-    apps: vote
-spec:
-  type: LoadBalancer
-  ports:
-    - port: 5000
-      targetPort: 80
-      name: vote-service
-  selector:
-    app: vote
-
-# result-deployment.yml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: result
-  labels:
-    app: result
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: result
-  template:
-    metadata:
-      labels:
-        app: result
-    spec:
-      containers:
-      - name: result
-        image: result-app
-        ports:
-        - containerPort: 80
-          name: result
-
-# result-service.yml
-apiVersion: v1
-kind: Service
-metadata:
-  name: result
-  labels:
-    app: result
-spec:
-  type: LoadBalancer
-  ports:
-  - port: 5001
-    targetPort: 80
-    name: result-service
-  selector:
-    app: result
-
-# worker-deployment.yml
-apiVersion: apps/v1
-kind: Deployment
-metadata: 
-  labels: 
-    app: worker
-  name: worker
-spec: 
-  replicas: 1
-  selector:
-    matchLabels:
-      app: worker
-  template: 
-    metadata: 
-      labels: 
-        app: worker
-    spec: 
-      containers: 
-      - image: worker
-        name: worker
-
-# worker-service.yml
-apiVersion: v1
-kind: Service
-metadata: 
-  labels: 
-    apps: worker
-  name: worker
-spec: 
-  clusterIP: None
-  selector: 
-    app: worker
-```
-
 ## Custom Resources
 
 Custom resources are extensions of the Kubernetes API. 
@@ -670,20 +467,21 @@ Service Catalog is an extension API that enables applications running in Kuberne
 - https://kind.sigs.k8s.io
 - https://kops.sigs.k8s.io
 - https://krew.sigs.k8s.io
+- https://helm.sh
+- https://tilt.dev
 - https://rancher.com
-- https://github.com/kubernetes/kops
-- https://github.com/bitnami-labs/sealed-secrets
 - https://knative.dev
 - https://kubeless.io
 - https://k3s.io
+- https://github.com/kubernetes/kops
+- https://github.com/bitnami-labs/sealed-secrets
 - https://github.com/loft-sh/kiosk
 - https://github.com/clastix/capsule
-- https://helm.sh
-- https://tilt.dev
-- https://www.kubecost.com
+- https://github.com/corneliusweig/ketall
 - https://github.com/wave-k8s/wave
 - https://github.com/kubernetes/kompose
 - https://learnk8s.io/production-best-practices/
+- https://www.kubecost.com
 - [Cheatsheet Kubernetes A4](https://cheatsheet.dennyzhang.com/cheatsheet-kubernetes-A4)
 - https://etcd.io
 - https://coredns.io
