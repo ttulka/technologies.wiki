@@ -491,6 +491,7 @@ spec:
 - https://kind.sigs.k8s.io
 - https://kops.sigs.k8s.io
 - https://krew.sigs.k8s.io
+- https://kustomize.io
 - https://helm.sh
 - https://tilt.dev
 - https://rancher.com
