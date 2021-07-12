@@ -13,6 +13,7 @@
 - [Custom Resources](#custom-resources)
 - [Kubernetes Operator](#kubernetes-operator)
 - [Resources](#resources)
+- [Service Catalog](#service-catalog)
 
 ```sh
 kubectl get all   # shows all objects
@@ -649,6 +650,8 @@ A *custom resource* is an extension of the Kubernetes API that is not necessaril
 
 ## Kubernetes Operator
 
+The Operator pattern combines custom resources and custom controllers.
+
 A Kubernetes operator is a method of packaging, deploying, and managing a Kubernetes application. A Kubernetes application is both deployed on Kubernetes and managed using the Kubernetes API (application programming interface) and kubectl tooling.
 
 It is a way to run complex stateful applications on Kubernetes with control of their life-cycle.
@@ -656,6 +659,10 @@ It is a way to run complex stateful applications on Kubernetes with control of t
 A Kubernetes operator is an application-specific controller that extends the functionality of the Kubernetes API to create, configure, and manage instances of complex applications on behalf of a Kubernetes user.
 
 An operator is a custom Kubernetes controller that uses custom resources (CR) to manage applications and their components.
+
+## Service Catalog
+
+Service Catalog is an extension API that enables applications running in Kubernetes clusters to easily use external managed software offerings, such as a datastore service offered by a cloud provider.
 
 ## Resources 
 
