@@ -518,6 +518,7 @@ spec:
 - https://kops.sigs.k8s.io
 - https://krew.sigs.k8s.io
 - https://kustomize.io
+- https://kubectl.docs.kubernetes.io
 - https://svc-cat.io
 - https://helm.sh
 - https://tilt.dev
