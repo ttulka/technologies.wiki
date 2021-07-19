@@ -9,6 +9,7 @@
 - [Persistent Volumes](#persistent-volumes)
 - [ConfigMaps](#configmaps)
 - [Kubernetes API](#kubernetes-api)
+- [RBAC (Role-Based Access Control)](#rbac-role-based-access-control)
 - [Custom Resources](#custom-resources)
 - [Kubernetes Operator](#kubernetes-operator)
 - [Service Catalog](#service-catalog)
@@ -446,6 +447,71 @@ SECRET_NAME=$(kubectl get serviceaccount default -o jsonpath='{.secrets[0].name}
 TOKEN=$(kubectl get secret $SECRET_NAME -o jsonpath='{.data.token}' | base64 --decode)
 
 curl -k $APISERVER/api -H "Authorization: Bearer $TOKEN"
+```
+
+## RBAC (Role-Based Access Control)
+
+Kubernetes is a least-privilege deny-by-default system - all actions are denied by default, it supports only allow-rules.
+
+- **Roles** define a set of permissions:
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: shield
+  name: read-deployments
+rules:
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "watch", "list"]
+```
+
+- **RoleBindings** grant those permissions to users:
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-deployments
+  namespace: shield
+subjects:
+- kind: User
+  name: sky ### the authenticated user
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: read-deployments ### the Role to bind to the user
+  apiGroup: rbac.authorization.k8s.io
+```
+
+Roles and RoleBindings are namespaced objects. **ClusterRoles** and **ClusterRoleBindings** are cluster-wide objects and apply to all Namespaces.
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  # "namespace" omitted since ClusterRoles are not namespaced
+  name: secret-reader
+rules:
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["get", "watch", "list"]
+```
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: read-secrets-global
+subjects:
+- kind: Group
+  name: tomas
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: secret-reader
+  apiGroup: rbac.authorization.k8s.io
 ```
 
 ## Custom Resources
