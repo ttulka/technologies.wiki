@@ -593,6 +593,7 @@ spec:
 - https://kubeless.io
 - https://k3s.io
 - https://kompose.io
+- https://github.com/kelseyhightower/kubernetes-the-hard-way
 - https://github.com/kubernetes/kops
 - https://github.com/bitnami-labs/sealed-secrets
 - https://github.com/loft-sh/kiosk
