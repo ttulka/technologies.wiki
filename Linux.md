@@ -15,6 +15,7 @@
     + [Searching a file](#searching-a-file)
     + [Comparing Files](#comparing-files)
     + [Links to Files](#links-to-files)
+    + [File stats](#file-stats)
   * [Processes](#processes)
   * [Users and Groups](#users-and-groups)
     + [Permissions](#permissions)
@@ -346,6 +347,11 @@ grep "final class" -r src/ --include=*.java
   - Hard-link are not effected by deleting the original file.
   - Not allowed for directories.
 - `ln -s orig softlink` creates a soft-link (symbolic link).
+
+#### File stats
+Display file or file system status.
+- `stat -c%s file.txt` file size in bytes
+- `stat -c%U file.txt` file owner username
 
 ### Processes
 - `ps`
