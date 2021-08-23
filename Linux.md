@@ -48,6 +48,7 @@
 - `!!` last command (`sudo !!` runs last cmd as su).
 - `!$` last command argument  (`mkdir mydir` and `cd !$`)
 - `?` env variable contains the return value of the last executed command.
+- `echo $$` prints PID of the current shell
 ```sh
 $ ls not-exists
 ls: cannot access 'not-exists': No such file or directory
