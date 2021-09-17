@@ -607,3 +607,4 @@ spec:
 - [Cheatsheet Kubernetes A4](https://cheatsheet.dennyzhang.com/cheatsheet-kubernetes-A4)
 - https://etcd.io
 - https://coredns.io
+- [What is mTLS? (in Kubernetes)](https://buoyant.io/mtls-guide/)
