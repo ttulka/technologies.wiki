@@ -609,3 +609,4 @@ spec:
 - https://etcd.io
 - https://coredns.io
 - [What is mTLS? (in Kubernetes)](https://buoyant.io/mtls-guide/)
+- [Helm best practices](https://codersociety.com/blog/articles/helm-best-practices)
