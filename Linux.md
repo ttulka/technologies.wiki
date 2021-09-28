@@ -579,4 +579,5 @@ Service scripts are located in `/etc/init.d`.
 - https://buildroot.org
 - https://busybox.net
 - [After installing Ubuntu 20.04](https://itsfoss.com/things-to-do-after-installing-ubuntu-20-04/)
-- Learning Git: https://learngitbranching.js.org
+- [Learning Git](https://learngitbranching.js.org)
+- [Static curl binary](https://github.com/moparisthebest/static-curl)
