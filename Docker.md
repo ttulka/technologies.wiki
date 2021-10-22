@@ -424,3 +424,4 @@ Linux Containers](https://www.nccgroup.trust/globalassets/our-research/us/whitep
 - [DockerSlim: tool for minimizing images](https://dockersl.im)
 - [Docker cheat sheet](https://github.com/wsargent/docker-cheat-sheet)
 - [Docker Registry API spec](https://docs.docker.com/registry/spec/api/)
+- [Lima: Linux virtual machines](https://github.com/lima-vm/lima)
