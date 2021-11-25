@@ -687,4 +687,5 @@ TBD
 
 ## References
 - Behrouz A. Forouzan: TCP/IP Protocol Suite (4th)
-- httpbin.org
+- https://httpbin.org
+- https://www.noip.com
