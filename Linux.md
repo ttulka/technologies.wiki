@@ -19,6 +19,7 @@
   * [Processes](#processes)
   * [Users and Groups](#users-and-groups)
     + [Permissions](#permissions)
+  * [Networking](#networking)
   * [Command Tips](#command-tips)
   * [sed](#sed)
   * [awk](#awk)
@@ -612,4 +613,5 @@ Service scripts are located in `/etc/init.d`.
 - https://busybox.net
 - [After installing Ubuntu 20.04](https://itsfoss.com/things-to-do-after-installing-ubuntu-20-04/)
 - [Learning Git](https://learngitbranching.js.org)
+- [Understand Linux boot process](https://iponwire.com/understand-linux-boot-process-in-2021/)
 - [Static curl binary](https://github.com/moparisthebest/static-curl)
