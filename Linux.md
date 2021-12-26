@@ -392,6 +392,38 @@ Display file or file system status.
 | rw- | 110 |  6  |
 | rwx | 111 |  7  |
 
+### Networking
+
+- `ip` tool for routing, network devices, tunnels, and interfaces (successor of ifconfig)
+  - `ip a` addresses
+  - `ip a show dev em1` details for em1
+  - `ip l` interfaces
+  - `ip l show dev em1` details for em1
+  - `ip r` routing table
+  - `ip n` ARP neighbor objects
+- `ss` sockets utility (successor of netstat)
+  - `ss -lt` displays all listening TCP sockets
+  - `ss -a dst 127.0.0.1` displays all sockets to specific IP
+  - `ss -a state established '( dport = :https or sport = :https )'`
+  - `ss -a '( dport = :ssh or sport = :ssh )'` 
+- `tcpdump` dumps traffic on a network
+  - `tcpdump -nnSX port 443` only HTTPS
+  - `tcpdump -i eth0` by interface
+  - `tcpdump host 1.1.1.1` by host
+  - `tcpdump src 1.1.1.1` resp. `tcpdump dst 1.0.0.1` by source resp. destination
+  - `tcpdump net 1.2.3.0/24` by network
+  - `tcpdump tcp` by protocol
+  - `tcpdump -c 1 -X icmp` hex output
+- `dig` tool to gather DNS information
+  - `dig google.com`
+  - `dig google.com +trace`
+  - `dig -x 172.217.14.238` reverse DNS lookup for IP
+- `traceroute` route packets trace to network host
+- `hostname` displays hostname
+- `nmap` port scanning (illegal on someone else's networks)
+  - `nmap -sp 192.168.1.1/24` scans subnet
+  - `nmap scanme.nmap.org` scans a host
+
 ### Command Tips
 
 - `cd` to the home dir.
