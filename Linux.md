@@ -471,7 +471,7 @@ Sed (**s**tream **ed**itor) is as a line oriented filter.
   - `sed 's/[^ ]*/(&)/g'` substitutes every word putting it into parenthesis.
 - `sed 's/[a-z]*/(&)/'` substitutes found string into parenthesis.
   - `echo "123 abc" | sed -r 's/[0-9]+/& &/'` prints `123 123 abc`
-- `\1` is the first remembered pattern, and the "\2" is the second, up to nine.
+- `\1` is the first remembered pattern, and the `\2` is the second, up to nine.
   - `echo abc123xyz | sed 's/\([a-z]*\).*/\1/'` prints `abc`
   - `echo "abc xyz 123" | sed 's/\([a-z]*\) \([a-z]*\)/\2 \1/'` prints xyz abc 123
 - `-n` no printing, turns on silent mode.
