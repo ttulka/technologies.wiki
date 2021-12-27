@@ -616,3 +616,4 @@ Service scripts are located in `/etc/init.d`.
 - [Learning Git](https://learngitbranching.js.org)
 - [Understand Linux boot process](https://iponwire.com/understand-linux-boot-process-in-2021/)
 - [Static curl binary](https://github.com/moparisthebest/static-curl)
+- [QEMU - A generic and open source machine emulator and virtualizer](https://www.qemu.org/)
