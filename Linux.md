@@ -611,6 +611,7 @@ Service scripts are located in `/etc/init.d`.
 - https://www.yoctoproject.org
 - https://buildroot.org
 - https://busybox.net
+- https://www.linuxfromscratch.org
 - [After installing Ubuntu 20.04](https://itsfoss.com/things-to-do-after-installing-ubuntu-20-04/)
 - [Learning Git](https://learngitbranching.js.org)
 - [Understand Linux boot process](https://iponwire.com/understand-linux-boot-process-in-2021/)
