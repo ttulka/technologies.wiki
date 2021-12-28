@@ -1,6 +1,7 @@
 ## LoRa and LoRaWAN
 
 **LoRa** = Wireless modulation technology on the physical layer
+
 **LoRaWAN** = Communication protocol on the LoRa phy. (analog to the IP layer)
 
 ![LoRa: bandwidth vs range](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-bandwidth-vs-range.png)
