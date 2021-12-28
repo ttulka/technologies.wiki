@@ -1,6 +1,6 @@
 ## LoRa and LoRaWAN
 
-**LoRa** = Wireless modulation technology on the physical layer
+**LoRa** = Wireless modulation technology on the physical layer developed by Semtech
 
 **LoRaWAN** = Communication protocol on the LoRa phy. (analog to the IP layer)
 
