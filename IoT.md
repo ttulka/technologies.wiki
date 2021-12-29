@@ -58,5 +58,17 @@ Over the air activation (OTAA):
 2. The Join-server processes the Join-request message, generates session keys, and
 3. transfers NwkSKey (Network session key) and AppSKey (Application session key) to the Network server and the Application server respectively
 
+### ChirpStack LoRaWAN
+
+ChirpStack provides open-source components for LoRaWAN networks. 
+
+- **Gateway Bridge**: handles the communication between the LoRaWAN gateways and the Network Server
+- **Network Server**: a LoRaWAN Network Server implementation
+- **Application Server**: a LoRaWAN Application Server implementation
+- **Gateway OS**: Linux-based OS to run the (full) ChirpStack stack on a Raspberry Pi-based LoRa gateway
+
+![ChirpStack LoRaWAN components](https://www.chirpstack.io/static/img/graphs/architecture.dot.png)
+
 ## References
 - https://www.thethingsnetwork.org/docs/lorawan/
+- https://www.chirpstack.io/project/
