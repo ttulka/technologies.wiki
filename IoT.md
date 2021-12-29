@@ -22,4 +22,41 @@ Limits
   - **B**: average battery life, listen to the network *periodically* to receive a downlink and also after sending an uplink. Metering temperature etc.
   - **C**: high power consumption, *continuously* listening to the network downlinks (no latency) except when sending uplinks. Traffic monitoring and near-real-time apps.
 
+Components: Gateways, Network Server, Application Server, Join Server
 
+![LoRaWAN components](https://www.thethingsnetwork.org/docs/lorawan/architecture/architecture.png)
+
+#### Gateways
+
+Gateways receive messages from end devices and forward them to the Network Server.
+- Operate on the physical layer
+- Demodulate LoRa packets and forward them to the Network Server via internet or LAN
+
+#### Network Server 
+
+The Network Server manages gateways, end-devices, applications, and users in the entire LoRaWAN network.
+- Analog to a "router" of the LoRaWAN protocol
+- Handles authentication and end-to-end security
+- Validating the authenticity of end devices and integrity of messages
+- Deduplicating uplink message
+- Providing acknowledgments of confirmed uplink data messages
+- Forwarding Join-request and Join-accept messages between the devices and the join server
+
+#### Application Server
+
+The Application Server processes application-specific data messages received from end devices.
+- Receives and decrypts data (uplinks) from the Network Server
+- Encrypts data and send them to the end-devices (downlink)
+- Data events can be integrated with destinations like MQTT, HTTP, AWS SNS, PostgreSQL, etc.
+
+#### Join Server
+
+The Join Server assists in secure device activation, root key storage, and session key generation - generates keys for encrypting and signing messages.
+
+Over the air activation (OTAA):
+1. End-device sends a Join-request message to the Join Server through the Network Server.
+2. The Join-server processes the Join-request message, generates session keys, and
+3. transfers NwkSKey (Network session key) and AppSKey (Application session key) to the Network server and the Application server respectively
+
+## References
+- https://www.thethingsnetwork.org/docs/lorawan/
