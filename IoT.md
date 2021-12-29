@@ -6,6 +6,16 @@
 
 ![LoRa: bandwidth vs range](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-bandwidth-vs-range.png)
 
+LoRa is a proprietary spread spectrum modulation scheme that is based on Chirp Spread Spectrum (CSS) modulation.
+
+Spread spectrum techniques spread the signal deliberately in the frequency domain. 
+
+A chirp (sweep signal) is a tone in which the frequency increases (up-chirp) or decreases (down-chirp) with time.
+
+Chirp Spread Spectrum is a *spread spectrum technique*  that uses wideband linear frequency modulated *chirp* pulses to encode information.
+
+![LoRa Chirps](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-chirps.png)
+
 Limits
 - Bandwidth 250 bits per sec (low bandwidth => low energy)
 - Only 1 % of the bandwidth is allowed to be used by a single device => max bandwidth per device is 2.5 bps
