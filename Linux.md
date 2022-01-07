@@ -596,6 +596,8 @@ dhclient eth0
 ## Kernel
 Kernel starts with `/sbin/init` as PID 1, subsequently reads `/etc/inittab`.
 
+- `lscpu` show CPU architecture
+
 ### Kernel Files
 - `/boot/vmlinux` - old, no compression,
 - `/boot/vmlinuz` - compressed with zlib.
