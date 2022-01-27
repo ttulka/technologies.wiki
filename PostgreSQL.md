@@ -975,3 +975,4 @@ EXPLAIN SELECT * FROM tenk1;
 - https://www.postgresql.org/docs/13/using-explain.html
 - https://www.postgresql.org/docs/13/reference-client.html
 - https://www.postgresql.org/docs/13/reference-server.html
+- [The computer science behind Postgres indexes](https://patshaughnessy.net/2014/11/11/discovering-the-computer-science-behind-postgres-indexes)
