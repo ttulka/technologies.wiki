@@ -413,6 +413,8 @@ Kinds of objects:
 - https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/
 - https://busybox.net
 - https://containerd.io
+- https://github.com/containers/skopeo
+- https://github.com/opencontainers/umoci
 - [Containers from Scratch](https://ericchiang.github.io/post/containers-from-scratch/)
 - [Build Containers the Hard Way](https://containers.gitbook.io/build-containers-the-hard-way/)
 - Sean P. Kane: Docker Up and Running
