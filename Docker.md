@@ -425,3 +425,4 @@ Linux Containers](https://www.nccgroup.trust/globalassets/our-research/us/whitep
 - [Docker cheat sheet](https://github.com/wsargent/docker-cheat-sheet)
 - [Docker Registry API spec](https://docs.docker.com/registry/spec/api/)
 - [Lima: Linux virtual machines](https://github.com/lima-vm/lima)
+- [Demystifying containers](https://github.com/saschagrunert/demystifying-containers)
