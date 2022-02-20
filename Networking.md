@@ -689,5 +689,6 @@ TBD
 - Behrouz A. Forouzan: TCP/IP Protocol Suite (4th)
 - https://httpbin.org
 - https://www.noip.com
+- https://mxtoolbox.com
 - [How the Internet works](https://eater.net/inet)
 - [How error detection works](https://eater.net/crc)
