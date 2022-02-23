@@ -612,3 +612,4 @@ spec:
 - [Helm best practices](https://codersociety.com/blog/articles/helm-best-practices)
 - [IAM roles for Kubernetes service accounts - deep dive](https://mjarosie.github.io/dev/2021/09/15/iam-roles-for-kubernetes-service-accounts-deep-dive.html)
 - [kcp - a minimal Kubernetes API server](https://github.com/kcp-dev/kcp)
+- [Crossplane as a Kubernetes type system](https://danielmangum.com/posts/the-missing-kubernetes-type-system/)
