@@ -428,4 +428,5 @@ Linux Containers](https://www.nccgroup.trust/globalassets/our-research/us/whitep
 - [Docker Registry API spec](https://docs.docker.com/registry/spec/api/)
 - [Lima: Linux virtual machines](https://github.com/lima-vm/lima)
 - [Demystifying containers](https://github.com/saschagrunert/demystifying-containers)
+- [Inspect command in action](https://linuxhandbook.com/docker-inspect-command/)
 - https://www.portainer.io
