@@ -601,6 +601,7 @@ spec:
 - https://github.com/corneliusweig/ketall
 - https://github.com/wave-k8s/wave
 - https://github.com/EmberStack/kubernetes-reflector
+- https://keda.sh
 - https://learnk8s.io/production-best-practices/
 - https://k8slens.dev
 - https://www.kubecost.com
