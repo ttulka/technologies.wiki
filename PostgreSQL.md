@@ -978,3 +978,4 @@ EXPLAIN SELECT * FROM tenk1;
 - [The computer science behind Postgres indexes](https://patshaughnessy.net/2014/11/11/discovering-the-computer-science-behind-postgres-indexes)
 - [Index and Table Access & Join Operations](https://use-the-index-luke.com/sql/explain-plan/postgresql/operations)
 - [Access and Filter-Predicates](https://use-the-index-luke.com/sql/explain-plan/postgresql/filter-predicates)
+- [Eliminating PostgreSQL subtransactions at GitLab](https://about.gitlab.com/blog/2021/09/29/why-we-spent-the-last-month-eliminating-postgresql-subtransactions/)
