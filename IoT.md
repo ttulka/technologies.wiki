@@ -44,6 +44,7 @@ Components: Gateways, Network Server, Application Server, Join Server
 Gateways receive messages from end devices and forward them to the Network Server.
 - Operate on the physical layer
 - Demodulate LoRa packets and forward them to the Network Server via internet or LAN
+- A single eight-channel gateway can support a few hundred thousand messages over the course of a 24-hour period
 
 #### Network Server 
 
