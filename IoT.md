@@ -23,6 +23,11 @@ Limits
 
 ![LoRa demodulation](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-demodulation.png)
 
+- LoRa offers a trade-off between sensitivity and data rate, while operating in a fixed-bandwidth channel of either 125 KHz or 500 KHz (for uplink channels), and 500 KHz (for downlink channels)
+- Adaptive optimizations of an individual end node’s power levels and data rates
+  - For example, an end device located close to a gateway should transmit data at a low spreading factor, since very little link budget is needed.
+
+
 ### LoRaWAN
 
 - Open source protocol developed by the LoRa Alliance
