@@ -16,6 +16,8 @@ Chirp Spread Spectrum is a *spread spectrum technique*  that uses wideband linea
 
 ![LoRa Chirps](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-chirps.png)
 
+LoRa packets using different spreading factors are orthogonal, meaning that they are invisible to each other: they simply appear as noise to one another.
+
 Limits
 - Bandwidth 250 bits per sec (low bandwidth => low energy)
 - Only 1 % of the bandwidth is allowed to be used by a single device => max bandwidth per device is 2.5 bps
@@ -31,7 +33,7 @@ Limits
 **Spreading factor (SF)** - the amount of spreading code applied to the original data signal (SF7 to SF12)
 - The larger the spreading factor used, the farther the signal will be able to travel and still be received without errors by the RF receiver.
 
-![LoRa spreading factors](https://lora-developers.semtech.com/uploads/documents/images/Spreading_Factors.png)
+![LoRa modulation characteristics](https://lora-developers.semtech.com/uploads/documents/images/Modulation_Characteristics.png)
 
 ### LoRaWAN
 
@@ -51,28 +53,35 @@ Components: Gateways, Network Server, Application Server, Join Server
 
 #### Gateways
 
-Gateways receive messages from end devices and forward them to the Network Server.
-- Operate on the physical layer
+Gateways receive LoRa modulated RF messages from end devices and forward them to the Network Server through an IP backbone.
+- Operate on the physical layer as LoRa radio message forwarders
 - Demodulate LoRa packets and forward them to the Network Server via internet or LAN
+- Check the data integrity of each incoming LoRa RF message; if not intact (CRC is incorrect), the message will be dropped
+- For LoRaWAN downlinks, a gateway executes transmission requests coming from the LNS without any interpretation of the payload
 - A single eight-channel gateway can support a few hundred thousand messages over the course of a 24-hour period
+- No fixed association between an end device and a specific gateway; uplink packet sent by the end device will be received by all gateways within reach
 
 There is no one-to-one relationship between LoRa-based devices and gateways in a LoRaWAN network; messages sent to and from end devices travel through all gateways within range. Deduplication is handled by the Network server.
+- Based on the RSSI levels of the identical messages, the network server typically selects the gateway that received the message with the best RSSI when transmitting a downlink message because that gateway is the one closest to the end device in question.
 
 #### Network Server 
 
 The Network Server manages gateways, end-devices, applications, and users in the entire LoRaWAN network.
 - Analog to a "router" of the LoRaWAN protocol
+- Forwarding uplink application payloads to the appropriate application servers
+- Queuing of downlink payloads coming from any Application Server to any device connected to the network
 - Handles authentication and end-to-end security
 - Validating the authenticity of end devices and integrity of messages
 - Deduplicating uplink message
 - Providing acknowledgments of confirmed uplink data messages
 - Forwarding Join-request and Join-accept messages between the devices and the join server
+- Adapting data rates using the ADR protocol
 
 #### Application Server
 
 The Application Server processes application-specific data messages received from end devices.
 - Receives and decrypts data (uplinks) from the Network Server
-- Encrypts data and send them to the end-devices (downlink)
+- Encrypts data and sends them to the end-devices (downlink)
 - Data events can be integrated with destinations like MQTT, HTTP, AWS SNS, PostgreSQL, etc.
 
 #### Join Server
