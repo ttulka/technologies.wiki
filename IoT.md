@@ -28,6 +28,11 @@ Limits
   - For example, an end device located close to a gateway should transmit data at a low spreading factor, since very little link budget is needed.
 - Higher spreading factor provides increased processing gain, and higher reception sensitivity, although the data rate will, necessarily, be lower
 
+**Spreading factor (SF)** - the amount of spreading code applied to the original data signal (SF7 to SF12)
+- The larger the spreading factor used, the farther the signal will be able to travel and still be received without errors by the RF receiver.
+
+![LoRa spreading factors](https://lora-developers.semtech.com/uploads/documents/images/Spreading_Factors.png)
+
 ### LoRaWAN
 
 - Open source protocol developed by the LoRa Alliance
@@ -50,6 +55,8 @@ Gateways receive messages from end devices and forward them to the Network Serve
 - Operate on the physical layer
 - Demodulate LoRa packets and forward them to the Network Server via internet or LAN
 - A single eight-channel gateway can support a few hundred thousand messages over the course of a 24-hour period
+
+There is no one-to-one relationship between LoRa-based devices and gateways in a LoRaWAN network; messages sent to and from end devices travel through all gateways within range. Deduplication is handled by the Network server.
 
 #### Network Server 
 
@@ -91,3 +98,4 @@ ChirpStack provides open-source components for LoRaWAN networks.
 ## References
 - https://www.thethingsnetwork.org/docs/lorawan/
 - https://www.chirpstack.io/project/
+- [LoRaWAN Regional Parameters document, available from the LoRa Alliance](https://lora-alliance.org/resource_hub/rp2-1-0-3-lorawan-regional-parameters/)
