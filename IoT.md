@@ -26,7 +26,7 @@ Limits
 - LoRa offers a trade-off between sensitivity and data rate, while operating in a fixed-bandwidth channel of either 125 KHz or 500 KHz (for uplink channels), and 500 KHz (for downlink channels)
 - Adaptive optimizations of an individual end node’s power levels and data rates
   - For example, an end device located close to a gateway should transmit data at a low spreading factor, since very little link budget is needed.
-
+- Higher spreading factor provides increased processing gain, and higher reception sensitivity, although the data rate will, necessarily, be lower
 
 ### LoRaWAN
 
