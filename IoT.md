@@ -55,12 +55,12 @@ Limits
 - Asynchronous, ALOHA-based protocol, which means an end-device can sleep for as little or as long as the application desires
 - For applications that need very long battery lifetime and optimized cost, but do not need to communicate as often
 
-Classes of LoRaWAN devices: A, B, C (*downlink* - message from the network, *uplink* - message from the device)
+**Classes** of LoRaWAN devices: A, B, C (*downlink* - message from the network, *uplink* - message from the device)
   - **A**: low power consumption, sleeping most of the time, can receive a downlink only as a response to an uplink just sent - only the end-device can initiate communication. Fire alarms, flood detectors.
   - **B**: average battery life, listen to the network *periodically* to receive a downlink and also after sending an uplink. Metering temperature etc.
   - **C**: high power consumption, *continuously* listening to the network downlinks (no latency) except when sending uplinks. Traffic monitoring and near-real-time apps.
 
-Components: Gateways, Network Server, Application Server, Join Server
+**Components**: Gateways, Network Server, Application Server, Join Server (since 1.1)
 
 ![LoRaWAN components](https://www.thethingsnetwork.org/docs/lorawan/architecture/architecture.png)
 
