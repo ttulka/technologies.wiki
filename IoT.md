@@ -37,6 +37,15 @@ Limits
 - High DR means a small spreading factor and high probability of packet loss
 - Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
 
+**Adaptive Data Rate (ADR)** - the capability of the network to automatically optimize the speed in which the devices send their data.
+- changes the data rate based on simple rules:
+  - if the strength of the radio signal (called the link margin) is high, the data rate can be increased;
+  - if the link margin is low, the data rate can be lowered.
+- The Network Server, which received the data, selects the ideal data rate based on the received signals strength
+- The data rate the node should use is sent via a downlink to the device.
+- Mobile devices cannot use ADR!
+  - For moving devices we can use Blind ADR (or Application Driven ADR) where the application defines several data rates, used over time (eg. 1 uplink using SF7 every 30 minutes, 1 uplink at SF10 every 6 hours and 1 uplink at SF12 every day)
+
 ![LoRa modulation characteristics](https://lora-developers.semtech.com/uploads/documents/images/Modulation_Characteristics.png)
 
 ### LoRaWAN
