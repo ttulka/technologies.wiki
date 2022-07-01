@@ -33,6 +33,10 @@ Limits
 **Spreading factor (SF)** - the amount of spreading code applied to the original data signal (SF7 to SF12)
 - The larger the spreading factor used, the farther the signal will be able to travel and still be received without errors by the RF receiver.
 
+**Data rate (DR)** - the amount of bits that are processed per unit of time. 
+- High DR means a small spreading factor and high probability of packet loss
+- Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
+
 ![LoRa modulation characteristics](https://lora-developers.semtech.com/uploads/documents/images/Modulation_Characteristics.png)
 
 ### LoRaWAN
