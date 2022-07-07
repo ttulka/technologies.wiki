@@ -425,6 +425,7 @@ Display file or file system status.
   - `nmap -sp 192.168.1.1/24` scans subnet
   - `nmap scanme.nmap.org` scans a host
 - `hey` sends some load to a web application
+- `tc` traffic control, shows / manipulates traffic control settings
 
 ### Command Tips
 
