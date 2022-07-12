@@ -60,9 +60,16 @@ Limits
   - **B**: average battery life, listen to the network *periodically* to receive a downlink and also after sending an uplink. Metering temperature etc.
   - **C**: high power consumption, *continuously* listening to the network downlinks (no latency) except when sending uplinks. Traffic monitoring and near-real-time apps.
 
-**Components**: Gateways, Network Server, Application Server, Join Server (since 1.1)
+**Components**: End-devices, Gateways, Network Server, Application Server, Join Server (since 1.1)
 
 ![LoRaWAN components](https://www.thethingsnetwork.org/docs/lorawan/architecture/architecture.png)
+
+#### End Devices
+
+Consist of a MicroController Unit (MCU), power supply, peripherals such as sensors, the LoRa radio (modem) and antenna.
+
+LoRaWAN stack can run 1. embedded in the application layer on MCU, 2. on the LoRa modem on a tiny separated MCU, 3. in the LoRa module with the application code on MCU.
+
 
 #### Gateways
 
