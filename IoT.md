@@ -160,7 +160,8 @@ Over the air activation (OTAA):
 | ADR_ACK_DELAY      | 32                       |
 | RETRANSMIT_TIMEOUT | 2s +/- 1s                |
 
-#### EU863-870 MHz Band
+#### EU868 (EU863-870 MHz Band)
+
 - *Bandwidth:* 125 kHz
 - *Channel Frequency:* 868.10, 868.30, 868.50 MHz
 - *DR / Bitrate:* DR0 to DR5 / 0.3-5 kbps
@@ -176,6 +177,35 @@ Over the air activation (OTAA):
 | 4         | 3      | SF8 / 125 kHz  | 3125 bit/s  | 230                 |
 | 5         | 4      | SF7 / 125 kHz  | 5470 bit/s  | 230                 |
 | 6         | 5      | SF7 / 250 kHz  | 11000 bit/s | 230                 |
+
+#### US915 (US902-928 MHz ISM Band)
+
+- *Bandwidth:* 125 kHz and 500 kHz
+- *Channel Frequency:* 
+  - Upstream: 64 channels (0-63) 902.3 MHz to 914.9 MHz (by 200 kHz) for 125 kHz bandwidth
+  - Upstream: 8 channels (64-71) 903.0 MHz to 914.2 MHz (by 1.6 MHz) for 500 kHz bandwidth
+  - Downstream: 8 channels (0-7) 923.3 MHz to 927.5 MHz (by 600 kHz) for 500 kHz bandwidth
+- *DR / Bitrate:*
+  - Upstream: DR0 to DR5 / 0.3-3 kbp for 125 kHz bandwidth
+  - Upstream: DR4 or LR-541 FHSS DR5-DR6 for 500 kHz bandwidth
+- *Duty cycle:* no limit
+
+| Data Rate | DRNext | Configuration  | Bit-rate    | Max MACPayload size | 
+| --------- | ------ | -------------- | ----------- | ------------------- |
+| 0         | NA     | SF10 / 125 kHz | 250 bit/s   | 19                  |
+| 1         | 0      | SF9 / 125 kHz  | 440 bit/s   | 61                  |
+| 2         | 1      | SF8 / 125 kHz  | 980 bit/s   | 133                 |
+| 3         | 2      | SF7 / 125 kHz  | 1760 bit/s  | 230                 |
+| 4         | 3      | SF8 / 125 kHz  | 3125 bit/s  | 230                 |
+| 5         | 0      | LR-FHSS        | 162 bit/s   | 58                  |
+| 6         | 5      | LR-FHSS        | 325 bit/s   | 133                 |
+| 7         |        | RFU            |             |                     |
+| 8         |        | SF12 / 500 kHz | 980 bit/s   | 53                  |
+| 9         |        | SF11 / 500 kHz | 1760 bit/s  | 129                 |
+| 10        |        | SF10 / 500 kHz | 3900 bit/s  | 222                 |
+| 11        |        | SF9 / 500 kHz  | 7000 bit/s  | 222                 |
+| 12        |        | SF8 / 500 kHz  | 12500 bit/s | 222                 |
+| 13        |        | SF7 / 500 kHz  | 21900 bit/s | 222                 |
 
 ### ChirpStack LoRaWAN
 
