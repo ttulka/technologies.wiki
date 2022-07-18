@@ -66,7 +66,9 @@ Adaptive Data Rate (ADR) is the capability of the network to automatically optim
 | DR5        | SF7             | 125 kHz | 5470 bit/s  |
 | DR6        | SF7             | 250 kHz | 11000 bit/s |
 
-LoRaWAN allows end-devices to use any of the possible data rates and transmit (TX) power individually. This feature is used by Network Servers to adapt and optimize the number of retransmissions, the data rate, and the TX power of end-devices. This is referred to as the adaptive data rate (ADR) and, when it is enabled, end-devices will be optimized to use the fastest data rate and minimum TX power possible.
+LoRaWAN allows end-devices to use any of the possible data rates (DR) and transmit (TX) power individually. This feature is used by Network Servers to adapt and optimize the number of retransmissions, the data rate, and the TX power of end-devices. This is referred to as the adaptive data rate (ADR) and, when it is enabled, end-devices will be optimized to use the fastest data rate and minimum TX power possible.
+
+When the downlink ADR bit is set, it informs the end-device that the Network Server is able to send ADR commands. The end-device may set/unset the uplink ADR bit independently.
 
 ## Packets
 
@@ -76,13 +78,23 @@ LoRaWAN allows end-devices to use any of the possible data rates and transmit (T
 
 ![End-device receive-slot timing](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-transmit.png)
 
-All LoRaWAN uplink and downlink packets carry a PHY payload (PHYPayload) starting with a single-octet MAC header (MHDR), followed by a MAC payload (MACPayload), and ending with a 4-octet message integrity code (MIC).
+All LoRaWAN uplink and downlink packets carry a PHY payload (`PHYPayload`) starting with a single-octet MAC header (`MHDR`), followed by a MAC payload (`MACPayload`), and ending with a 4-octet message integrity code (`MIC`).
 
 ![LoRaWAN frame format elements](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-packet-structure.png)
 
 **Join-Request and Join-Accept frames** are used by the over-the-air activation procedure.
 
 **Data frames** transfer MAC commands and application data, which can be combined into a single frame. 
+
+### Retransmission 
+
+The delay between retransmissions is at the discretion of the end-device and MAY be different for each end-device. When an end-device has requested an ACK from the Network but has not yet received it, it shall wait `RETRANSMIT_TIMEOUT` seconds after RECEIVE_DELAY2 seconds have elapsed after the end of the previous uplink transmission before sending a new uplink (repetition or new frame).
+
+### MAC Commands
+
+For network administration, a set of MAC commands may be exchanged exclusively between a Network Server and the MAC layer of an end-device. MAC layer commands are never visible to the Application Server, nor to the application running on the end-device.
+
+A single data frame may contain any sequence of MAC commands, either piggybacked in the `FOpts` field or, when sent as a separate data frame, in the `FRMPayload` field with the `FPort` field set to `0`.
 
 ## Components
 
