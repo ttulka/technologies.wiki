@@ -65,12 +65,31 @@ Limits
 - Open source protocol developed by the LoRa Alliance
 - Aims to securely connect LoRa devices to the internet
 - Asynchronous, ALOHA-based protocol, which means an end-device can sleep for as little or as long as the application desires
-- For applications that need very long battery lifetime and optimized cost, but do not need to communicate as often
+- For applications that need a very long battery lifetime and optimized cost, but do not need to communicate as often
+
+#### End-Device Classes 
 
 **Classes** of LoRaWAN devices: A, B, C (*downlink* - message from the network, *uplink* - message from the device)
-  - **A**: low power consumption, sleeping most of the time, can receive a downlink only as a response to an uplink just sent - only the end-device can initiate communication. Fire alarms, flood detectors.
-  - **B**: average battery life, listen to the network *periodically* to receive a downlink and also after sending an uplink. Metering temperature etc.
-  - **C**: high power consumption, *continuously* listening to the network downlinks (no latency) except when sending uplinks. Traffic monitoring and near-real-time apps.
+  - **Class A**: low power consumption, sleeping most of the time, can receive a downlink only as a response to an uplink just sent - only the end-device can initiate communication. Fire alarms, flood detectors. 
+    - Class A end-devices allow bi-directional communications, whereby each end-device's uplink transmission is followed by two short downlink receive windows.
+  - **Class B**: average battery life, listen to the network *periodically* to receive a downlink and also after sending an uplink. Metering temperature etc.
+  - **Class C**: high power consumption, *continuously* listening to the network downlinks (no latency) except when sending uplinks. Traffic monitoring and near-real-time apps.
+
+#### Packets
+
+**Uplink packets** are sent by end-devices to a Network Server relayed by one or many gateways.
+
+**Downlink packets** are sent by a Network Server to only one end-device and are transmitted by a Network Server through one or more gateways.
+
+![End-device receive-slot timing](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-transmit.png)
+
+All LoRaWAN uplink and downlink packets carry a PHY payload (PHYPayload) starting with a single-octet MAC header (MHDR), followed by a MAC payload (MACPayload), and ending with a 4-octet message integrity code (MIC).
+
+![LoRaWAN frame format elements](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-packet-structure.png)
+
+
+
+#### Components
 
 **Components**: End-devices, Gateways, Network Server, Application Server, Join Server (since 1.1)
 
