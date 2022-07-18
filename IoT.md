@@ -46,7 +46,15 @@ Limits
 - Mobile devices cannot use ADR!
   - For moving devices we can use Blind ADR (or Application Driven ADR) where the application defines several data rates, used over time (eg. 1 uplink using SF7 every 30 minutes, 1 uplink at SF10 every 6 hours and 1 uplink at SF12 every day)
 
-![LoRa modulation characteristics](https://lora-developers.semtech.com/uploads/documents/images/Modulation_Characteristics.png)
+| Data Rate  | Spreding Factor | TXPower | bit rate    |
+| ---------- | --------------- | ------- | ----------- |
+| DR0        | SF12            | 125 kHz | 250 bit/s   |
+| DR1        | SF11            | 125 kHz | 440 bit/s   |
+| DR2        | SF10            | 125 kHz | 980 bit/s   |
+| DR3        | SF9             | 125 kHz | 1760 bit/s  |
+| DR4        | SF8             | 125 kHz | 3125 bit/s  |
+| DR5        | SF7             | 125 kHz | 5470 bit/s  |
+| DR6        | SF7             | 250 kHz | 11000 bit/s |
 
 ### LoRaWAN
 
