@@ -30,6 +30,10 @@ Limits
   - For example, an end device located close to a gateway should transmit data at a low spreading factor, since very little link budget is needed.
 - Higher spreading factor provides increased processing gain, and higher reception sensitivity, although the data rate will, necessarily, be lower
 
+**Time on air (ToA)** - When a signal is send from a sender it takes a certain amount of time before a receiver receives this signal.
+
+**Duty cycle** - the proportion of time during which a component, device, or system is operated. The duty cycle can be expressed as a ratio or as a percentage. Example: Duty cycle = 1%, ToA = 530ms => after sending a message, we have to wait 99x530ms = 52.47s before sending a new message.
+
 **Spreading factor (SF)** - the amount of spreading code applied to the original data signal (SF7 to SF12)
 - The larger the spreading factor used, the farther the signal will be able to travel and still be received without errors by the RF receiver.
 
@@ -120,6 +124,29 @@ Over the air activation (OTAA):
 1. End-device sends a Join-request message to the Join Server through the Network Server.
 2. The Join-server processes the Join-request message, generates session keys, and
 3. transfers NwkSKey (Network session key) and AppSKey (Application session key) to the Network server and the Application server respectively
+
+### Regional Parameters
+
+| Plan                  | EU868                 | EU433                     | US915                    | AU915                    |
+| Default Freq band MHz | 863 to 870            | 433 to 434                | 902 to 928               | 915 to 928               |
+| Man. Channel Freq MHz | 868.10, 868.30, 868.5 | 433.175, 433.375, 433.575 | up: 64, down: 8          | up: 64, down: 8          |
+| JoinReq DataRate      | [0:5]                 | [0:5]                     | [0:4]                    | [2:6]                    |
+| CFList Type Support   | 0                     | 0                         | 1                        | 1                        |
+| Man. Data Rate        | [0:5]                 | [0:5]                     | [0:4], [8:13]            | [0:6], [8:13]            |
+| Opt. Data Rate        | [6:7] or [6:11]       | [6:7]                     | [5:6]                    | [7]                      |
+| Number of channels    | 16                    | 16                        | up: 64+8, down: 8        | up: 64+8, down: 8        |
+| Default channels      | [0:2]                 | [0:2]                     | [0:71]                   | [0:71]                   |
+| Default RX1DRoffset   | 0                     | 0                         | 0                        | 0                        |
+| Allowed RX1DRoffset   | [0:5]                 | [0:5]                     | [0:3]                    | [0:5]                    |
+| Duty Cycle            | < 1%                  | < 10%                     | No limit                 | No limit                 |
+| Dwell time limit      | No                    | No                        | [0:63] 400ms, [64:71] No | [0:63] 400ms, [64:71] No |
+| TxParamSetupReq       | No                    | No                        | No                       | Yes                      |
+| Max EIRP - TXPower 0  | +16 dBm               | +12dBm                    | +30 dBm                  | +30 dBm                  |
+| Default RX2DataRate   | DR0                   | DR0                       | DR8                      | DR8                      |
+| Default RX2 Freq      | 869.525 MHz           | 434.665 MHz               | 923.3 MHz                | 923.3 MHz                |
+
+
+
 
 ### ChirpStack LoRaWAN
 
