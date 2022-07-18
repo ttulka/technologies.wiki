@@ -1,4 +1,4 @@
-## LoRa and LoRaWAN
+# LoRa and LoRaWAN
 
 **LoRa** = Wireless modulation technology on the physical layer for low-power, wide area networks (LPWANs) developed by Semtech
 
