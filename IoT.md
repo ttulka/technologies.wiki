@@ -60,14 +60,14 @@ Limits
 | DR5        | SF7             | 125 kHz | 5470 bit/s  |
 | DR6        | SF7             | 250 kHz | 11000 bit/s |
 
-### LoRaWAN
+## LoRaWAN
 
 - Open source protocol developed by the LoRa Alliance
 - Aims to securely connect LoRa devices to the internet
 - Asynchronous, ALOHA-based protocol, which means an end-device can sleep for as little or as long as the application desires
 - For applications that need a very long battery lifetime and optimized cost, but do not need to communicate as often
 
-#### End-Device Classes 
+### End-Device Classes 
 
 **Classes** of LoRaWAN devices: A, B, C (*downlink* - message from the network, *uplink* - message from the device)
   - **Class A**: low power consumption, sleeping most of the time, can receive a downlink only as a response to an uplink just sent - only the end-device can initiate communication. Fire alarms, flood detectors. 
@@ -75,7 +75,7 @@ Limits
   - **Class B**: average battery life, listen to the network *periodically* to receive a downlink and also after sending an uplink. Metering temperature etc.
   - **Class C**: high power consumption, *continuously* listening to the network downlinks (no latency) except when sending uplinks. Traffic monitoring and near-real-time apps.
 
-#### Packets
+### Packets
 
 **Uplink packets** are sent by end-devices to a Network Server relayed by one or many gateways.
 
@@ -88,21 +88,20 @@ All LoRaWAN uplink and downlink packets carry a PHY payload (PHYPayload) startin
 ![LoRaWAN frame format elements](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-packet-structure.png)
 
 
-
-#### Components
+## Components
 
 **Components**: End-devices, Gateways, Network Server, Application Server, Join Server (since 1.1)
 
 ![LoRaWAN components](https://www.thethingsnetwork.org/docs/lorawan/architecture/architecture.png)
 
-#### End Devices
+### End Devices
 
 Consist of a MicroController Unit (MCU), power supply, peripherals such as sensors, the LoRa radio (modem) and antenna.
 
 LoRaWAN stack can run 1. embedded in the application layer on MCU, 2. on the LoRa modem on a tiny separated MCU, 3. in the LoRa module with the application code on MCU.
 
 
-#### Gateways
+### Gateways
 
 Gateways receive LoRa modulated RF messages from end devices and forward them to the Network Server through an IP backbone.
 - Operate on the physical layer as LoRa radio message forwarders
@@ -115,7 +114,7 @@ Gateways receive LoRa modulated RF messages from end devices and forward them to
 There is no one-to-one relationship between LoRa-based devices and gateways in a LoRaWAN network; messages sent to and from end devices travel through all gateways within range. Deduplication is handled by the Network server.
 - Based on the RSSI levels of the identical messages, the network server typically selects the gateway that received the message with the best RSSI when transmitting a downlink message because that gateway is the one closest to the end device in question.
 
-#### Network Server 
+### Network Server 
 
 The Network Server manages gateways, end-devices, applications, and users in the entire LoRaWAN network.
 - Analog to a "router" of the LoRaWAN protocol
@@ -128,14 +127,14 @@ The Network Server manages gateways, end-devices, applications, and users in the
 - Forwarding Join-request and Join-accept messages between the devices and the join server
 - Adapting data rates using the ADR protocol
 
-#### Application Server
+### Application Server
 
 The Application Server processes application-specific data messages received from end devices.
 - Receives and decrypts data (uplinks) from the Network Server
 - Encrypts data and sends them to the end-devices (downlink)
 - Data events can be integrated with destinations like MQTT, HTTP, AWS SNS, PostgreSQL, etc.
 
-#### Join Server
+### Join Server
 
 The Join Server assists in secure device activation, root key storage, and session key generation - generates keys for encrypting and signing messages.
 
@@ -144,7 +143,7 @@ Over the air activation (OTAA):
 2. The Join-server processes the Join-request message, generates session keys, and
 3. transfers NwkSKey (Network session key) and AppSKey (Application session key) to the Network server and the Application server respectively
 
-### Regional Parameters
+## Regional Parameters
 
 | Plan                  | EU868                 | EU433                     | US915                    | AU915                    |
 | --------------------- | --------------------- | ------------------------- | ------------------------ | ------------------------ |
@@ -165,7 +164,7 @@ Over the air activation (OTAA):
 | Default RX2DataRate   | DR0                   | DR0                       | DR8                      | DR8                      |
 | Default RX2 Freq      | 869.525 MHz           | 434.665 MHz               | 923.3 MHz                | 923.3 MHz                |
 
-#### Default settings (recommended)
+### Default settings (recommended)
 
 | Attribute          | Value                    | 
 | ------------------ | ------------------------ |
@@ -179,7 +178,7 @@ Over the air activation (OTAA):
 | ADR_ACK_DELAY      | 32                       |
 | RETRANSMIT_TIMEOUT | 2s +/- 1s                |
 
-#### EU868 (EU863-870 MHz Band)
+### EU868 (EU863-870 MHz Band)
 
 - *Bandwidth:* 125 kHz
 - *Channel Frequency:* 868.10, 868.30, 868.50 MHz
@@ -226,7 +225,7 @@ Over the air activation (OTAA):
 | 12        |        | SF8 / 500 kHz  | 12500 bit/s | 222                 |
 | 13        |        | SF7 / 500 kHz  | 21900 bit/s | 222                 |
 
-#### AU915 (AU915-928 MHz Band)
+### AU915 (AU915-928 MHz Band)
 
 - *Bandwidth:* 125 kHz and 500 kHz
 - *Channel Frequency:* 
@@ -256,7 +255,7 @@ Over the air activation (OTAA):
 | 12        |        | SF8 / 500 kHz  | 12500 bit/s | 230                 |
 | 13        |        | SF7 / 500 kHz  | 21900 bit/s | 230                 |
 
-### ChirpStack LoRaWAN
+## ChirpStack LoRaWAN
 
 ChirpStack provides open-source components for LoRaWAN networks. 
 
