@@ -8,6 +8,8 @@
 - Asynchronous, ALOHA-based protocol, which means an end-device can sleep for as little or as long as the application desires
 - For applications that need a very long battery lifetime and optimized cost, but do not need to communicate as often
 
+## LoRA PHY
+
 ![LoRa: bandwidth vs range](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-bandwidth-vs-range.png)
 
 LoRa is a proprietary spread spectrum modulation scheme that is based on Chirp Spread Spectrum (CSS) modulation.
@@ -45,7 +47,39 @@ Limits
 - High DR means a small spreading factor and high probability of packet loss
 - Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
 
-## Adaptive Data Rate (ADR)
+## LoRaWAN
+
+**Components**: End-devices, Gateways, Network Server, Application Server, Join Server (since 1.1)
+
+![LoRaWAN components](https://www.thethingsnetwork.org/docs/lorawan/architecture/architecture.png)
+
+### Packets
+
+**Uplink packets** are sent by end-devices to a Network Server relayed by one or many gateways.
+
+**Downlink packets** are sent by a Network Server to only one end-device and are transmitted by a Network Server through one or more gateways.
+
+![End-device receive-slot timing](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-transmit.png)
+
+All LoRaWAN uplink and downlink packets carry a PHY payload (`PHYPayload`) starting with a single-octet MAC header (`MHDR`), followed by a MAC payload (`MACPayload`), and ending with a 4-octet message integrity code (`MIC`).
+
+![LoRaWAN frame format elements](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-packet-structure.png)
+
+**Join-Request and Join-Accept frames** are used by the over-the-air activation procedure.
+
+**Data frames** transfer MAC commands and application data, which can be combined into a single frame. 
+
+#### Retransmission 
+
+The delay between retransmissions is at the discretion of the end-device and MAY be different for each end-device. When an end-device has requested an ACK from the Network but has not yet received it, it shall wait `RETRANSMIT_TIMEOUT` seconds after RECEIVE_DELAY2 seconds have elapsed after the end of the previous uplink transmission before sending a new uplink (repetition or new frame).
+
+#### MAC Commands
+
+For network administration, a set of MAC commands may be exchanged exclusively between a Network Server and the MAC layer of an end-device. MAC layer commands are never visible to the Application Server, nor to the application running on the end-device.
+
+A single data frame may contain any sequence of MAC commands, either piggybacked in the `FOpts` field or, when sent as a separate data frame, in the `FRMPayload` field with the `FPort` field set to `0`.
+
+### Adaptive Data Rate (ADR)
 Adaptive Data Rate (ADR) is the capability of the network to automatically optimize the speed in which the devices send their data.
 
 - changes the data rate based on simple rules:
@@ -70,39 +104,7 @@ LoRaWAN allows end-devices to use any of the possible data rates (DR) and transm
 
 When the downlink ADR bit is set, it informs the end-device that the Network Server is able to send ADR commands. The end-device may set/unset the uplink ADR bit independently.
 
-## Packets
-
-**Uplink packets** are sent by end-devices to a Network Server relayed by one or many gateways.
-
-**Downlink packets** are sent by a Network Server to only one end-device and are transmitted by a Network Server through one or more gateways.
-
-![End-device receive-slot timing](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-transmit.png)
-
-All LoRaWAN uplink and downlink packets carry a PHY payload (`PHYPayload`) starting with a single-octet MAC header (`MHDR`), followed by a MAC payload (`MACPayload`), and ending with a 4-octet message integrity code (`MIC`).
-
-![LoRaWAN frame format elements](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-packet-structure.png)
-
-**Join-Request and Join-Accept frames** are used by the over-the-air activation procedure.
-
-**Data frames** transfer MAC commands and application data, which can be combined into a single frame. 
-
-### Retransmission 
-
-The delay between retransmissions is at the discretion of the end-device and MAY be different for each end-device. When an end-device has requested an ACK from the Network but has not yet received it, it shall wait `RETRANSMIT_TIMEOUT` seconds after RECEIVE_DELAY2 seconds have elapsed after the end of the previous uplink transmission before sending a new uplink (repetition or new frame).
-
-### MAC Commands
-
-For network administration, a set of MAC commands may be exchanged exclusively between a Network Server and the MAC layer of an end-device. MAC layer commands are never visible to the Application Server, nor to the application running on the end-device.
-
-A single data frame may contain any sequence of MAC commands, either piggybacked in the `FOpts` field or, when sent as a separate data frame, in the `FRMPayload` field with the `FPort` field set to `0`.
-
-## Components
-
-**Components**: End-devices, Gateways, Network Server, Application Server, Join Server (since 1.1)
-
-![LoRaWAN components](https://www.thethingsnetwork.org/docs/lorawan/architecture/architecture.png)
-
-### End Devices
+## End Devices
 
 Consist of a MicroController Unit (MCU), power supply, peripherals such as sensors, the LoRa radio (modem) and antenna.
 
@@ -116,7 +118,68 @@ LoRaWAN stack can run 1. embedded in the application layer on MCU, 2. on the LoR
   - **Class B**: average battery life, listen to the network *periodically* to receive a downlink and also after sending an uplink. Metering temperature etc.
   - **Class C**: high power consumption, *continuously* listening to the network downlinks (no latency) except when sending uplinks. Traffic monitoring and near-real-time apps.
 
-### Gateways
+### End-Device Activation
+
+Activation of an end-device can be achieved in two ways, either via **Over-The-Air Activation (OTAA)** when an end-device is deployed or reset, or via **Activation By Personalization (ABP)** in which the two steps of end-device personalization and activation are performed in one step.
+
+After activation, a device address 1332 (`DevAddr`), a network session key (`NwkSKey`), and an application session key (`AppSKey`) are stored in the end-device.
+
+#### End-device address (DevAddr)
+
+`DevAddr` consists of 32 bits and identifies the end-device within the current network; is allocated by the Network Server of the end-device.
+
+#### Network session key (NwkSKey)
+
+`NwkSKey` is a network session key specific to the end-device. It is used by both the Network Server and the end-device to calculate and verify the `MIC` (message integrity code) of all data frames to ensure data integrity. 
+
+It is further used to encrypt and decrypt the payload field of MAC-only data frames, where `FPort=0`.
+
+#### Application session key (AppSKey)
+
+`AppSKey` is an application session key specific to the end-device. It is used by both the Application Server and the end-device to encrypt and decrypt the payload field of application-specific data frames. 
+
+Application payloads shall be encrypted end-to-end between the end-device and the Application Server, but they are integrity-protected only over-the-air and not end-to-end. This means that a Network Server may be able to alter the encrypted content of the data frames in transit (yet without being able to read the plain content).
+
+### Over-the-Air Activation
+
+An end-device shall initiate a new Join Procedure every time it loses the session context information.
+
+An end-device shall be personalized with the following information before it starts the Join 1387 procedure: a globally unique end-device identifier (`DevEUI`), the Join Server identifier (`JoinEUI`), and an AES-128 key (`AppKey`).
+
+#### End-device identifier (DevEUI)
+
+`DevEUI` is a global end-device ID in the IEEE EUI64 address space that uniquely identifies the end-device across roaming networks.
+
+All end-devices SHALL have an assigned `DevEUI`, regardless of which activation procedure is used (i.e., ABP or OTAA).
+
+#### Join-Server identifier (JoinEUI)
+
+`JoinEUI` is a global application ID in the IEEE EUI64 address space that uniquely identifies the Join-Server that is able to assist in the processing of the Join procedure and the derivation of session keys.
+
+For OTAA end-devices, `JoinEUI` shall be stored in the end-device before the Join procedure is executed. `JoinEUI` is not required for ABP-only end-devices.
+
+#### Application key (AppKey)
+
+The `AppKey` is an AES-128 root key specific to the end-device. Whenever an end-device joins a network via over-the-air activation, the `AppKey` is used to derive the session keys `NwkSKey` and `AppSKey` specific to that end-device to encrypt and verify network communication and application data.
+
+An AppKey shall be stored on an end-device intending to use the OTAA procedure and it is not required for ABP-only end-devices.
+
+### Join procedure
+
+From an end-device's point of view, the Join procedure consists of two MAC frames exchanged with the server, namely a `Join-Request` and a `Join-Accept`.
+
+![Join frames](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-join-frames.png)
+
+`JoinNonce` is a non-repeating value provided by the Join Server and used by the end-device to derive the two session keys `NwkSKey` and `AppSKey`, which shall be calculated as follows:
+
+```
+NwkSKey = aes128_encrypt(AppKey, 0x01 | JoinNonce | NetID | DevNonce | pad16)
+AppSKey = aes128_encrypt(AppKey, 0x02 | JoinNonce | NetID | DevNonce | pad16)
+```
+
+The Join-Request frame is not encrypted. The Join-Accept frame itself shall be encrypted with the `AppKey`.
+
+## Gateways
 
 Gateways receive LoRa modulated RF messages from end devices and forward them to the Network Server through an IP backbone.
 - Operate on the physical layer as LoRa radio message forwarders
@@ -129,7 +192,7 @@ Gateways receive LoRa modulated RF messages from end devices and forward them to
 There is no one-to-one relationship between LoRa-based devices and gateways in a LoRaWAN network; messages sent to and from end devices travel through all gateways within range. Deduplication is handled by the Network server.
 - Based on the RSSI levels of the identical messages, the network server typically selects the gateway that received the message with the best RSSI when transmitting a downlink message because that gateway is the one closest to the end device in question.
 
-### Network Server 
+## Network Server 
 
 The Network Server manages gateways, end-devices, applications, and users in the entire LoRaWAN network.
 - Analog to a "router" of the LoRaWAN protocol
@@ -142,14 +205,14 @@ The Network Server manages gateways, end-devices, applications, and users in the
 - Forwarding Join-request and Join-accept messages between the devices and the join server
 - Adapting data rates using the ADR protocol
 
-### Application Server
+## Application Server
 
 The Application Server processes application-specific data messages received from end devices.
 - Receives and decrypts data (uplinks) from the Network Server
 - Encrypts data and sends them to the end-devices (downlink)
 - Data events can be integrated with destinations like MQTT, HTTP, AWS SNS, PostgreSQL, etc.
 
-### Join Server
+## Join Server
 
 The Join Server assists in secure device activation, root key storage, and session key generation - generates keys for encrypting and signing messages.
 
