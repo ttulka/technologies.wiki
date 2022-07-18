@@ -3,6 +3,10 @@
 **LoRa** = Wireless modulation technology on the physical layer for low-power, wide area networks (LPWANs) developed by Semtech
 
 **LoRaWAN** = Communication protocol on the LoRa phy. (analog to the IP layer) - data packets, encryption, etc.
+- Open source protocol developed by the LoRa Alliance
+- Aims to securely connect LoRa devices to the internet
+- Asynchronous, ALOHA-based protocol, which means an end-device can sleep for as little or as long as the application desires
+- For applications that need a very long battery lifetime and optimized cost, but do not need to communicate as often
 
 ![LoRa: bandwidth vs range](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-bandwidth-vs-range.png)
 
@@ -41,7 +45,9 @@ Limits
 - High DR means a small spreading factor and high probability of packet loss
 - Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
 
-**Adaptive Data Rate (ADR)** - the capability of the network to automatically optimize the speed in which the devices send their data.
+## Adaptive Data Rate (ADR)
+Adaptive Data Rate (ADR) is the capability of the network to automatically optimize the speed in which the devices send their data.
+
 - changes the data rate based on simple rules:
   - if the strength of the radio signal (called the link margin) is high, the data rate can be increased;
   - if the link margin is low, the data rate can be lowered.
@@ -60,22 +66,9 @@ Limits
 | DR5        | SF7             | 125 kHz | 5470 bit/s  |
 | DR6        | SF7             | 250 kHz | 11000 bit/s |
 
-## LoRaWAN
+LoRaWAN allows end-devices to use any of the possible data rates and transmit (TX) power individually. This feature is used by Network Servers to adapt and optimize the number of retransmissions, the data rate, and the TX power of end-devices. This is referred to as the adaptive data rate (ADR) and, when it is enabled, end-devices will be optimized to use the fastest data rate and minimum TX power possible.
 
-- Open source protocol developed by the LoRa Alliance
-- Aims to securely connect LoRa devices to the internet
-- Asynchronous, ALOHA-based protocol, which means an end-device can sleep for as little or as long as the application desires
-- For applications that need a very long battery lifetime and optimized cost, but do not need to communicate as often
-
-### End-Device Classes 
-
-**Classes** of LoRaWAN devices: A, B, C (*downlink* - message from the network, *uplink* - message from the device)
-  - **Class A**: low power consumption, sleeping most of the time, can receive a downlink only as a response to an uplink just sent - only the end-device can initiate communication. Fire alarms, flood detectors. 
-    - Class A end-devices allow bi-directional communications, whereby each end-device's uplink transmission is followed by two short downlink receive windows.
-  - **Class B**: average battery life, listen to the network *periodically* to receive a downlink and also after sending an uplink. Metering temperature etc.
-  - **Class C**: high power consumption, *continuously* listening to the network downlinks (no latency) except when sending uplinks. Traffic monitoring and near-real-time apps.
-
-### Packets
+## Packets
 
 **Uplink packets** are sent by end-devices to a Network Server relayed by one or many gateways.
 
@@ -87,6 +80,9 @@ All LoRaWAN uplink and downlink packets carry a PHY payload (PHYPayload) startin
 
 ![LoRaWAN frame format elements](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lorawan-packet-structure.png)
 
+**Join-Request and Join-Accept frames** are used by the over-the-air activation procedure.
+
+**Data frames** transfer MAC commands and application data, which can be combined into a single frame. 
 
 ## Components
 
@@ -100,6 +96,13 @@ Consist of a MicroController Unit (MCU), power supply, peripherals such as senso
 
 LoRaWAN stack can run 1. embedded in the application layer on MCU, 2. on the LoRa modem on a tiny separated MCU, 3. in the LoRa module with the application code on MCU.
 
+### Classes 
+
+**Classes** of LoRaWAN devices: A, B, C (*downlink* - message from the network, *uplink* - message from the device)
+  - **Class A**: low power consumption, sleeping most of the time, can receive a downlink only as a response to an uplink just sent - only the end-device can initiate communication. Fire alarms, flood detectors. 
+    - Class A end-devices allow bi-directional communications, whereby each end-device's uplink transmission is followed by two short downlink receive windows.
+  - **Class B**: average battery life, listen to the network *periodically* to receive a downlink and also after sending an uplink. Metering temperature etc.
+  - **Class C**: high power consumption, *continuously* listening to the network downlinks (no latency) except when sending uplinks. Traffic monitoring and near-real-time apps.
 
 ### Gateways
 
