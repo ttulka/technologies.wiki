@@ -128,6 +128,7 @@ Over the air activation (OTAA):
 ### Regional Parameters
 
 | Plan                  | EU868                 | EU433                     | US915                    | AU915                    |
+| --------------------- | --------------------- | ------------------------- | ------------------------ | ------------------------ |
 | Default Freq band MHz | 863 to 870            | 433 to 434                | 902 to 928               | 915 to 928               |
 | Man. Channel Freq MHz | 868.10, 868.30, 868.5 | 433.175, 433.375, 433.575 | up: 64, down: 8          | up: 64, down: 8          |
 | JoinReq DataRate      | [0:5]                 | [0:5]                     | [0:4]                    | [2:6]                    |
