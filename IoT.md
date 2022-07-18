@@ -146,8 +146,36 @@ Over the air activation (OTAA):
 | Default RX2DataRate   | DR0                   | DR0                       | DR8                      | DR8                      |
 | Default RX2 Freq      | 869.525 MHz           | 434.665 MHz               | 923.3 MHz                | 923.3 MHz                |
 
+#### Default settings (recommended)
 
+| Attribute          | Value                    | 
+| ------------------ | ------------------------ |
+| RECEIVE_DELAY1     | 1s                       |
+| RECEIVE_DELAY2     | 2s (RECEIVE_DELAY1 + 1s) |
+| RX1DROffset        | 0 (table index)          |
+| JOIN_ACCEPT_DELAY1 | 5s                       |
+| JOIN_ACCEPT_DELAY2 | 6s                       |
+| MAX_FCNT_GAP       | 16384                    |
+| ADR_ACK_LIMIT      | 64                       |
+| ADR_ACK_DELAY      | 32                       |
+| RETRANSMIT_TIMEOUT | 2s +/- 1s                |
 
+#### EU863-870 MHz Band
+- *Bandwidth:* 125 kHz
+- *Channel Frequency:* 868.10, 868.30, 868.50 MHz
+- *DR / Bitrate:* DR0 to DR5 / 0.3-5 kbps
+- *Nb Channels:* 3
+- *Duty cycle:* < 1%
+
+| Data Rate | DRNext | Configuration  | Bit-rate    | Max MACPayload size | 
+| --------- | ------ | -------------- | ----------- | ------------------- |
+| 0         | NA     | SF12 / 125 kHz | 250 bit/s   | 59                  |
+| 1         | 0      | SF11 / 125 kHz | 440 bit/s   | 59                  |
+| 2         | 1      | SF10 / 125 kHz | 980 bit/s   | 59                  |
+| 3         | 2      | SF9 / 125 kHz  | 1760 bit/s  | 123                 |
+| 4         | 3      | SF8 / 125 kHz  | 3125 bit/s  | 230                 |
+| 5         | 4      | SF7 / 125 kHz  | 5470 bit/s  | 230                 |
+| 6         | 5      | SF7 / 250 kHz  | 11000 bit/s | 230                 |
 
 ### ChirpStack LoRaWAN
 
