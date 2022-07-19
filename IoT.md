@@ -193,7 +193,7 @@ Gateways receive LoRa modulated RF messages from end devices and forward them to
 - No fixed association between an end device and a specific gateway; uplink packet sent by the end device will be received by all gateways within reach
 
 There is no one-to-one relationship between LoRa-based devices and gateways in a LoRaWAN network; messages sent to and from end devices travel through all gateways within range. Deduplication is handled by the Network server.
-- Based on the RSSI levels of the identical messages, the network server typically selects the gateway that received the message with the best RSSI when transmitting a downlink message because that gateway is the one closest to the end device in question.
+- Based on the Received Signal Strength Indicator (RSSI) levels of the identical messages, the network server typically selects the gateway that received the message with the best RSSI when transmitting a downlink message because that gateway is the one closest to the end device in question.
 
 ## Network Server 
 
