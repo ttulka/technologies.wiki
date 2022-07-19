@@ -274,7 +274,7 @@ Over the air activation (OTAA):
 | 5         | 4      | SF7 / 125 kHz  | 5470 bit/s  | 230                 |
 | 6         | 5      | SF7 / 250 kHz  | 11000 bit/s | 230                 |
 
-#### US915 (US902-928 MHz ISM Band)
+### US915 (US902-928 MHz ISM Band)
 
 - *Bandwidth:* 125 kHz and 500 kHz
 - *Channel Frequency:* 
