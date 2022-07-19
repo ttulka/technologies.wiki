@@ -264,15 +264,22 @@ Over the air activation (OTAA):
 - *Nb Channels:* 3
 - *Duty cycle:* < 1%
 
-| Data Rate | DRNext | Configuration  | Bit-rate    | Max MACPayload size | 
-| --------- | ------ | -------------- | ----------- | ------------------- |
-| 0         | NA     | SF12 / 125 kHz | 250 bit/s   | 59                  |
-| 1         | 0      | SF11 / 125 kHz | 440 bit/s   | 59                  |
-| 2         | 1      | SF10 / 125 kHz | 980 bit/s   | 59                  |
-| 3         | 2      | SF9 / 125 kHz  | 1760 bit/s  | 123                 |
-| 4         | 3      | SF8 / 125 kHz  | 3125 bit/s  | 230                 |
-| 5         | 4      | SF7 / 125 kHz  | 5470 bit/s  | 230                 |
-| 6         | 5      | SF7 / 250 kHz  | 11000 bit/s | 230                 |
+| Data Rate | DRNext | Configuration         | Bit-rate    | Max MACPayload size | 
+| --------- | ------ | --------------------- | ----------- | ------------------- |
+| 0         | NA     | SF12 / 125 kHz        | 250 bit/s   | 59                  |
+| 1         | 0      | SF11 / 125 kHz        | 440 bit/s   | 59                  |
+| 2         | 1      | SF10 / 125 kHz        | 980 bit/s   | 59                  |
+| 3         | 2      | SF9 / 125 kHz         | 1760 bit/s  | 123                 |
+| 4         | 3      | SF8 / 125 kHz         | 3125 bit/s  | 230                 |
+| 5         | 4      | SF7 / 125 kHz         | 5470 bit/s  | 230                 |
+| 6         | 5      | SF7 / 250 kHz         | 11000 bit/s | 230                 |
+| 7         | 6      | FSK: 50 kbps          | 50000 bit/s | 230                 |
+| 8         | 0      | LR-FHSS CR1/3 137 kHz | 162 bit/s   | 58                  |
+| 9         | 8      | LR-FHSS CR2/3 137 kHz | 325 bit/s   | 123                 |
+| 10        | 0      | LR-FHSS CR1/3 336 kHz | 162 bit/s   | 58                  |
+| 11        | 10     | LR-FHSS CR2/3 336 kHz | 325 bit/s   | 123                 |
+| 12..14    |        | RFU                   |             |                     |
+| 15        |        |                       |             |                     |
 
 ### US915 (US902-928 MHz ISM Band)
 
