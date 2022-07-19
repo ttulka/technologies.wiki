@@ -203,6 +203,8 @@ There is no one-to-one relationship between LoRa-based devices and gateways in a
 
 If two messages sent over the same frequency, arrive at the gateway simultaneously using a similar SF, one of them will get lost. 
 
+As full-duplex radios are not widely available yet, a gateway is not able to receive transmissions from devices while transmitting itself. This means that if a gateway is transmitting 10% of the time, it's not able to receive anything for that 10% of the time.
+
 ## Network Server 
 
 The Network Server manages gateways, end-devices, applications, and users in the entire LoRaWAN network.
