@@ -176,7 +176,7 @@ All end-devices SHALL have an assigned `DevEUI`, regardless of which activation 
 
 For OTAA end-devices, `JoinEUI` shall be stored in the end-device before the Join procedure is executed. `JoinEUI` is not required for ABP-only end-devices.
 
-A Network Server SHALL resolve the value of `JoinEUI` to the IP address and port number of the Join Server when it receives this value either in a Join-request or a Rejoin-request message.
+A Network Server shall resolve the value of `JoinEUI` to the IP address and port number of the Join Server when it receives this value either in a Join-request or a Rejoin-request message.
 
 A `JoinEUI` identifies a JS, whereas an NS is identified by its `NetID`. Multiple `JoinEUI`s may identify the same JS. Both the `JoinEUI` and the `NetID` can be resolved into the IP address and port number of the respective servers by using DNS.
 
@@ -248,6 +248,8 @@ Over the air activation (OTAA):
 1. End-device sends a Join-request message to the Join Server through the Network Server.
 2. The Join-server processes the Join-request message, generates session keys, and
 3. transfers NwkSKey (Network session key) and AppSKey (Application session key) to the Network server and the Application server respectively
+
+Application Server has the role of the Join Server in many implementations (Chirpstack).
 
 ## Profiles
 
