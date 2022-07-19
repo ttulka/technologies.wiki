@@ -47,6 +47,16 @@ Limits
 - High DR means a small spreading factor and high probability of packet loss
 - Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
 
+| Data Rate  | Spreding Factor | TXPower | bit rate    |
+| ---------- | --------------- | ------- | ----------- |
+| DR0        | SF12            | 125 kHz | 250 bit/s   |
+| DR1        | SF11            | 125 kHz | 440 bit/s   |
+| DR2        | SF10            | 125 kHz | 980 bit/s   |
+| DR3        | SF9             | 125 kHz | 1760 bit/s  |
+| DR4        | SF8             | 125 kHz | 3125 bit/s  |
+| DR5        | SF7             | 125 kHz | 5470 bit/s  |
+| DR6        | SF7             | 250 kHz | 11000 bit/s |
+
 ## LoRaWAN
 
 **Components**: End-devices, Gateways, Network Server, Application Server, Join Server (since 1.1)
@@ -89,16 +99,6 @@ Adaptive Data Rate (ADR) is the capability of the network to automatically optim
 - The data rate the node should use is sent via a downlink to the device.
 - Mobile devices cannot use ADR!
   - For moving devices we can use Blind ADR (or Application Driven ADR) where the application defines several data rates, used over time (eg. 1 uplink using SF7 every 30 minutes, 1 uplink at SF10 every 6 hours and 1 uplink at SF12 every day)
-
-| Data Rate  | Spreding Factor | TXPower | bit rate    |
-| ---------- | --------------- | ------- | ----------- |
-| DR0        | SF12            | 125 kHz | 250 bit/s   |
-| DR1        | SF11            | 125 kHz | 440 bit/s   |
-| DR2        | SF10            | 125 kHz | 980 bit/s   |
-| DR3        | SF9             | 125 kHz | 1760 bit/s  |
-| DR4        | SF8             | 125 kHz | 3125 bit/s  |
-| DR5        | SF7             | 125 kHz | 5470 bit/s  |
-| DR6        | SF7             | 250 kHz | 11000 bit/s |
 
 LoRaWAN allows end-devices to use any of the possible data rates (DR) and transmit (TX) power individually. This feature is used by Network Servers to adapt and optimize the number of retransmissions, the data rate, and the TX power of end-devices. This is referred to as the adaptive data rate (ADR) and, when it is enabled, end-devices will be optimized to use the fastest data rate and minimum TX power possible.
 
