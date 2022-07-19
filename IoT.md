@@ -46,6 +46,8 @@ Limits
 - SF is based on the value of amplitude (dB) of chirps. Amplitude squared is usually proportional to energy. The higher the amplitude, the higher the energy injected into the signal. 
   - Larger SF means higher energy consumption
 
+Lowering the spreading factor makes it more difficult for the gateway to receive a transmission, as it will be more sensitive to noise.
+
 **Data rate (DR)** - the amount of bits that are processed per unit of time. 
 - High DR means a small SF and high probability of packet loss
 - Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
