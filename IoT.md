@@ -36,15 +36,26 @@ Limits
   - For example, an end device located close to a gateway should transmit data at a low spreading factor, since very little link budget is needed.
 - Higher spreading factor provides increased processing gain, and higher reception sensitivity, although the data rate will, necessarily, be lower
 
-**Time on air (ToA)** - When a signal is send from a sender it takes a certain amount of time before a receiver receives this signal.
+**Time on air (ToA) / Dwell Time** - When a signal is sent from a sender it takes a certain amount of time before a receiver receives this signal.
 
-**Duty cycle** - the proportion of time during which a component, device, or system is operated. The duty cycle can be expressed as a ratio or as a percentage. Example: Duty cycle = 1%, ToA = 530ms => after sending a message, we have to wait 99x530ms = 52.47s before sending a new message.
+**Duty cycle** is the proportion of time during which a component, device, or system is operated. The duty cycle can be expressed as a ratio or as a percentage. Example: Duty cycle = 1%, ToA = 530ms => after sending a message, we have to wait 99x530ms = 52.47s before sending a new message.
 
-**Spreading factor (SF)** - the amount of spreading code applied to the original data signal (SF7 to SF12)
+**Bandwidth** is the amount of radio spectrum used for the transmission of a signal. The more bandwidth used, the more of the spectrum is used to transmit the data. This makes it easier for the receiver to distinguish the signal from the noise. Therefore, a wider bandwidth has a longer range than a narrower bandwidth.
+
+A LoRa gateway and a corresponding end device must use the same channel bandwidth. 125 kHz is most commonly used; however, there are also channels at 250 kHz and at 500 kHz as well.
+
+**Coding Rate** s the parameter that defines how much extra data we send to describe the same information. If we send a message of 12 bytes, and use a coding rate of 4/5, for every 4 bits of information, we send 5 bits of data.
+
+The extra data, called Forward Error Correction (FEC), makes it possible to automatically correct bit errors or symbol errors that occur during the reception of the packet.
+
+LoRaWAN has four possible coding rates: 4/5, 4/6, 4/7, and 4/8. When we use the 4/8 coding rate, we send two bits for every one bit of real data; in essence, we send the message twice.
+
+**Spreading factor (SF)** is the speed at which we spread the data across the bandwidth of a radio channel. 
+- The slower the data is sent, the easier it becomes to receive the signal.
 - The larger the spreading factor used, the farther the signal will be able to travel and still be received without errors by the RF receiver.
   - Larger SF means longer time on air => lower DR
-- SF is based on the value of amplitude (dB) of chirps. Amplitude squared is usually proportional to energy. The higher the amplitude, the higher the energy injected into the signal. 
-  - Larger SF means higher energy consumption
+- SF is based on the Sweep Rate, which determines the speed at which the controller increases or decreases the frequency.
+  - Larger SF means slower data which means higher energy consumption
 
 Lowering the spreading factor makes it more difficult for the gateway to receive a transmission, as it will be more sensitive to noise.
 
@@ -54,15 +65,15 @@ Lowering the spreading factor makes it more difficult for the gateway to receive
 
 If you increase the data rate (make the bandwidth wider or the spreading factor lower) you can transmit the same number of bytes in a shorter time.
 
-| Data Rate  | Spreding Factor | TXPower | bit rate    |
-| ---------- | --------------- | ------- | ----------- |
-| DR0        | SF12            | 125 kHz | 250 bit/s   |
-| DR1        | SF11            | 125 kHz | 440 bit/s   |
-| DR2        | SF10            | 125 kHz | 980 bit/s   |
-| DR3        | SF9             | 125 kHz | 1760 bit/s  |
-| DR4        | SF8             | 125 kHz | 3125 bit/s  |
-| DR5        | SF7             | 125 kHz | 5470 bit/s  |
-| DR6        | SF7             | 250 kHz | 11000 bit/s |
+| Data Rate  | Spreding Factor | TXPower | bit rate    | range |
+| ---------- | --------------- | ------- | ----------- | ----- |
+| DR0        | SF12            | 125 kHz | 250 bit/s   | 12 km |
+| DR1        | SF11            | 125 kHz | 440 bit/s   | 10 km |
+| DR2        | SF10            | 125 kHz | 980 bit/s   | 8 km  |
+| DR3        | SF9             | 125 kHz | 1760 bit/s  | 6 km  |
+| DR4        | SF8             | 125 kHz | 3125 bit/s  | 4 km  |
+| DR5        | SF7             | 125 kHz | 5470 bit/s  | 2 km  |
+| DR6        | SF7             | 250 kHz | 11000 bit/s | 2 km  |
 
 ## LoRaWAN
 
