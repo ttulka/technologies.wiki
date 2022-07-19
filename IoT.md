@@ -165,6 +165,10 @@ All end-devices SHALL have an assigned `DevEUI`, regardless of which activation 
 
 For OTAA end-devices, `JoinEUI` shall be stored in the end-device before the Join procedure is executed. `JoinEUI` is not required for ABP-only end-devices.
 
+A Network Server SHALL resolve the value of `JoinEUI` to the IP address and port number of the Join Server when it receives this value either in a Join-request or a Rejoin-request message.
+
+A `JoinEUI` identifies a JS, whereas an NS is identified by its `NetID`. Multiple `JoinEUI`s may identify the same JS. Both the `JoinEUI` and the `NetID` can be resolved into the IP address and port number of the respective servers by using DNS.
+
 Formerly known as `AppEUI`.
 
 #### Application key (AppKey)
@@ -233,6 +237,28 @@ Over the air activation (OTAA):
 1. End-device sends a Join-request message to the Join Server through the Network Server.
 2. The Join-server processes the Join-request message, generates session keys, and
 3. transfers NwkSKey (Network session key) and AppSKey (Application session key) to the Network server and the Application server respectively
+
+## Profiles
+
+### Device Profile
+
+Device Profile includes End-Device capabilities and boot parameters that are needed by the NS for setting up the LoRaWAN radio access service.
+- `DeviceProfileID` - ID of the Device Profile
+- `SupportsClassB` - end-device supports Class B
+- `SupportsClassC` - end-device supports Class C
+- `MACVersion` - version of the LoRaWAN supported by the end-device
+- `SupportsJoin` - end-device supports Join (OTAA) or not (ABP)
+- `RFRegion` - RF region name
+
+### Service Profile
+
+Service Profile includes service parameters that are needed by the NS for setting up the LoRa radio access service and interfacing with the AS.
+- `ServiceProfileID` - ID of the Service Profile
+- `ULRate` - uplink token bucket filling rate, including ACKs (packet/h)
+- `DLRate` - downlink token bucket filling rate, including ACKs (packet/h)
+- `AddGWMetadata` - GW metadata (RSSI, SNR, GW geoloc., etc.) are added to the packet sent to AS
+- `DevStatusReqFreq` - frequency to initiate an End-Device status request (request/day)
+- `ReportDevStatusBattery` - report end-device battery level to AS
 
 ## Regional Parameters
 
