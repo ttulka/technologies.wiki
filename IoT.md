@@ -197,6 +197,8 @@ Gateways receive LoRa modulated RF messages from end devices and forward them to
 There is no one-to-one relationship between LoRa-based devices and gateways in a LoRaWAN network; messages sent to and from end devices travel through all gateways within range. Deduplication is handled by the Network server.
 - Based on the Received Signal Strength Indicator (RSSI) levels of the identical messages, the network server typically selects the gateway that received the message with the best RSSI when transmitting a downlink message because that gateway is the one closest to the end device in question.
 
+If two messages sent over the same frequency, arrive at the gateway simultaneously using a similar SF, one of them will get lost. 
+
 ## Network Server 
 
 The Network Server manages gateways, end-devices, applications, and users in the entire LoRaWAN network.
