@@ -50,6 +50,8 @@ Limits
 - High DR means a small SF and high probability of packet loss
 - Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
 
+If you increase the data rate (make the bandwidth wider or the spreading factor lower) you can transmit the same number of bytes in a shorter time.
+
 | Data Rate  | Spreding Factor | TXPower | bit rate    |
 | ---------- | --------------- | ------- | ----------- |
 | DR0        | SF12            | 125 kHz | 250 bit/s   |
