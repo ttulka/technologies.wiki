@@ -155,11 +155,13 @@ An end-device shall be personalized with the following information before it sta
 
 All end-devices SHALL have an assigned `DevEUI`, regardless of which activation procedure is used (i.e., ABP or OTAA).
 
-#### Join-Server identifier (JoinEUI)
+#### Join-Server identifier (JoinEUI/AppEUI) 
 
 `JoinEUI` is a global application ID in the IEEE EUI64 address space that uniquely identifies the Join-Server that is able to assist in the processing of the Join procedure and the derivation of session keys.
 
 For OTAA end-devices, `JoinEUI` shall be stored in the end-device before the Join procedure is executed. `JoinEUI` is not required for ABP-only end-devices.
+
+Formerly known as `AppEUI`.
 
 #### Application key (AppKey)
 
