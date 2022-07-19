@@ -42,6 +42,8 @@ Limits
 
 **Bandwidth** is the amount of radio spectrum used for the transmission of a signal. The more bandwidth used, the more of the spectrum is used to transmit the data. This makes it easier for the receiver to distinguish the signal from the noise. Therefore, a wider bandwidth has a longer range than a narrower bandwidth.
 
+Bandwidth is defined as the difference between the highest and the lowest frequencies of a signal generated.
+
 A LoRa gateway and a corresponding end device must use the same channel bandwidth. 125 kHz is most commonly used; however, there are also channels at 250 kHz and at 500 kHz as well.
 
 **Coding Rate** s the parameter that defines how much extra data we send to describe the same information. If we send a message of 12 bytes, and use a coding rate of 4/5, for every 4 bits of information, we send 5 bits of data.
