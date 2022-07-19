@@ -259,7 +259,7 @@ Over the air activation (OTAA):
 ### EU868 (EU863-870 MHz Band)
 
 - *Bandwidth:* 125 kHz
-- *Channel Frequency:* 868.10, 868.30, 868.50 MHz
+- *Channel Frequency:* 868.10, 868.30, 868.50 MHz (mandatory) + 13 optional = 16 possible channels
 - *DR / Bitrate:* DR0 to DR5 / 0.3-5 kbps
 - *Nb Channels:* 3
 - *Duty cycle:* < 1%
