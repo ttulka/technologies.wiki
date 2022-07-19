@@ -42,9 +42,12 @@ Limits
 
 **Spreading factor (SF)** - the amount of spreading code applied to the original data signal (SF7 to SF12)
 - The larger the spreading factor used, the farther the signal will be able to travel and still be received without errors by the RF receiver.
+  - Larger SF means longer time on air => lower DR
+- SF is based on the value of amplitude (dB) of chirps. Amplitude squared is usually proportional to energy. The higher the amplitude, the higher the energy needed. 
+  - Larger SF means higher energy consumption
 
 **Data rate (DR)** - the amount of bits that are processed per unit of time. 
-- High DR means a small spreading factor and high probability of packet loss
+- High DR means a small SF and high probability of packet loss
 - Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
 
 | Data Rate  | Spreding Factor | TXPower | bit rate    |
