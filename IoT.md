@@ -79,7 +79,7 @@ If you increase the data rate (make the bandwidth wider or the spreading factor 
 
 ![LoRa Bandwidth and Spreading Factor](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-bandwidth-sf.png)
 
-![LoRa Chirps](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-chirp-sf-dr.png)
+![LoRa Chirps, SF and DR](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-chirp-sf-dr.png)
 
 ## LoRaWAN
 
