@@ -77,7 +77,7 @@ If you increase the data rate (make the bandwidth wider or the spreading factor 
 | DR5        | SF7             | 125 kHz | 5470 bit/s  | 2 km  |
 | DR6        | SF7             | 250 kHz | 11000 bit/s | 2 km  |
 
-![LoRaWAN frame format elements](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-bandwidth-sf.png)
+![LoRa Bandwidth and Spreading Factor](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-bandwidth-sf.png)
 
 ## LoRaWAN
 
