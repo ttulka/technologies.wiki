@@ -79,6 +79,8 @@ If you increase the data rate (make the bandwidth wider or the spreading factor 
 
 ![LoRa Bandwidth and Spreading Factor](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-bandwidth-sf.png)
 
+![LoRa Chirps](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-chirp-sf-dr.png)
+
 ## LoRaWAN
 
 **Components**: End-devices, Gateways, Network Server, Application Server, Join Server (since 1.1)
