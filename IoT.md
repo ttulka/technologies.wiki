@@ -404,7 +404,7 @@ ChirpStack provides open-source components for LoRaWAN networks.
 
 - **Gateway Bridge**: handles the communication between the LoRaWAN gateways and the Network Server
 - **Network Server**: a LoRaWAN Network Server implementation
-- **Application Server**: a LoRaWAN Application Server implementation
+- **Application Server**: a LoRaWAN Application Server and Join Server implementation
 - **Gateway OS**: Linux-based OS to run the (full) ChirpStack stack on a Raspberry Pi-based LoRa gateway
 
 ![ChirpStack LoRaWAN components](https://www.chirpstack.io/static/img/graphs/architecture.dot.png)
