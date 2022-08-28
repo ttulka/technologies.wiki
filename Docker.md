@@ -430,3 +430,4 @@ Linux Containers](https://www.nccgroup.trust/globalassets/our-research/us/whitep
 - [Demystifying containers](https://github.com/saschagrunert/demystifying-containers)
 - [Inspect command in action](https://linuxhandbook.com/docker-inspect-command/)
 - https://www.portainer.io
+- [Debunking Container Myths](https://iximiuz.com/en/posts/from-docker-container-to-bootable-linux-disk-image/)
