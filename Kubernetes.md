@@ -604,6 +604,7 @@ spec:
 - https://keda.sh
 - https://learnk8s.io/production-best-practices/
 - https://k8slens.dev
+- https://k9scli.io
 - https://www.kubecost.com
 - [kubectl cheatsheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
 - [Cheatsheet Kubernetes A4](https://cheatsheet.dennyzhang.com/cheatsheet-kubernetes-A4)
