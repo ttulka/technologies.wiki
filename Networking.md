@@ -520,10 +520,12 @@ The block `127.0.0.0/8` is used for the loopback address, which is an address us
 #### Private Addresses
 A number of blocks are assigned for private use. They are not recognized globally. These addresses are used either in isolation or in connection with network address translation techniques (e.g. NAT).
 
-| Block         | Number of addresses | Block          | Number of addresses |
-| ------------- | ------------------- | -------------- | ------------------- |
-| 10.0.0.0/8    | 16,777,216          | 192.168.0.0/16 | 65,536              |
-| 172.16.0.0/12 | 1,047,584           | 169.254.0.0/16 | 65,536              |
+| Block          | Number of IPs | Range                         | 
+| -------------- | ------------- | ----------------------------- |
+| 10.0.0.0/8     | 16,777,216    | 10.0.0.1 - 10.255.255.254     | 
+| 172.16.0.0/12  | 1,047,584     | 172.16.0.1 - 172.31.255.254   |
+| 192.168.0.0/16 | 65,536        | 192.168.0.1 - 192.168.255.254 |
+| 169.254.0.0/16 | 65,536        | 169.254.0.1 - 169.254.255.254 |
 
 #### Multicast Addresses
 The block `224.0.0.0/4` is reserved for multicast communication.
