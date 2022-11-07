@@ -40,7 +40,7 @@ Limits
 
 **Duty cycle** is the proportion of time during which a component, device, or system is operated. The duty cycle can be expressed as a ratio or as a percentage. Example: Duty cycle = 1%, ToA = 530ms => after sending a message, we have to wait 99x530ms = 52.47s before sending a new message.
 
-**Bandwidth** is the amount of radio spectrum used for the transmission of a signal. The more bandwidth used, the more of the spectrum is used to transmit the data. This makes it easier for the receiver to distinguish the signal from the noise. Therefore, a wider bandwidth has a longer range than a narrower bandwidth.
+**Bandwidth (BW)** is the amount of radio spectrum used for the transmission of a signal. The more bandwidth used, the more of the spectrum is used to transmit the data. This makes it easier for the receiver to distinguish the signal from the noise. Therefore, a wider bandwidth has a longer range than a narrower bandwidth.
 
 Bandwidth is defined as the difference between the highest and the lowest frequencies of a signal generated.
 
@@ -61,7 +61,7 @@ LoRaWAN has four possible coding rates: 4/5, 4/6, 4/7, and 4/8. When we use the 
 
 Lowering the spreading factor makes it more difficult for the gateway to receive a transmission, as it will be more sensitive to noise.
 
-**Data rate (DR)** - the amount of bits that are processed per unit of time. 
+**Data rate (DR)** - the amount of bits that are processed per unit of time. It's a combination of both BW and SF.
 - High DR means a small SF and high probability of packet loss
 - Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
 
