@@ -226,7 +226,7 @@ If two messages sent over the same frequency, arrive at the gateway simultaneous
 
 As full-duplex radios are not widely available yet, a gateway is not able to receive transmissions from devices while transmitting itself. This means that if a gateway is transmitting 10% of the time, it's not able to receive anything for that 10% of the time.
 
-Uplinks contain the following metadata:
+Gateways also include the following metadata into a message:
 - Received Signal Strength Indicator (RSSI)
 - Signal-to-Noise Ratio (SNR)
 - Time-of-arrival (TOA)
