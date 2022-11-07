@@ -226,6 +226,13 @@ If two messages sent over the same frequency, arrive at the gateway simultaneous
 
 As full-duplex radios are not widely available yet, a gateway is not able to receive transmissions from devices while transmitting itself. This means that if a gateway is transmitting 10% of the time, it's not able to receive anything for that 10% of the time.
 
+Uplinks contain the following metadata:
+- Received Signal Strength Indicator (RSSI)
+- Signal-to-Noise Ratio (SNR)
+- Time-of-arrival (TOA)
+- Frequency channel
+- Data rate
+
 ## Network Server 
 
 The Network Server manages gateways, end-devices, applications, and users in the entire LoRaWAN network.
