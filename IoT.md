@@ -232,6 +232,7 @@ The Network Server manages gateways, end-devices, applications, and users in the
 - Analog to a "router" of the LoRaWAN protocol
 - Forwarding uplink application payloads to the appropriate application servers
 - Queuing of downlink payloads coming from any Application Server to any device connected to the network
+- Managing the downlink message queue and selecting a gateway to send a downlink through based on link quality (RSSI, SNR)
 - Handles authentication and end-to-end security
 - Validating the authenticity of end devices and integrity of messages
 - Deduplicating uplink message
