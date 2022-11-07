@@ -124,7 +124,7 @@ Adaptive Data Rate (ADR) is the capability of the network to automatically optim
 - Mobile devices cannot use ADR!
   - For moving devices we can use Blind ADR (or Application Driven ADR) where the application defines several data rates, used over time (eg. 1 uplink using SF7 every 30 minutes, 1 uplink at SF10 every 6 hours and 1 uplink at SF12 every day)
 
-LoRaWAN allows end-devices to use any of the possible data rates (DR) and transmit (TX) power individually. This feature is used by Network Servers to adapt and optimize the number of retransmissions, the data rate, and the TX power of end-devices. This is referred to as the adaptive data rate (ADR) and, when it is enabled, end-devices will be optimized to use the fastest data rate and minimum TX power possible.
+LoRaWAN allows end-devices to use any of the possible data rates (DR) and transmission power (TX) individually. This feature is used by Network Servers to adapt and optimize the number of retransmissions, the data rate, and the TX power of end-devices. This is referred to as the adaptive data rate (ADR) and, when it is enabled, end-devices will be optimized to use the fastest data rate and minimum TX power possible.
 
 When the downlink ADR bit is set, it informs the end-device that the Network Server is able to send ADR commands. The end-device may set/unset the uplink ADR bit independently.
 
