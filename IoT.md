@@ -315,22 +315,22 @@ Service Profile includes service parameters that are needed by the NS for settin
 
 | Plan                  | EU868                 | US915                    | AU915                    | CN779                    |
 | --------------------- | --------------------- | ------------------------ | ------------------------ | ------------------------ |
-| Default Freq band MHz | 863 to 870            | 902 to 928               | 915 to 928               |
-| Man. Channel Freq MHz | 868.10, 868.30, 868.5 | up: 64, down: 8          | up: 64, down: 8          |
-| JoinReq DataRate      | [0:5]                 | [0:4]                    | [2:6]                    |
-| CFList Type Support   | 0                     | 1                        | 1                        |
-| Man. Data Rate        | [0:5]                 | [0:4], [8:13]            | [0:6], [8:13]            |
-| Opt. Data Rate        | [6:7] or [6:11]       | [5:6]                    | [7]                      |
-| Number of channels    | 16                    | up: 64+8, down: 8        | up: 64+8, down: 8        |
-| Default channels      | [0:2]                 | [0:71]                   | [0:71]                   |
-| Default RX1DRoffset   | 0                     | 0                        | 0                        |
-| Allowed RX1DRoffset   | [0:5]                 | [0:3]                    | [0:5]                    |
-| Duty Cycle            | < 1%                  | No limit                 | No limit                 |
-| Dwell time limit      | No                    | [0:63] 400ms, [64:71] No | [0:63] 400ms, [64:71] No |
-| TxParamSetupReq       | No                    | No                       | Yes                      |
-| Max EIRP - TXPower 0  | +16 dBm               | +30 dBm                  | +30 dBm                  |
-| Default RX2DataRate   | DR0                   | DR8                      | DR8                      |
-| Default RX2 Freq      | 869.525 MHz           | 923.3 MHz                | 923.3 MHz                |
+| Default Freq band MHz | 863 to 870            | 902 to 928               | 915 to 928               | 779 to 787 MHz           |
+| Man. Channel Freq MHz | 868.10, 868.30, 868.5 | up: 64, down: 8          | up: 64, down: 8          | 779.5, 779.7, 779.9      |
+| JoinReq DataRate      | [0:5]                 | [0:4]                    | [2:6]                    | [0:5]                    |
+| CFList Type Support   | 0                     | 1                        | 1                        | 0                        |
+| Man. Data Rate        | [0:5]                 | [0:4], [8:13]            | [0:6], [8:13]            | [0:5]                    |
+| Opt. Data Rate        | [6:7] or [6:11]       | [5:6]                    | [7]                      | [6:7]                    |
+| Number of channels    | 16                    | up: 64+8, down: 8        | up: 64+8, down: 8        | 16                       |
+| Default channels      | [0:2]                 | [0:71]                   | [0:71]                   | [0:2]                    |
+| Default RX1DRoffset   | 0                     | 0                        | 0                        | 0                        |
+| Allowed RX1DRoffset   | [0:5]                 | [0:3]                    | [0:5]                    | [0:5]                    |
+| Duty Cycle            | < 1%                  | No limit                 | No limit                 | < 1%                     |
+| Dwell time limit      | No                    | [0:63] 400ms, [64:71] No | [0:63] 400ms, [64:71] No | No                       |
+| TxParamSetupReq       | No                    | No                       | Yes                      | No                       |
+| Max EIRP - TXPower 0  | +16 dBm               | +30 dBm                  | +30 dBm                  | +12 dBm                  |
+| Default RX2DataRate   | DR0                   | DR8                      | DR8                      | DR0                      |
+| Default RX2 Freq      | 869.525 MHz           | 923.3 MHz                | 923.3 MHz                | 786.0 MHz                |
 
 ### Default settings (recommended)
 
