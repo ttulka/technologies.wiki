@@ -101,7 +101,7 @@ All LoRaWAN uplink and downlink packets carry a PHY payload (`PHYPayload`) start
 
 **Join-Request and Join-Accept frames** are used by the over-the-air activation procedure.
 
-**Data frames** transfer MAC commands and application data, which can be combined into a single frame. 
+**Data frames** transfer application data or MAC commands, which can be combined into a single frame. 
 
 #### Retransmission 
 
@@ -112,6 +112,31 @@ The delay between retransmissions is at the discretion of the end-device and may
 For network administration, a set of MAC commands may be exchanged exclusively between a Network Server and the MAC layer of an end-device. MAC layer commands are never visible to the Application Server, nor to the application running on the end-device.
 
 A single data frame may contain any sequence of MAC commands, either piggybacked in the `FOpts` field or, when sent as a separate data frame, in the `FRMPayload` field with the `FPort` field set to `0`.
+
+A MAC command consists of a command identifier (CID) of 1 octet followed by a possibly empty command-specific sequence of octets.
+
+| CID  | Command          | Transmitted by | Description |
+| ---- | ---------------- | -------------- | ----------- |
+| 0x02 | LinkCheckReq     | end-device     | validates its connectivity to a network |
+| 0x02 | LinkCheckAns     | network server | contains info about link margin |
+| 0x03 | LinkADRReq       | network server | ADR request  |
+| 0x03 | LinkADRAns       | end-device     | acknowledges LinkADRReq |
+| 0x04 | DutyCycleReq     | network server | sets the maximum transmit duty cycle |
+| 0x04 | DutyCycleAns     | end-device     | acknowledges DutyCycleReq |
+| 0x05 | RXParamSetupReq  | network server | sets the reception slot parameters |
+| 0x05 | RXParamSetupAns  | end-device     | acknowledges RXParamSetupReq |
+| 0x06 | DevStatusReq     | network server | requests the status of the end-device |
+| 0x06 | DevStatusAns     | end-device     | with battery level and radio status |
+| 0x07 | NewChannelReq    | network server | manages definition of a radio channel |
+| 0x07 | NewChannelAns    | end-device     | acknowledges NewChannelReq |
+| 0x08 | RXTimingSetupReq | network server | sets the timing of the reception slots |
+| 0x08 | RXTimingSetupAns | end-device     | acknowledges RXTimingSetupReq |
+| 0x03 | TXParamSetupReq  | network server | sets allowed dwell time and MaxEIRP |
+| 0x03 | TXParamSetupAns  | end-device     | acknowledges TXParamSetupReq |
+| 0x03 | DlChannelReq     | network server | sets up downlink RX1  |
+| 0x03 | DlChannelAns     | end-device     | acknowledges DlChannelReq |
+| 0x03 | DeviceTimeReq    | end-device     | requests the current GPS time |
+| 0x03 | DeviceTimeAns    | network server | answers DeviceTimeReq |
 
 ### Adaptive Data Rate (ADR)
 Adaptive Data Rate (ADR) is the capability of the network to automatically optimize the speed in which the devices send their data.
