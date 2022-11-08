@@ -313,24 +313,24 @@ Service Profile includes service parameters that are needed by the NS for settin
 
 ## Regional Parameters
 
-| Plan                  | EU868                 | EU433                     | US915                    | AU915                    |
-| --------------------- | --------------------- | ------------------------- | ------------------------ | ------------------------ |
-| Default Freq band MHz | 863 to 870            | 433 to 434                | 902 to 928               | 915 to 928               |
-| Man. Channel Freq MHz | 868.10, 868.30, 868.5 | 433.175, 433.375, 433.575 | up: 64, down: 8          | up: 64, down: 8          |
-| JoinReq DataRate      | [0:5]                 | [0:5]                     | [0:4]                    | [2:6]                    |
-| CFList Type Support   | 0                     | 0                         | 1                        | 1                        |
-| Man. Data Rate        | [0:5]                 | [0:5]                     | [0:4], [8:13]            | [0:6], [8:13]            |
-| Opt. Data Rate        | [6:7] or [6:11]       | [6:7]                     | [5:6]                    | [7]                      |
-| Number of channels    | 16                    | 16                        | up: 64+8, down: 8        | up: 64+8, down: 8        |
-| Default channels      | [0:2]                 | [0:2]                     | [0:71]                   | [0:71]                   |
-| Default RX1DRoffset   | 0                     | 0                         | 0                        | 0                        |
-| Allowed RX1DRoffset   | [0:5]                 | [0:5]                     | [0:3]                    | [0:5]                    |
-| Duty Cycle            | < 1%                  | < 10%                     | No limit                 | No limit                 |
-| Dwell time limit      | No                    | No                        | [0:63] 400ms, [64:71] No | [0:63] 400ms, [64:71] No |
-| TxParamSetupReq       | No                    | No                        | No                       | Yes                      |
-| Max EIRP - TXPower 0  | +16 dBm               | +12dBm                    | +30 dBm                  | +30 dBm                  |
-| Default RX2DataRate   | DR0                   | DR0                       | DR8                      | DR8                      |
-| Default RX2 Freq      | 869.525 MHz           | 434.665 MHz               | 923.3 MHz                | 923.3 MHz                |
+| Plan                  | EU868                 | US915                    | AU915                    |
+| --------------------- | --------------------- | ------------------------ | ------------------------ |
+| Default Freq band MHz | 863 to 870            | 902 to 928               | 915 to 928               |
+| Man. Channel Freq MHz | 868.10, 868.30, 868.5 | up: 64, down: 8          | up: 64, down: 8          |
+| JoinReq DataRate      | [0:5]                 | [0:4]                    | [2:6]                    |
+| CFList Type Support   | 0                     | 1                        | 1                        |
+| Man. Data Rate        | [0:5]                 | [0:4], [8:13]            | [0:6], [8:13]            |
+| Opt. Data Rate        | [6:7] or [6:11]       | [5:6]                    | [7]                      |
+| Number of channels    | 16                    | up: 64+8, down: 8        | up: 64+8, down: 8        |
+| Default channels      | [0:2]                 | [0:71]                   | [0:71]                   |
+| Default RX1DRoffset   | 0                     | 0                        | 0                        |
+| Allowed RX1DRoffset   | [0:5]                 | [0:3]                    | [0:5]                    |
+| Duty Cycle            | < 1%                  | No limit                 | No limit                 |
+| Dwell time limit      | No                    | [0:63] 400ms, [64:71] No | [0:63] 400ms, [64:71] No |
+| TxParamSetupReq       | No                    | No                       | Yes                      |
+| Max EIRP - TXPower 0  | +16 dBm               | +30 dBm                  | +30 dBm                  |
+| Default RX2DataRate   | DR0                   | DR8                      | DR8                      |
+| Default RX2 Freq      | 869.525 MHz           | 923.3 MHz                | 923.3 MHz                |
 
 ### Default settings (recommended)
 
