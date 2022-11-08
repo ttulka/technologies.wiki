@@ -313,8 +313,8 @@ Service Profile includes service parameters that are needed by the NS for settin
 
 ## Regional Parameters
 
-| Plan                  | EU868                 | US915                    | AU915                    |
-| --------------------- | --------------------- | ------------------------ | ------------------------ |
+| Plan                  | EU868                 | US915                    | AU915                    | CN779                    |
+| --------------------- | --------------------- | ------------------------ | ------------------------ | ------------------------ |
 | Default Freq band MHz | 863 to 870            | 902 to 928               | 915 to 928               |
 | Man. Channel Freq MHz | 868.10, 868.30, 868.5 | up: 64, down: 8          | up: 64, down: 8          |
 | JoinReq DataRate      | [0:5]                 | [0:4]                    | [2:6]                    |
