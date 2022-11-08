@@ -22,8 +22,6 @@ Chirp Spread Spectrum is a *spread spectrum technique*  that uses wideband linea
 
 ![LoRa Chirps](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-chirps.png)
 
-LoRa packets using different spreading factors are orthogonal, meaning that they are invisible to each other: they simply appear as noise to one another.
-
 Limits
 - Bandwidth 250 bits per sec (low bandwidth => low energy)
 - Only 1 % of the bandwidth is allowed to be used by a single device => max bandwidth per device is 2.5 bps
@@ -46,7 +44,7 @@ Bandwidth is defined as the difference between the highest and the lowest freque
 
 A LoRa gateway and a corresponding end device must use the same channel bandwidth. 125 kHz is most commonly used; however, there are also channels at 250 kHz and at 500 kHz as well.
 
-**Coding Rate** s the parameter that defines how much extra data we send to describe the same information. If we send a message of 12 bytes, and use a coding rate of 4/5, for every 4 bits of information, we send 5 bits of data.
+**Coding Rate** is the parameter that defines how much extra data we send to describe the same information. If we send a message of 12 bytes, and use a coding rate of 4/5, for every 4 bits of information, we send 5 bits of data.
 
 The extra data, called Forward Error Correction (FEC), makes it possible to automatically correct bit errors or symbol errors that occur during the reception of the packet.
 
@@ -65,17 +63,19 @@ Lowering the spreading factor makes it more difficult for the gateway to receive
 - High DR means a small SF and high probability of packet loss
 - Low DR means longer time on air, more power consumption, longer range, and reduced gateway capacity (it keeps channels utilized)
 
+LoRa packets using different data rates are orthogonal, meaning that they are invisible to each other: they simply appear as noise to one another.
+
 If you increase the data rate (make the bandwidth wider or the spreading factor lower) you can transmit the same number of bytes in a shorter time.
 
-| Data Rate  | Spreding Factor | TXPower | bit rate    | range |
-| ---------- | --------------- | ------- | ----------- | ----- |
-| DR0        | SF12            | 125 kHz | 250 bit/s   | 12 km |
-| DR1        | SF11            | 125 kHz | 440 bit/s   | 10 km |
-| DR2        | SF10            | 125 kHz | 980 bit/s   | 8 km  |
-| DR3        | SF9             | 125 kHz | 1760 bit/s  | 6 km  |
-| DR4        | SF8             | 125 kHz | 3125 bit/s  | 4 km  |
-| DR5        | SF7             | 125 kHz | 5470 bit/s  | 2 km  |
-| DR6        | SF7             | 250 kHz | 11000 bit/s | 2 km  |
+| Data Rate  | Spreding Factor | BW/TXPower | bit rate    | range | battery life |
+| ---------- | --------------- | ---------- | ----------- | ----- | ------------ |
+| DR0        | SF12            | 125 kHz    | 250 bit/s   | 12 km | 138 days     |
+| DR1        | SF11            | 125 kHz    | 440 bit/s   | 10 km |              |
+| DR2        | SF10            | 125 kHz    | 980 bit/s   | 8 km  |              |
+| DR3        | SF9             | 125 kHz    | 1760 bit/s  | 6 km  | 275 days     |
+| DR4        | SF8             | 125 kHz    | 3125 bit/s  | 4 km  |              |
+| DR5        | SF7             | 125 kHz    | 5470 bit/s  | 2 km  | 317 days     |
+| DR6        | SF7             | 250 kHz    | 11000 bit/s | 2 km  | 284 days     |
 
 ![LoRa Bandwidth and Spreading Factor](https://raw.githubusercontent.com/ttulka/technologies/master/assets/lora-bandwidth-sf.png)
 
@@ -83,7 +83,7 @@ If you increase the data rate (make the bandwidth wider or the spreading factor 
 
 ## LoRaWAN
 
-**Components**: End-devices, Gateways, Network Server, Application Server, Join Server (since 1.1)
+**Components**: End-devices, Gateways, Network Server, Application Server, Join Server
 
 ![LoRaWAN components](https://www.thethingsnetwork.org/docs/lorawan/architecture/architecture.png)
 
@@ -105,7 +105,7 @@ All LoRaWAN uplink and downlink packets carry a PHY payload (`PHYPayload`) start
 
 #### Retransmission 
 
-The delay between retransmissions is at the discretion of the end-device and MAY be different for each end-device. When an end-device has requested an ACK from the Network but has not yet received it, it shall wait `RETRANSMIT_TIMEOUT` seconds after RECEIVE_DELAY2 seconds have elapsed after the end of the previous uplink transmission before sending a new uplink (repetition or new frame).
+The delay between retransmissions is at the discretion of the end-device and may be different for each end-device. When an end-device has requested an ACK from the Network but has not yet received it, it shall wait `RETRANSMIT_TIMEOUT` seconds after RECEIVE_DELAY2 seconds have elapsed after the end of the previous uplink transmission before sending a new uplink (repetition or new frame).
 
 #### MAC Commands
 
@@ -119,7 +119,7 @@ Adaptive Data Rate (ADR) is the capability of the network to automatically optim
 - changes the data rate based on simple rules:
   - if the strength of the radio signal (called the link margin) is high, the data rate can be increased;
   - if the link margin is low, the data rate can be lowered.
-- The Network Server, which received the data, selects the ideal data rate based on the received signals strength
+- The Network Server, which received the data, selects the ideal data rate based on the received signals strength (link margin)
 - The data rate the node should use is sent via a downlink to the device.
 - Mobile devices cannot use ADR!
   - For moving devices we can use Blind ADR (or Application Driven ADR) where the application defines several data rates, used over time (eg. 1 uplink using SF7 every 30 minutes, 1 uplink at SF10 every 6 hours and 1 uplink at SF12 every day)
@@ -146,7 +146,7 @@ LoRaWAN stack can run 1. embedded in the application layer on MCU, 2. on the LoR
 
 Activation of an end-device can be achieved in two ways, either via **Over-The-Air Activation (OTAA)** when an end-device is deployed or reset, or via **Activation By Personalization (ABP)** in which the two steps of end-device personalization and activation are performed in one step.
 
-After activation, a device address 1332 (`DevAddr`), a network session key (`NwkSKey`), and an application session key (`AppSKey`) are stored in the end-device.
+After activation, a device address (`DevAddr`), a network session key (`NwkSKey`), and an application session key (`AppSKey`) are stored in the end-device.
 
 #### End-device address (DevAddr)
 
@@ -174,7 +174,7 @@ An end-device shall be personalized with the following information before it sta
 
 `DevEUI` is a global end-device ID in the IEEE EUI64 address space that uniquely identifies the end-device across roaming networks.
 
-All end-devices SHALL have an assigned `DevEUI`, regardless of which activation procedure is used (i.e., ABP or OTAA).
+All end-devices shall have an assigned `DevEUI`, regardless of which activation procedure is used (i.e., ABP or OTAA).
 
 #### Join-Server identifier (JoinEUI/AppEUI) 
 
@@ -217,12 +217,11 @@ Gateways receive LoRa modulated RF messages from end devices and forward them to
 - Check the data integrity of each incoming LoRa RF message; if not intact (CRC is incorrect), the message will be dropped
 - For LoRaWAN downlinks, a gateway executes transmission requests coming from the LNS without any interpretation of the payload
 - A single eight-channel gateway can support a few hundred thousand messages over the course of a 24-hour period
-- No fixed association between an end device and a specific gateway; uplink packet sent by the end device will be received by all gateways within reach
+- No fixed association between an end device and a specific gateway; uplink packet sent by the end device will be received by all gateways within reach. Deduplication is handled by the Network server.
 
-There is no one-to-one relationship between LoRa-based devices and gateways in a LoRaWAN network; messages sent to and from end devices travel through all gateways within range. Deduplication is handled by the Network server.
-- Based on the Received Signal Strength Indicator (RSSI) levels of the identical messages, the network server typically selects the gateway that received the message with the best RSSI when transmitting a downlink message because that gateway is the one closest to the end device in question.
+Based on the Received Signal Strength Indicator (RSSI) levels of the identical messages, the network server typically selects the gateway that received the message with the best RSSI when transmitting a downlink message because that gateway is the one closest to the end device in question.
 
-If two messages sent over the same frequency, arrive at the gateway simultaneously using a similar SF, one of them will get lost. 
+If two messages sent over the same frequency, arrive at the gateway simultaneously, one of them will get lost. 
 
 As full-duplex radios are not widely available yet, a gateway is not able to receive transmissions from devices while transmitting itself. This means that if a gateway is transmitting 10% of the time, it's not able to receive anything for that 10% of the time.
 
