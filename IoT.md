@@ -369,7 +369,6 @@ Service Profile includes service parameters that are needed by the NS for settin
 | 10        | 0      | LR-FHSS CR1/3 336 kHz | 162 bit/s   | 58                  |
 | 11        | 10     | LR-FHSS CR2/3 336 kHz | 325 bit/s   | 123                 |
 | 12..14    |        | RFU                   |             |                     |
-| 15        |        |                       |             |                     |
 
 ### US915 (US902-928 MHz ISM Band)
 
@@ -429,6 +428,26 @@ Service Profile includes service parameters that are needed by the NS for settin
 | 11        |        | SF9 / 500 kHz  | 7000 bit/s  | 230                 |
 | 12        |        | SF8 / 500 kHz  | 12500 bit/s | 230                 |
 | 13        |        | SF7 / 500 kHz  | 21900 bit/s | 230                 |
+
+### CN779 (CN779-787 MHz Band)
+
+- *Bandwidth:* 125 kHz
+- *Channel Frequency:* 779.5, 779.7, 779.9 MHz
+- *DR / Bitrate:* DR0 to DR5 / 0.3-5 kbps
+- *Nb Channels:* 3
+- *Duty cycle:* < 1%
+
+| Data Rate | DRNext | Configuration         | Bit-rate    | Max MACPayload size | 
+| --------- | ------ | --------------------- | ----------- | ------------------- |
+| 0         | NA     | SF12 / 125 kHz        | 250 bit/s   | 59                  |
+| 1         | 0      | SF11 / 125 kHz        | 440 bit/s   | 59                  |
+| 2         | 1      | SF10 / 125 kHz        | 980 bit/s   | 59                  |
+| 3         | 2      | SF9 / 125 kHz         | 1760 bit/s  | 123                 |
+| 4         | 3      | SF8 / 125 kHz         | 3125 bit/s  | 230                 |
+| 5         | 4      | SF7 / 125 kHz         | 5470 bit/s  | 230                 |
+| 6         | 5      | SF7 / 250 kHz         | 11000 bit/s | 230                 |
+| 7         | 6      | FSK: 50 kbps          | 50000 bit/s | 230                 |
+| 8..14     |        | RFU                   |             |                     |
 
 ## ChirpStack LoRaWAN
 
