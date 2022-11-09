@@ -193,7 +193,7 @@ Application payloads shall be encrypted end-to-end between the end-device and th
 
 An end-device shall initiate a new Join Procedure every time it loses the session context information.
 
-An end-device shall be personalized with the following information before it starts the Join 1387 procedure: a globally unique end-device identifier (`DevEUI`), the Join Server identifier (`JoinEUI`), and an AES-128 key (`AppKey`).
+An end-device shall be personalized with the following information before it starts the Join procedure: a globally unique end-device identifier (`DevEUI`), the Join Server identifier (`JoinEUI`), and an AES-128 key (`AppKey`).
 
 #### End-device identifier (DevEUI)
 
