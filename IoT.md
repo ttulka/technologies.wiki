@@ -457,7 +457,7 @@ Service Profile includes service parameters that are needed by the NS for settin
 | 7         | 6      | FSK: 50 kbps          | 50000 bit/s | 230                 |
 | 8..14     |        | RFU                   |             |                     |
 
-## ChirpStack LoRaWAN
+# ChirpStack LoRaWAN
 
 ChirpStack provides open-source components for LoRaWAN networks. 
 
@@ -467,14 +467,16 @@ ChirpStack provides open-source components for LoRaWAN networks.
 
 ![ChirpStack Architecture](https://raw.githubusercontent.com/ttulka/technologies/master/assets/chirpstack-arch-v4.png)
 
-### ChirpStack Gateway Bridge
+## ChirpStack Gateway Bridge
 
-Converts LoRa® Packet Forwarder protocols into a ChirpStack [common data-format](https://github.com/chirpstack/chirpstack/blob/master/api/proto/gw/gw.proto).
+Converts LoRa® Packet Forwarder protocols into a ChirpStack [common data format](https://github.com/chirpstack/chirpstack/blob/master/api/proto/gw/gw.proto).
 
-The following Packet Forwarder backends are provided:
+The following Packet Forwarder *backends* are provided:
 - [Semtech UDP Packet Forwarder](https://github.com/Lora-net/packet_forwarder)
 - [Basic Station Packet Forwarder](https://github.com/lorabasics/basicstation)
 - [ChirpStack Concentratord](https://www.chirpstack.io/docs/chirpstack-concentratord/index.html)
+
+Integration with the Chirpstack (NS) is provided via [MQTT](https://www.chirpstack.io/docs/chirpstack-gateway-bridge/integrations/mqtt.html).
 
 ## References
 - https://www.thethingsnetwork.org/docs/lorawan/
