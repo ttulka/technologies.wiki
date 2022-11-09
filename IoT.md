@@ -478,7 +478,7 @@ The following Packet Forwarder *backends* are provided:
 
 Integration with the Chirpstack (NS) is provided via [MQTT](https://www.chirpstack.io/docs/chirpstack-gateway-bridge/integrations/mqtt.html).
 
-[LoRa packet PHYPayload](#packets) ==> [Packet Forwarder protocol](https://github.com/Lora-net/packet_forwarder/blob/master/PROTOCOL.TXT) ==> [Chirpstack format](https://github.com/chirpstack/chirpstack/blob/master/api/proto/gw/gw.proto) ==mqtt==> Chirpstack (NS)
+[LoRa packet PHYPayload](#packets) ==lora==> [Packet Forwarder protocol](https://github.com/Lora-net/packet_forwarder/blob/master/PROTOCOL.TXT) ==udp==> [Chirpstack format](https://github.com/chirpstack/chirpstack/blob/master/api/proto/gw/gw.proto) ==mqtt==> Chirpstack (NS)
 
 ## References
 - https://www.thethingsnetwork.org/docs/lorawan/
