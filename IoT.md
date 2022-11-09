@@ -257,6 +257,14 @@ Gateways also include the following metadata into a message:
 - Frequency channel
 - Data rate
 
+### LoRa packet forwarder
+
+Program running on the host of a LoRa-based gateway that forwards RF packets received by the concentrator (uplinks) to a LoRaWAN Network Server and also transmits RF packets sent by the NS (downlinks) through a secured IP link.
+
+Popular implementations are:
+- [Semtech UDP Packet Forwarder](https://github.com/lora-net/packet_forwarder) - the first packet forwarder, connecting to servers through the Semtech UDP protocol.
+- [Semtech Basics Station](https://github.com/lorabasics/basicstation) - new packet-forwarder based on WebSockets.
+
 ## Network Server 
 
 The Network Server manages gateways, end-devices, applications, and users in the entire LoRaWAN network.
@@ -454,11 +462,19 @@ Service Profile includes service parameters that are needed by the NS for settin
 ChirpStack provides open-source components for LoRaWAN networks. 
 
 - **Gateway Bridge**: handles the communication between the LoRaWAN gateways and the Network Server
-- **Network Server**: a LoRaWAN Network Server implementation
-- **Application Server**: a LoRaWAN Application Server and Join Server implementation
+- **Chirpstack**: a LoRaWAN Network Server, Application Server and Join Server implementation
 - **Gateway OS**: Linux-based OS to run the (full) ChirpStack stack on a Raspberry Pi-based LoRa gateway
 
 ![ChirpStack Architecture](https://raw.githubusercontent.com/ttulka/technologies/master/assets/chirpstack-arch-v4.png)
+
+### ChirpStack Gateway Bridge
+
+Converts LoRa® Packet Forwarder protocols into a ChirpStack [common data-format](https://github.com/chirpstack/chirpstack/blob/master/api/proto/gw/gw.proto).
+
+The following Packet Forwarder backends are provided:
+- [Semtech UDP Packet Forwarder](https://github.com/Lora-net/packet_forwarder)
+- [Basic Station Packet Forwarder](https://github.com/lorabasics/basicstation)
+- [ChirpStack Concentratord](https://www.chirpstack.io/docs/chirpstack-concentratord/index.html)
 
 ## References
 - https://www.thethingsnetwork.org/docs/lorawan/
