@@ -469,7 +469,7 @@ ChirpStack provides open-source components for LoRaWAN networks.
 
 ## ChirpStack Gateway Bridge
 
-Converts LoRa® Packet Forwarder protocols into a ChirpStack [common data format](https://github.com/chirpstack/chirpstack/blob/master/api/proto/gw/gw.proto).
+Converts LoRa® Packet Forwarder protocol into a ChirpStack [common data format](https://github.com/chirpstack/chirpstack/blob/master/api/proto/gw/gw.proto).
 
 The following Packet Forwarder *backends* are provided:
 - [Semtech UDP Packet Forwarder](https://github.com/Lora-net/packet_forwarder)
@@ -477,6 +477,8 @@ The following Packet Forwarder *backends* are provided:
 - [ChirpStack Concentratord](https://www.chirpstack.io/docs/chirpstack-concentratord/index.html)
 
 Integration with the Chirpstack (NS) is provided via [MQTT](https://www.chirpstack.io/docs/chirpstack-gateway-bridge/integrations/mqtt.html).
+
+[LoRa packet PHYPayload](#packets) ==> [Packet Forwarder protocol](https://github.com/Lora-net/packet_forwarder/blob/master/PROTOCOL.TXT) ==> [Chirpstack format](https://github.com/chirpstack/chirpstack/blob/master/api/proto/gw/gw.proto) ==mqtt==> Chirpstack (NS)
 
 ## References
 - https://www.thethingsnetwork.org/docs/lorawan/
