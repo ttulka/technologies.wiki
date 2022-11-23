@@ -692,5 +692,6 @@ TBD
 - https://httpbin.org
 - https://www.noip.com
 - https://mxtoolbox.com
+- [Computer networking 101](https://iximiuz.com/en/posts/computer-networking-101/)
 - [How the Internet works](https://eater.net/inet)
 - [How error detection works](https://eater.net/crc)
