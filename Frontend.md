@@ -465,6 +465,7 @@ customElements.define('buy-button', class extends HTMLElement {
 ```
 
 ## References 
+- [Every HTML element in one post](https://www.patrickweaver.net/blog/a-blog-post-with-every-html-element/)
 - [Reactive Frontend with Svelte](https://m.youtube.com/watch?v=AdNJ3fydeao)
 - [Margin collapsing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Box_Model/Mastering_margin_collapsing)
 - [CSS Box Model](https://developer.mozilla.org/en-US/docs/Learn/CSS/Introduction_to_CSS/Box_model)
