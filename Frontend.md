@@ -496,6 +496,7 @@ customElements.define('buy-button', class extends HTMLElement {
 - [A better way to structure React projects](https://www.freecodecamp.org/news/a-better-way-to-structure-react-projects/)
 - https://omatsuri.app/ - CSS generators
 - https://kraken.io/web-interface
+- https://random.css-pattern.com/ - Random CSS pattern
 - https://caniuse.com
 - https://favicon.io
 - https://a.singlediv.com
